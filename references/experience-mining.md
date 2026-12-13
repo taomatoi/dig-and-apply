@@ -26,6 +26,11 @@ Follow the answer, one question at a time. For a quick edit, respect the two-que
 limit per job. If evidence is sufficient, proceed without asking. If the user declines,
 use the supported portion only. Never block unrelated work.
 
+When someone has no paid experience, start with a specific task from a class,
+club or volunteer role. Keep the setting visible. Attach the group's reach to the
+event and the individual's verb to the work they actually did. A deliverable can
+stand on its own if its effect is unknown.
+
 ## The methods and where each one fits
 
 | Moment | Method | What it does |
@@ -39,7 +44,7 @@ use the supported portion only. Never block unrelated work.
 
 ## 1. Open: reinstate the context (Cognitive Interview)
 - "Take me back to that job. Where did you sit, who was around you?"
-- "What did a typical week look like? What was the first thing you did on Monday?"
+- "What was the first thing you did on a typical Monday?"
 - "What tools or systems did you have open all day?"
 - "Tell me everything you remember, even small details. Don't filter."
 
@@ -58,10 +63,10 @@ Use story hooks. One hook often unlocks a whole experience.
 ## 3. Follow up (BEI)
 Ask only ONE of these per turn, like a conversation:
 - "What did you do, specifically?" (if they say "we", ask "what was your part?")
-- "How did you do it? What tools or methods?"
+- "How did you do it?"
 - "Then what happened?"
-- "What was the result? Any number: time saved, people reached, volume, rating?"
-- "How did you know it worked? Who noticed?"
+- "What happened as a result?"
+- "How did you know it worked?"
 If there is no number, ask for a proxy: how many people, how often, how big, before vs. after.
 
 ## 4. When they can't remember (Cognitive Interview, change the angle)

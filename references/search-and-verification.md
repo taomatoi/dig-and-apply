@@ -9,7 +9,7 @@ unavailable, job IDs and URLs seen, decisions (shortlisted / skipped + reason /
 needs verification), resumes delivered, and remaining work.
 - On start, read the latest record and continue unfinished work.
 - First run: search the past 7 days. Later runs: search since each source's last
-  successful check, with a little overlap; dedupe by employer requisition ID.
+  successful check, with a little overlap; dedupe by employer plus requisition ID (see tracker).
 - A source that was unavailable keeps its old timestamp.
 
 ## 1. Collect
@@ -98,7 +98,7 @@ postings read, shortlisted, pending, skipped by main reason.
 - **Still open:** open the posting; there's an apply button and no "closed" notice.
   Search results include old and closed posts. An undated post that can't be opened
   goes to "needs verification", not the shortlist.
-- **On the employer's current list:** a non-LinkedIn posting counts as open only if the
+- **On the employer's current list:** every lead, including LinkedIn, counts as open only if the
   same requisition ID (or canonical posting, or a verified title + location match) is on
   the employer's own current job list. A job URL that loads the whole board, or a page
   that loads but is missing from the list, means closed. If the list can't be checked,
@@ -145,11 +145,16 @@ Skip, with the reason, when:
 Apply explicit "or equivalent experience" paths. Ignore platform match scores.
 
 ## 4. Work authorization and sponsorship (only if the profile says it matters)
-- Don't skip for "no sponsorship" wording or for silence unless the user's profile says
-  they need sponsorship now; even then, list rather than silently drop.
-- Skip only when the posting clearly excludes the user's situation (e.g. citizens only,
-  security clearance, an explicit exclusion of their status). List these on a separate
-  line so the user can decide.
+- Compare the exact wording to separately confirmed needs **now** and **in the future**.
+  An explicit conflict at either time goes in the separate authorization exclusions
+  with the quote and reason. For example, “no sponsorship now or in the future”
+  conflicts with confirmed future need even when the user can work today.
+- A restriction limited to the start date does not resolve future eligibility.
+  With ambiguous wording or silence, flag the unknown period for follow-up. Never
+  infer eligibility, rejection or sponsorship from silence. “May sponsor” is
+  conditional. Apply the user's stated filters and do not guess immigration status.
+- If the user declined to disclose, show employer wording only. Do not filter on
+  sponsorship. Do not infer a citizenship rule from a security check alone.
 - Note sponsorship wording and relevant facts (e.g. E-Verify participation, if the user
   said it matters) in screening notes outside the application table.
 - At application time: quote the exact question, separate current authorization from
@@ -160,6 +165,6 @@ Apply explicit "or equivalent experience" paths. Ignore platform match scores.
 See `tracker.md` ("Before recommending"). Never treat missing history as empty.
 
 ## 6. Shortlist
-Keep every verified role with matching core duties that wasn't skipped, best fit first,
+Keep verified roles with matching core duties that passed screening and history checks, best fit first,
 stretches labeled. Then one line each for: skipped (with reasons), authorization skips,
 needs verification (with links).

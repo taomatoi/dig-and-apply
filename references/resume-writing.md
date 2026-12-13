@@ -116,11 +116,17 @@ group, each tagline part.
   copy of confirmed facts only. Exclude pending items, examples, negative lists,
   job text and drafts. Review every flag in context before delivery. Without a shell,
   do the same comparisons manually.
+- Compare the verb and subject directly with the evidence. “Drafted” cannot become
+  “published”, and the team's ticket volume cannot become the candidate's output.
+  A career change may highlight transferable methods while retaining the actual
+  audience and setting. Never turn students into employees or a class into a client.
 - Check each number against its subject, unit, date range and role. Verify qualifiers
   like “nearly,” “+” and “up to,” frequency, ownership, purpose versus outcome and
   draft versus published status. A matching token from another role proves nothing.
   The script covers common English numeric formats and some names. It cannot
-  establish meaning, catch every term or replace the source table.
+  establish meaning, catch every term or replace the source table. For a project
+  described as a draft, check its lines against that entry alone. The helper flags
+  some unsupported publication verbs, but another project's launch can mask one.
 - Keep the table with the job's files. Show the user the rows for new or changed lines
   (the change table's Source column).
 *(Lesson from testing: a first draft said "three years" for under three and added

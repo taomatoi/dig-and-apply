@@ -31,10 +31,18 @@ Check all of these before a job goes on a shortlist:
    *(Lesson: a role was once recommended after the user had applied; the tracker had no
    row but a Workable receipt was in their inbox.)*
 
-Match by requisition ID or canonical URL first; then company name variants
-(abbreviations, renames, spin-offs) and title + location + pay range, because agencies
-repost. Label uncertain matches. Companies that rejected the user keep showing up in
-feeds: skip the same role.
+Match by **verified employer or ATS tenant + requisition ID**, or by the canonical
+job-specific URL. Different employers can reuse the same ID. Preserve query parameters
+that identify a particular job. A generic careers URL cannot establish a match.
+Resolve confirmed aliases first. Conflicting identifiers, possible agency reposts
+and similar titles without a reliable identifier stay pending for review. Compare
+duties, location and pay before merging. Keep a distinct opening at the same employer
+eligible when its identity is clear.
+
+A confirmed submission or matching receipt takes precedence over a prior recommendation.
+Exclude that opening even if it has since been rejected. A prior recommendation alone
+stays out of the new list without increasing the application count. Recheck pending
+cases once evidence arrives. On a rerun, count a submission only once.
 
 If history is missing, label results **"not deduped yet"**, keep them in a separate pending list and
 ask for the missing history. Exclude pending items from the application table and PDF batch. Never treat missing history as empty. If email shows no

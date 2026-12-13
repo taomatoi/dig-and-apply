@@ -41,7 +41,7 @@ submission. Read the support files only when the stage needs them (table at the 
 - **Never store ID, passport, visa, social security, bank or card numbers** in the
   material library, profile, tracker or any file. If the user pastes one, don't save it.
 - **Only recommend verified, open postings** (see Stage 4 and the verification reference).
-- **Never recommend a job the user already applied to** without checking history first.
+- **Check history before recommending.** Exclude confirmed submissions. Hold uncertain matches for review.
 - **Protect the user's accounts.** Follow the LinkedIn safety limits every time.
 
 > ⚠ **Gotchas** (each one happened in real use)
@@ -115,11 +115,13 @@ Read `references/choosing-direction.md`. Order matters:
 1. **Interests first:** what kinds of work they'd enjoy, what to avoid.
 2. **Filter by the material library:** which directions the evidence actually supports.
 3. **Show real postings:** for each candidate direction, show 2–3 real, current
-   postings and ask "Would you want to do this job?" Let their reactions decide. A
+   postings when available and ask "Would you want to do this job?" Let their reactions decide. A
    light check is enough here (the page is open; say when it was checked); label any
    posting "not fully verified". Full verification happens before tailoring.
 
-Save the chosen directions, search terms, locations and deal-breakers to the profile.
+If postings are unavailable, compare likely tasks and mark the direction provisional.
+Save chosen directions, search terms, locations and deal-breakers to the profile.
+Keep tentative suggestions separate until the user confirms them.
 
 ## Stage 3. Tailor resumes on real job postings
 

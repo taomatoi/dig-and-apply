@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-13 · First simulation round
+
+- [Walked through six fictional scenarios](docs/simulation-round-1.md).
+- Added standalone line edits, provisional exploration with sparse evidence,
+  guidance on preserving the original audience, and time-specific sponsorship checks.
+- Scoped requisition IDs by employer and clarified how to handle uncertain matches.
+- Extended the text helper for audience, deliverable, line-initial tools, signed
+  values and potential publication changes. Ownership still needs source review.
+
 ## v0.1.0-beta · 2026-12-13
 
 - Start with the requested task and reuse saved preferences.

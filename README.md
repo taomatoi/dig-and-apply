@@ -10,7 +10,7 @@ with a tracker and a list of skill gaps. It never applies or sends anything for 
 
 ![Illustrative example showing a vague onboarding line, a focused question and the resulting bullet](docs/demo.gif)
 
-[Follow the fictional example from first question to application table](examples/walkthrough.md) · [Beta test guide](docs/beta-test.md) · [Changes](CHANGELOG.md)
+[Follow the fictional example from first question to application table](examples/walkthrough.md) · [Six fictional test cases](docs/simulation-round-1.md) · [Beta test guide](docs/beta-test.md) · [Changes](CHANGELOG.md)
 
 ## What it does
 

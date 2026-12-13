@@ -18,18 +18,27 @@ Use the following prompts as needed, one at a time in the user's language. Skip 
 
 ### 2. Filter by the material library
 For each direction the interests suggest:
-- List the 3 strongest pieces of evidence from the library that support it.
+- List up to 3 distinct pieces of evidence. One well-supported example is enough to explore.
 - List what a typical posting asks for that the library lacks (preview of the gap ledger).
 - Drop directions with no real evidence, or keep them as "stretch" and say why.
 Suggest adjacent titles the user may not know exist (e.g. someone who wrote internal
 guides may fit "technical writer", "enablement specialist", "customer education").
+
+For career changes, pair a demonstrated skill with the original setting and name
+the missing evidence separately. Revising lessons using student quizzes supports
+assessment design. It does not establish employee training or LMS administration.
 
 ### 3. Show real postings
 For each remaining direction, find 2–3 **real, current** postings (light check from
 `search-and-verification.md`: page open, date noted, labeled "not fully verified").
 Prefer employer or ATS pages over aggregators. For each, show title, company, location, 2–3 core duties
 in plain words, and one line on why it fits or stretches. Then ask:
-"Would you want to do this job? What part excites or puts you off?"
+"Which of these tasks would you like to do most often?"
+
+If fewer examples are accessible, show only the ones actually found. With no live
+postings, compare two plausible tasks drawn from the person's history. Label them
+as illustrations, ask one preference question, and keep any resulting direction
+provisional until checked against real postings. Never invent listings or URLs.
 
 Their reactions are the data. A direction they react to warmly with decent evidence
 becomes a target. Repeat with new postings if nothing clicks.
