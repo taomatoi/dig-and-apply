@@ -1,0 +1,130 @@
+# Resume writing and PDF delivery
+
+Read this before every resume (Stage 3 and Stage 4). Every verified, shortlisted job gets
+its own tailored one-page resume. Work in batches of up to 5.
+
+## Sources (the only places facts can come from)
+1. The user's **material library** (built in Stage 1), including confirmed updates.
+2. Facts the user confirms in chat. Add each one to the library right away.
+3. The user's old resume, for layout and for facts they still stand behind.
+
+Nothing else. If a fact you need isn't in these, ask (max 2 short questions per job) or
+leave it out. Keep a "pending, not usable yet" list for things the user is still
+building or hasn't confirmed; never use them until confirmed.
+
+## Language
+Use the default resume language from Setup. Confirm again only when this posting is in a
+different language from that default.
+
+## Layout
+- **User has an old resume file:** keep its layout exactly (fonts, order, spacing,
+  header style). Change only content. Pasted text has lost its layout: ask for the file,
+  or treat it as no layout.
+- **No old resume:** render the three previews in `assets/resume-template.html` with the
+  user's real header and one real entry, and let them pick:
+  1. **Classic serif, centered:** centered name, serif font, thin rules under section heads.
+  2. **Modern sans-serif:** left-aligned name, sans-serif, light accent color for heads.
+  3. **Compact single column:** smaller margins and spacing, for users with a lot of
+     relevant content.
+  Without PDF rendering, describe the three and show a plain-text mock of each.
+- Save the chosen layout to the profile. Default section order: Summary, Education,
+  Experience, Projects, Skills. Move Projects ahead of Experience when projects are the
+  strongest evidence for this job; move a short Skills line up when the job has explicit
+  tool requirements the user meets.
+
+## Tailoring steps (per job)
+0. If a top requirement is unverified and one question would settle it, ask before
+   building that resume; keep working on the others.
+1. **Responsibilities → evidence:** find the job's 3 most important responsibilities and
+   deliverables. Map each to the user's strongest distinct evidence (action, method,
+   scope, result).
+2. **Gates:** years, degree, required tools, location, authorization → Met / Not met /
+   Unclear. Never write around a gate; report "Not met" in the notes.
+3. **Keywords:** rank the top 10 phrases from the posting, keep them intact. For each:
+   *usable* / *partly* (state the exact safe claim) / *no evidence* (leave out), with the
+   evidence.
+4. **Rewrite** headline/tagline, Summary (2–3 lines connecting their background to this
+   role with one concrete strength), Experience, Projects and Skills for this job.
+   Reverse chronological within sections unless using a clearly named "Relevant
+   Experience" section (dates stay visible).
+5. **Each experience:** one or two sentences of scope under the title line (what the
+   role was, who it served, how big), then usually 2–3 bullets: action, method, scope,
+   verified outcome (STAR). Give a rounded picture of the role, not only what the job
+   asks. Completed deliverables and documented adoption count as outcomes.
+6. **Skills:** a substantive section from the library, grouped (e.g. domain skills,
+   tools, AI tools and methods, languages). Pair tools with methods. No personality traits.
+7. **Show, don't ask:** when tone is uncertain, offer two versions of the summary and let
+   the user pick.
+
+## Writing rules
+- Never add tools, numbers, outcomes, duties or titles. Results only if the library has them.
+- Keep ownership, scale and tense true (current role present tense, past roles past).
+- Never turn one result into a general one (one well-received session is not "all sessions").
+- No repeated idea inside a role. Repeat necessary product names only when they add clarity.
+- Keep strong lines as they are; preserve numbers, methods, scope and outcomes when rewriting.
+- Natural professional language with precise verbs. Read every bullet as a recruiter who
+  has only the posting and this resume.
+- Respect the "do not claim" tool list and wording rules in the profile.
+- Grammar check. No line ending with one lone word.
+
+## Source check (NON-NEGOTIABLE, before rendering)
+Make a table of every line on the resume: summary sentences, each bullet, each skill
+group, each tagline part.
+
+| Resume line | Source (library entry, or chat message + date) | OK? |
+|---|---|---|
+
+- A line is OK only if every fact, number, tool and claim in it appears in the source.
+  Rounding up ("nearly three years" → "three years"), new adjectives that add a claim
+  ("fast", "large-scale", "successfully"), and merged results count as new claims.
+- Cut or rewrite every line that isn't OK. If the fact matters, ask the user and add the
+  answer to the library first.
+- **With a shell, also run** `python3 scripts/check_claims.py resume.txt materials.md`
+  on the PDF's extracted text (`pdftotext`). It lists every number, tool and name that
+  doesn't appear word for word in the library. Check each one by hand. It can't catch
+  changed meaning (e.g. "nearly three years" → "three years", an added "fast"), so the
+  table above is still required.
+- Keep the table with the job's files. Show the user the rows for new or changed lines
+  (the change table's Source column).
+*(Lesson from testing: a first draft said "three years" for under three and added
+"fast"; only a reread caught it.)*
+
+## Self-check (before delivering)
+- One page.
+- Source check passed. A word diff against the base shows only intended edits.
+- Name, headings, dates and reading order are right in extracted text.
+- Links work.
+- Fonts are the intended ones (e.g. `pdffonts` shows them embedded).
+- No lone-word lines; nothing cramped or clipped.
+- Leftover white space at the bottom is fine. Fill it only with real, relevant detail
+  from the library; never pad. An early-career resume is allowed to be short.
+- Every action verb is something the user can explain in an interview.
+
+## PDF rendering (when a shell is available)
+- HTML → PDF with headless Chromium (e.g. Playwright `page.pdf`, Letter or A4 as the
+  user's country expects, `preferCSSPageSize`, headers/footers off).
+- If Chromium can't be installed (some sandboxes block the download), use WeasyPrint:
+  `pip install weasyprint`, then `weasyprint resume.html out.pdf`. Tested with
+  `assets/resume-template.html`.
+- When filling the template from a script, find the real `<body class=...>` tag, not the
+  first `<body` string.
+- **Embed fonts as base64 `@font-face`**; otherwise Chromium silently falls back to
+  another font. Liberation Serif/Sans are safe open fonts on Linux.
+- Margins at least 0.5in (36pt). Body 10–11pt, never below 10pt. Fit the page by choosing
+  evidence and trimming wording before shrinking type.
+- Don't export from Google Docs to make the PDF; it often adds pages.
+- Visually inspect every final page (render to PNG if possible).
+- Provide DOCX too when the employer asks for Word.
+- No shell: follow the "No tool? Do it by hand" row in SKILL.md (browser Print → Save
+  as PDF, or paste into their old file), plus the checklist above to do by eye.
+
+## File naming
+`<First>_<Last>_<Company>.pdf` (from the profile), same basename for DOCX. Two roles at
+one company: put them in separate folders so names stay clean and files don't overwrite.
+
+## Delivery (per batch)
+1. The **application table** (see SKILL.md), each apply link paired with its own PDF in
+   the same row. Check each file exists and names the right company and role.
+2. Under it, per job, in the user's language: gates line, keyword table, change table
+   (section | original | new | why | source, one row per changed line, marking moves,
+   additions, deletions), and one line on fit and the biggest gap.

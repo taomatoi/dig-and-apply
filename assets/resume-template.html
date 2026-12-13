@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<!--
+  Resume template with three layouts. Set the class on the body element:
+    layout-serif    Classic serif, centered name, thin rules under section heads
+    layout-sans     Modern sans-serif, left-aligned name, light accent on section heads
+    layout-compact  Compact single column, tighter margins and spacing
+  Replace every {{PLACEHOLDER}}. Delete sections you don't use.
+
+  Rendering (Claude Code / shell): embed fonts as base64 @font-face (see FONT block),
+  otherwise headless Chromium silently falls back to another font. Then e.g. Playwright:
+    page.pdf({ path: "First_Last_Company.pdf", preferCSSPageSize: true,
+               printBackground: true, displayHeaderFooter: false })
+  Change @page size to A4 if the user's country expects it.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{NAME}} resume</title>
+<style>
+  /* FONT: replace the src URLs with base64 data URIs before rendering, e.g.
+     src: url(data:font/ttf;base64,AAAA...) format("truetype");
+     Liberation fonts live in /usr/share/fonts/truetype/liberation/ on most Linux. */
+  @font-face { font-family: "ResumeSerif"; src: local("Liberation Serif"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "ResumeSerif"; src: local("Liberation Serif Bold"); font-weight: 700; font-style: normal; }
+  @font-face { font-family: "ResumeSerif"; src: local("Liberation Serif Italic"); font-weight: 400; font-style: italic; }
+  @font-face { font-family: "ResumeSans"; src: local("Liberation Sans"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "ResumeSans"; src: local("Liberation Sans Bold"); font-weight: 700; font-style: normal; }
+  @font-face { font-family: "ResumeSans"; src: local("Liberation Sans Italic"); font-weight: 400; font-style: italic; }
+
+  @page { size: Letter; margin: 0.5in; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #000; font-size: 10.5pt; line-height: 1.1; }
+  a { color: inherit; }
+  p { margin: 0; }
+  header { margin-bottom: 6pt; }
+  .name { font-size: 18pt; font-weight: 700; margin: 0; }
+  .tagline { font-style: italic; margin: 2pt 0; }
+  .contact { margin: 0; }
+  .contact a { text-decoration: underline; }
+  section { margin-top: 7pt; }
+  h2 { font-size: 10.5pt; font-weight: 700; text-transform: uppercase; margin: 0 0 3pt; padding-bottom: 1pt; }
+  .entry { margin-bottom: 4pt; }
+  .row { display: flex; justify-content: space-between; gap: 12pt; }
+  .org { font-weight: 700; }
+  .role { font-style: italic; }
+  .scope { margin: 1pt 0 1pt; }
+  ul { margin: 1pt 0 0; padding-left: 14pt; }
+  li { margin-bottom: 1.5pt; }
+  .skills p { margin: 0 0 1.5pt; }
+
+  /* 1. Classic serif, centered */
+  body.layout-serif { font-family: "ResumeSerif", serif; }
+  .layout-serif header { text-align: center; }
+  .layout-serif h2 { border-bottom: 0.6pt solid #000; }
+
+  /* 2. Modern sans-serif */
+  body.layout-sans { font-family: "ResumeSans", sans-serif; font-size: 10pt; }
+  .layout-sans header { text-align: left; border-bottom: 1.5pt solid #2b4c7e; padding-bottom: 4pt; }
+  .layout-sans .name { font-size: 20pt; letter-spacing: 0.5pt; }
+  .layout-sans h2 { color: #2b4c7e; letter-spacing: 0.8pt; }
+
+  /* 3. Compact single column */
+  body.layout-compact { font-family: "ResumeSerif", serif; font-size: 10pt; line-height: 1.05; }
+  .layout-compact header { text-align: center; margin-bottom: 3pt; }
+  .layout-compact .name { font-size: 16pt; }
+  .layout-compact section { margin-top: 4pt; }
+  .layout-compact h2 { border-bottom: 0.5pt solid #000; margin-bottom: 2pt; }
+  .layout-compact .entry { margin-bottom: 2.5pt; }
+  .layout-compact li { margin-bottom: 0.5pt; }
+</style>
+</head>
+<body class="layout-serif">
+  <header>
+    <p class="name">{{NAME}}</p>
+    <p class="tagline">{{TAGLINE_PART_1}} | {{TAGLINE_PART_2}} | {{TAGLINE_PART_3}}</p>
+    <p class="contact">{{CITY}} | {{PHONE}} | <a href="mailto:{{EMAIL}}">{{EMAIL}}</a> | <a href="{{LINKEDIN_URL}}">LinkedIn</a> | <a href="{{PORTFOLIO_URL}}">Portfolio</a></p>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <p>{{SUMMARY_2_TO_3_LINES}}</p>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="entry">
+      <div class="row"><span class="org">{{SCHOOL}}</span><span>{{SCHOOL_LOCATION}}</span></div>
+      <div class="row"><span class="role">{{DEGREE}}</span><span>{{GRAD_DATE}}</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <div class="entry">
+      <div class="row"><span class="org">{{ORGANIZATION}}</span><span>{{LOCATION}}</span></div>
+      <div class="row"><span class="role">{{ROLE}}</span><span>{{START}} – {{END}}</span></div>
+      <p class="scope">{{ONE_OR_TWO_SENTENCES_OF_SCOPE}}</p>
+      <ul>
+        <li>{{BULLET_ACTION_METHOD_RESULT}}</li>
+        <li>{{BULLET_ACTION_METHOD_RESULT}}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="entry">
+      <div class="row"><span><span class="org">{{PROJECT_NAME}}</span> <span class="role">({{TOOLS}})</span></span><span>{{DATE}}</span></div>
+      <ul>
+        <li>{{BULLET}}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="skills">
+    <h2>Skills</h2>
+    <p><b>{{GROUP_1}}:</b> {{SKILLS_1}}</p>
+    <p><b>{{GROUP_2}}:</b> {{SKILLS_2}}</p>
+    <p><b>Languages:</b> {{LANGUAGES}}</p>
+  </section>
+</body>
+</html>

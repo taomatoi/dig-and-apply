@@ -1,0 +1,49 @@
+# Choosing a direction
+
+Read this in Stage 2. Goal: 1–3 target directions the user wants AND their evidence
+supports, each backed by real postings they reacted to. Show, don't ask.
+
+## Order (do not reorder)
+
+### 1. Interests first (one round, with options)
+Ask in one message, in the user's language:
+- What kind of work did you enjoy most in your past experience? (pick from what you
+  heard in Stage 1, e.g. "explaining things to people", "building tools", "organizing
+  processes", "analyzing data", "writing") + other
+- What do you want to avoid? (e.g. sales quotas, heavy travel, live teaching every day,
+  people management, shift work) + other
+- Any industries or company types you're drawn to or not? (startup / large company /
+  nonprofit / government / education / don't mind)
+- Seniority you're aiming at: entry level / 1–3 years / 3–5 years / more
+
+### 2. Filter by the material library
+For each direction the interests suggest:
+- List the 3 strongest pieces of evidence from the library that support it.
+- List what a typical posting asks for that the library lacks (preview of the gap ledger).
+- Drop directions with no real evidence, or keep them as "stretch" and say why.
+Suggest adjacent titles the user may not know exist (e.g. someone who wrote internal
+guides may fit "technical writer", "enablement specialist", "customer education").
+
+### 3. Show real postings
+For each remaining direction, find 2–3 **real, current** postings (light check from
+`search-and-verification.md`: page open, date noted, labeled "not fully verified").
+Prefer employer or ATS pages over aggregators. For each, show title, company, location, 2–3 core duties
+in plain words, and one line on why it fits or stretches. Then ask:
+"Would you want to do this job? What part excites or puts you off?"
+
+Their reactions are the data. A direction they react to warmly with decent evidence
+becomes a target. Repeat with new postings if nothing clicks.
+
+## Save to the profile
+- Target directions, in priority order, with the titles to search
+- Search phrases per direction (both grouped OR searches and short single titles)
+- Locations in priority order, and the residency or relocation rule
+- Deal-breakers and "open even when the title looks wrong" signals
+  (e.g. an "Onboarding Manager" with no direct reports can be an individual contributor role)
+- Experience range to accept (e.g. 0–2 years core, 3 years as stretch, skip 4+)
+- Any degree-relatedness requirement the user mentioned for their work authorization
+  (store only the rule, never document numbers)
+
+## Revisit
+Suggest revisiting directions after every ~20 applications or when the gap ledger shows a
+direction is consistently blocked by a requirement the user can't meet soon.

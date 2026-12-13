@@ -1,0 +1,166 @@
+# Search, verification and screening
+
+Read this before every search run (Stage 4) and when finding postings for Stage 2.
+
+## 0. Run record (save as you go)
+Keep a private run record the next run can read (a file, a sheet tab, or the tracker's
+notes): run date, sources checked and their last successful check time, sources
+unavailable, job IDs and URLs seen, decisions (shortlisted / skipped + reason /
+needs verification), resumes delivered, and remaining work.
+- On start, read the latest record and continue unfinished work.
+- First run: search the past 7 days. Later runs: search since each source's last
+  successful check, with a little overlap; dedupe by employer requisition ID.
+- A source that was unavailable keeps its old timestamp.
+
+## 1. Collect
+Use the sources saved in the profile (see "Picking sources" below). Record which ones
+you actually checked and which you couldn't reach. No list covers every job, so cast a
+wide net: the core sources, every field source that passes the trial, and the careers
+pages of every target employer. A typical setup is 15–40 sources in total.
+
+### Core sources (everyone)
+1. **Employer career pages and public ATS boards** via web search, e.g.
+   `site:job-boards.greenhouse.io`, `site:jobs.lever.co`, `site:jobs.ashbyhq.com`,
+   `site:myworkdayjobs.com`, `site:jobs.smartrecruiters.com`, `site:apply.workable.com`,
+   iCIMS. Search engines index Workday poorly: for a target employer on Workday, open
+   its careers site directly.
+2. **LinkedIn job search**, only within the safety limits below. Also check the
+   personalized "Top job picks" page and, if Gmail is connected, the past 7 days of
+   LinkedIn job-alert emails (take title, company and job ID, then open the posting).
+3. **Indeed and ZipRecruiter.** Search engines barely index their job pages; they need
+   a browser (the user's own, at human pace) or their job-alert emails. Treat every
+   result as a lead and find the employer's posting.
+4. **Built In** (builtin.com and its city sites). Pages can be stored copies weeks old
+   and often show no employer link: always find the employer's own posting. Check the
+   job's real location; a city site can list jobs from other cities.
+5. **Startup boards:** YC Work at a Startup, Wellfound. Read the location rules in full
+   (some "remote" roles hire only in one country). Follow the lead to the employer's
+   careers page.
+6. **Hiring posts:** content search for "hiring" plus target titles, past week. Only
+   take a post that names a concrete role; then find the actual posting.
+7. **Job-search connectors** the environment has (any tool that searches job listings):
+   use as leads only. Coverage can be thin for some roles and places; say so.
+
+### Field sources (picked per person)
+Add every source for the user's field that passes the trial below. Examples, not a complete list:
+- **Higher education and student services:** HigherEdJobs, Inside Higher Ed careers,
+  Chronicle jobs, and the careers sites of universities in their area (posting dates
+  and close dates are often blank: record "date not shown").
+- **New grads:** Handshake and their school's career portal.
+- **Design (graphic, UX, product):** Dribbble jobs, AIGA's job board, UX-specific boards.
+- **Learning and development / training:** ATD's job bank.
+- **Nonprofit:** Idealist.
+- **Software engineering:** Hacker News monthly "Who is hiring?" thread, Levels.fyi jobs,
+  Welcome to the Jungle, Dice; for new grads, community-kept GitHub lists of new-grad
+  roles (e.g. SimplifyJobs).
+- **Quant / trading:** mostly the firms' own careers pages, so build a target-firm list
+  and check each; plus eFinancialCareers and OpenQuant. Campus hiring opens early
+  (often the autumn a year before start): tell the user the timing.
+- **Government:** the official government jobs site for their country, state or city.
+
+### Picking sources (once, in Stage 2 or the first Stage 4 run)
+1. Ask: "Where do people in your field look for jobs? What do classmates or coworkers
+   use?" Many people know one or two.
+2. Search for the field: "best job boards for <role>", "where do <role>s find jobs".
+3. Check professional associations for the field; many run job boards.
+4. List target employers and note which ATS each uses; check them directly.
+5. Try each candidate once: does it show recent postings for this role and place? Does
+   it link to the employer's posting? Does it need a login? Drop any that show nothing.
+6. Keep the core sources, every field source that passed, and a target-employer list
+   (20–50 employers is normal; quant and big-company searches can be longer). Show the
+   list to the user, then save it in the profile under "Accounts and sources".
+7. Track what each source adds. In the run record, note how many new postings each
+   source found that no other source had. If a run takes too long, check the busiest
+   sources every run and rotate the rest. Suggest dropping a source that brings nothing
+   new for 3 runs in a row. Each run, state which sources were checked and which
+   weren't, so the user never thinks it searched everywhere.
+
+Run each search phrase from the profile for each location group, in priority order.
+Use both grouped OR searches and short single-title searches. Review up to ~3 result
+pages per search. Report only counts you actually observed: sources checked or
+unavailable, cards seen, distinct postings, already applied, previously recommended,
+postings read, shortlisted, pending, skipped by main reason.
+
+## LinkedIn safety limits (NON-NEGOTIABLE: protects the user's account)
+- Only through the user's own signed-in browser, at human pace (a few seconds between
+  clicks). No guest/backend endpoints, no direct API requests, no bulk scraping.
+- At most **2 LinkedIn sessions a day** and **40 full job descriptions read per
+  session**, counting manual and scheduled runs together. Record counts in the run record.
+- Open a posting only when its card suggests relevant duties and history doesn't already
+  show an application.
+- The only write allowed: clicking **Save** on shortlisted jobs, if the user wants that.
+  Never apply, Easy Apply, message, connect, follow, like or comment. Open a person's
+  profile only for the 1–3 contacts per job in outreach.
+- **Stop immediately** at any CAPTCHA, security check, "unusual activity" warning or
+  HTTP 429. Tell the user. Don't retry that day.
+- No signed-in browser? Continue with public postings, startup boards and alert emails.
+
+## 2. Verify every lead (before it can be shortlisted)
+- **Still open:** open the posting; there's an apply button and no "closed" notice.
+  Search results include old and closed posts. An undated post that can't be opened
+  goes to "needs verification", not the shortlist.
+- **On the employer's current list:** a non-LinkedIn posting counts as open only if the
+  same requisition ID (or canonical posting, or a verified title + location match) is on
+  the employer's own current job list. A job URL that loads the whole board, or a page
+  that loads but is missing from the list, means closed. If the list can't be checked,
+  mark "needs verification".
+- **Lists loaded by script:** many careers pages embed the ATS list with JavaScript, so
+  a fetch shows no jobs. With a shell, you can try the ATS's public job list:
+  Greenhouse `https://boards-api.greenhouse.io/v1/boards/<board>/jobs`, Lever
+  `https://api.lever.co/v0/postings/<company>?mode=json`, Ashby
+  `https://api.ashbyhq.com/posting-api/job-board/<board>` (the board name is in the
+  posting's URL). Some networks block these; if the request fails, don't retry other
+  addresses: mark "needs verification".
+- **Date of the check:** if the fetch tool says it returned a stored copy, record the
+  copy's date. A copy more than a few days old counts as "needs verification" before
+  tailoring.
+- **Stage 2 is lighter:** when showing postings only to learn what the user likes, the
+  page being open is enough; label it "not fully verified". Run the full checks before
+  tailoring a resume.
+- **Aggregator and agency reposts:** find the employer's original posting and check it
+  is open before making a resume. If none is found, list as "needs verification" with the link.
+- **Duplicates:** two agencies (or an agency and the employer) can post the same role
+  almost word for word, and one role can be posted in many cities. Flag likely
+  duplicates so the user applies once.
+- **Location rule:** read it in full. A "remote" role requiring residence somewhere the
+  user doesn't live is skipped, with the reason.
+- **How to apply:** note the route (direct ATS form, employer apply page, posting page
+  with an Apply button, Easy Apply, email to a named address). The application table needs it.
+- **AI-use rules:** if the employer states limits on AI use or asks for disclosure in
+  applications, quote it to the user.
+
+## 3. Screen each posting read
+Use titles to prioritize. For unclear titles, read the first three real duties, then the
+full posting for deliverables, direct reports, required experience and travel. Open roles
+whose duties match the user's directions even when the title has a word that sounds off
+(the profile lists such signals).
+
+Skip, with the reason, when:
+- Minimum years exceed the user's range (profile). One step above can be a **stretch**,
+  labeled with the gap.
+- A hard requirement the user can't truthfully meet (a license, a specific degree with no
+  equivalent path, a specific domain experience).
+- Any deal-breaker in the profile (travel above their limit, quota sales, etc.).
+- A residency rule they don't meet.
+
+Apply explicit "or equivalent experience" paths. Ignore platform match scores.
+
+## 4. Work authorization and sponsorship (only if the profile says it matters)
+- Don't skip for "no sponsorship" wording or for silence unless the user's profile says
+  they need sponsorship now; even then, list rather than silently drop.
+- Skip only when the posting clearly excludes the user's situation (e.g. citizens only,
+  security clearance, an explicit exclusion of their status). List these on a separate
+  line so the user can decide.
+- Note sponsorship wording and relevant facts (e.g. E-Verify participation, if the user
+  said it matters) in the notes column.
+- At application time: quote the exact question, separate current authorization from
+  future sponsorship, use only the user's own stated facts, flag ambiguous wording.
+  **Never preset a Yes/No answer.**
+
+## 5. Dedupe against history
+See `tracker.md` ("Before recommending"). Never treat missing history as empty.
+
+## 6. Shortlist
+Keep every verified role with matching core duties that wasn't skipped, best fit first,
+stretches labeled. Then one line each for: skipped (with reasons), authorization skips,
+needs verification (with links).

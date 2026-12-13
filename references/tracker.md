@@ -1,0 +1,72 @@
+# Tracker, dedupe, logging and reviews
+
+Read this when setting up the tracker, before recommending jobs, when the user says they
+applied or got news, and for the weekly review.
+
+## Setting up the tracker
+1. Ask what they already use (spreadsheet, Notion, an app, a doc). If they have one,
+   **use theirs** and map its columns; don't move them.
+2. If they have none: Google Sheet if Google Drive/Sheets is connected; otherwise a CSV
+   in the user's job-search folder (Claude Code), or a table in chat that goes into the
+   end-of-session save block (web app). Never inside the skill's folder.
+3. Columns (labels in the user's language):
+
+| company | role | link | date applied | status | next step | notes |
+|---|---|---|---|---|---|---|
+
+Optional extra columns if the user wants: location, pay, source, requisition ID,
+resume version, contact, follow-up date.
+Status values: interested · applied · interviewing · offer · rejected · no response · withdrawn.
+Never put ID, visa or bank numbers in the tracker.
+
+## Before recommending (dedupe, NON-NEGOTIABLE)
+Check all of these before a job goes on a shortlist:
+1. **The tracker.**
+2. **Past recommendations** (run records and earlier application tables). Mark roles
+   already recommended and keep them out of the new list unless the posting changed
+   materially. A recommendation is not a submission.
+3. **Application receipts in email**, if Gmail is connected: search by company, role and
+   requisition ID for "application received", "thank you for applying", and ATS sender
+   domains. A matching receipt proves a submission even if the tracker has no row.
+   *(Lesson: a role was once recommended after the user had applied; the tracker had no
+   row but a Workable receipt was in their inbox.)*
+
+Match by requisition ID or canonical URL first; then company name variants
+(abbreviations, renames, spin-offs) and title + location + pay range, because agencies
+repost. Label uncertain matches. Companies that rejected the user keep showing up in
+feeds: skip the same role.
+
+If history is missing, label results **"not deduped yet"**, give them provisionally and
+ask for the tracker export. Never treat missing history as empty. If email shows no
+receipt and the tracker is incomplete, say "no record found in email / needs confirming".
+
+## Logging
+- Log a submission when the user confirms that specific role, or an employer/ATS receipt
+  clearly matches company and role. Their word alone is enough.
+- "Saved", "viewed", "clicked apply" and unmatched receipts go to "needs confirming",
+  not "applied".
+- Keep the original application date; never downgrade a later stage; a rejection is
+  logged with its own date, never as a new submission.
+- One-sentence updates ("applied to this one", "interview next Tuesday", "just finished
+  the interview"): resolve which role from context; ask only if ambiguous. Keep
+  invitation received, interview scheduled and interview completed distinct. Resolve
+  relative dates in the user's time zone.
+- If the tracker is read-only to you, return import-ready rows marked "to sync".
+- On write conflicts, re-read and merge.
+- Keep the job description copy and the exact resume version submitted linked to the
+  row; interview prep uses both.
+
+## Follow-ups
+- Set a follow-up ~7 days after applying only when there is a named contact.
+- Each run, surface at most 3 follow-ups due today or earlier, plus hard deadlines
+  within 10 days.
+- After 21 days with no reply, suggest "no response" and ask before changing the status.
+
+## Weekly review (on request)
+- Date range and what data it covers.
+- New applications this week (by submission date), and separately: responses,
+  invitations, interviews completed, outcomes, including for older applications.
+  Upcoming interviews listed separately. Undated changes are not counted as this week.
+- Compare directions by application cohort, with counts and denominators.
+- End with up to 3 immediate actions plus one growth task (from the gap ledger, a resume
+  edit backed by evidence, or a portfolio piece), with one concrete deliverable and why.
