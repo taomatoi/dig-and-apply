@@ -2,7 +2,7 @@
 
 The skill copies this template to wherever your data lives (your job-search folder,
 a Google Doc, or the end-of-session save block; never inside the skill's own folder),
-fills it in during Setup and Stage 2, and keeps it up to date. You can edit it by hand.
+fills it in as needed, and keeps it up to date. You can edit it by hand.
 Keep it private. **Never put ID, passport, visa, social security, bank
 or card numbers here.**
 
@@ -12,8 +12,7 @@ or card numbers here.**
 - Contact line for resumes (city, phone, email, LinkedIn, portfolio):
 - Time zone:
 - Language for chat:
-- Resume language (default): match each job / always ___ (the skill re-checks only
-  when a posting is in another language)
+- Resume language (default): match each job / always ___
 
 ## Where you are
 - Stage: don't know what to apply for / know the direction / already applying
@@ -51,6 +50,7 @@ Residency limits (where you can legally/practically live):
 
 ## Resume
 - Layout: keep my old resume's layout / classic serif centered / modern sans-serif / compact single column
+- Preferred section order, text size and spacing (optional):
 - Page size: Letter / A4
 - Never on a resume (e.g. a side business, a project you don't want shown):
 - **Do not claim these tools** (you haven't used them):
@@ -73,6 +73,12 @@ Location (file or doc):
 - Field sources to check (every one that passed the trial; see search-and-verification.md):
 - Target employers to check directly (20–50 is normal; note the ATS each uses):
 - Schools for alumni outreach:
+
+## Search schedule (optional)
+- Mode: manual by default / proposed / confirmed active / paused
+- Days, local time, IANA time zone, search scope and output destination:
+- Host task reference, last confirmed state, next run if known:
+- History sources permitted for this run and permission to use them unattended:
 
 ## Rules learned from mistakes
 (Every time something goes wrong, the skill adds a rule here after showing it to you.

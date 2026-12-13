@@ -25,7 +25,7 @@ Check all of these before a job goes on a shortlist:
 2. **Past recommendations** (run records and earlier application tables). Mark roles
    already recommended and keep them out of the new list unless the posting changed
    materially. A recommendation is not a submission.
-3. **Application receipts in email**, if Gmail is connected: search by company, role and
+3. **Application receipts in email**, when authorized and connected: search by company, role and
    requisition ID for "application received", "thank you for applying", and ATS sender
    domains. A matching receipt proves a submission even if the tracker has no row.
    *(Lesson: a role was once recommended after the user had applied; the tracker had no
@@ -36,8 +36,8 @@ Match by requisition ID or canonical URL first; then company name variants
 repost. Label uncertain matches. Companies that rejected the user keep showing up in
 feeds: skip the same role.
 
-If history is missing, label results **"not deduped yet"**, give them provisionally and
-ask for the tracker export. Never treat missing history as empty. If email shows no
+If history is missing, label results **"not deduped yet"**, keep them in a separate pending list and
+ask for the missing history. Exclude pending items from the application table and PDF batch. Never treat missing history as empty. If email shows no
 receipt and the tracker is incomplete, say "no record found in email / needs confirming".
 
 ## Logging

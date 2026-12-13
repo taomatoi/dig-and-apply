@@ -25,7 +25,7 @@ pages of every target employer. A typical setup is 15–40 sources in total.
    iCIMS. Search engines index Workday poorly: for a target employer on Workday, open
    its careers site directly.
 2. **LinkedIn job search**, only within the safety limits below. Also check the
-   personalized "Top job picks" page and, if Gmail is connected, the past 7 days of
+   personalized "Top job picks" page and, if Gmail access is authorized and connected, the past 7 days of
    LinkedIn job-alert emails (take title, company and job ID, then open the posting).
 3. **Indeed and ZipRecruiter.** Search engines barely index their job pages; they need
    a browser (the user's own, at human pace) or their job-alert emails. Treat every
@@ -59,8 +59,7 @@ Add every source for the user's field that passes the trial below. Examples, not
 - **Government:** the official government jobs site for their country, state or city.
 
 ### Picking sources (once, in Stage 2 or the first Stage 4 run)
-1. Ask: "Where do people in your field look for jobs? What do classmates or coworkers
-   use?" Many people know one or two.
+1. If unknown and useful, ask “Where do people in your field look for jobs?”
 2. Search for the field: "best job boards for <role>", "where do <role>s find jobs".
 3. Check professional associations for the field; many run job boards.
 4. List target employers and note which ATS each uses; check them directly.
@@ -152,7 +151,7 @@ Apply explicit "or equivalent experience" paths. Ignore platform match scores.
   security clearance, an explicit exclusion of their status). List these on a separate
   line so the user can decide.
 - Note sponsorship wording and relevant facts (e.g. E-Verify participation, if the user
-  said it matters) in the notes column.
+  said it matters) in screening notes outside the application table.
 - At application time: quote the exact question, separate current authorization from
   future sponsorship, use only the user's own stated facts, flag ambiguous wording.
   **Never preset a Yes/No answer.**

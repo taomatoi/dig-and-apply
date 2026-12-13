@@ -1,0 +1,13 @@
+# Changelog
+
+## v0.1.0-beta · 2026-12-13
+
+- Start with the requested task and reuse saved preferences.
+- Check existing evidence before asking one focused question. Produce a confirmed
+  library entry, resume bullet and short interview story from a dedicated interview.
+- Document Columbia CCE writing sources, rank evidence within each role and check
+  employer restrictions on AI assistance.
+- Compare whole quantities, units and date ranges. Keep human review mandatory.
+- Specify optional host scheduling, partial runs and how to handle missing history.
+- Add a fictional walkthrough, a beta test guide and regression tests.
+  Run `python3 -IB -m unittest discover -s tests -v` from the repository root.

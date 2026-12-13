@@ -1,7 +1,22 @@
 # Resume writing and PDF delivery
 
 Read this before every resume (Stage 3 and Stage 4). Every verified, shortlisted job gets
-its own tailored one-page resume. Work in batches of up to 5.
+a tailored one-page resume when employer rules permit it. Work in batches of up to 5.
+
+## Writing sources and responsibilities
+
+The writing approach draws on Columbia University Center for Career Education (CCE) — [Resumes & CVs](https://www.careereducation.columbia.edu/topics/resumes-cvs-home), [Resumes with Impact: Creating Strong Bullet Points](https://www.careereducation.columbia.edu/resources/resumes-impact-creating-strong-bullet-points) and [AI Guidance](https://www.careereducation.columbia.edu/career-resources/ai-guidance).
+
+- Read the employer's needs first. Use STAR to recover context, responsibility,
+  action and result. Lead with a precise action verb. Explain how the work was done
+  and its purpose or documented effect. Quantify only when supported.
+- Keep the candidate's voice and invite a final read for accuracy and defensibility.
+  Encourage redaction of private or proprietary details before sharing source material.
+  Check employer AI rules before drafting. If AI writing is prohibited, withhold that
+  draft and PDF, quote the restriction and leave writing to the applicant. If disclosure
+  is required, flag the exact requirement before delivery. Follow narrower restrictions.
+- The ranking below, keyword count, layout defaults and change log are Dig and Apply
+  design choices. CCE is a reference source and does not endorse this skill.
 
 ## Sources (the only places facts can come from)
 1. The user's **material library** (built in Stage 1), including confirmed updates.
@@ -13,10 +28,10 @@ leave it out. Keep a "pending, not usable yet" list for things the user is still
 building or hasn't confirmed; never use them until confirmed.
 
 ## Language
-Use the default resume language from Setup. Confirm again only when this posting is in a
-different language from that default.
+Use the requested or saved resume language. Otherwise match the posting.
 
 ## Layout
+Follow the user’s explicit layout preference first. Otherwise use these defaults.
 - **User has an old resume file:** keep its layout exactly (fonts, order, spacing,
   header style). Change only content. Pasted text has lost its layout: ask for the file,
   or treat it as no layout.
@@ -40,7 +55,7 @@ different language from that default.
    scope, result).
 2. **Gates:** years, degree, required tools, location, authorization → Met / Not met /
    Unclear. Never write around a gate; report "Not met" in the notes.
-3. **Keywords:** rank the top 10 phrases from the posting, keep them intact. For each:
+3. **Keywords:** rank the top 10 phrases from the posting (fewer if the posting has fewer distinct phrases), keep them intact. For each:
    *usable* / *partly* (state the exact safe claim) / *no evidence* (leave out), with the
    evidence.
 4. **Rewrite** headline/tagline, Summary (2–3 lines connecting their background to this
@@ -55,6 +70,23 @@ different language from that default.
    tools, AI tools and methods, languages). Pair tools with methods. No personality traits.
 7. **Show, don't ask:** when tone is uncertain, offer two versions of the summary and let
    the user pick.
+
+## Rank bullets within each role
+
+Keep the scope line broad enough to represent the job. Rank bullets separately for
+each posting. Compare in order and break ties with the next criterion.
+
+1. **Relevance** to a top responsibility or deliverable.
+2. **Result** such as actual use, a decision, a completed deliverable or a measured change.
+3. **Personal contribution** a reader can distinguish from the team's work.
+4. **Evidence quality** including a specific method, audience, scope and source.
+
+Lead with the strongest supported example. Follow with distinct evidence for a
+second duty or another part of the role. Merge two descriptions of the same output
+unless they demonstrate separate, relevant contributions. A narrow exception case
+does not define the whole role. In the change table explain why a bullet moved.
+For a training job, lead with the guide people used. For operations, lead with
+the process the person redesigned if supported. Never invent a result to win a tie.
 
 ## Writing rules
 - Never add tools, numbers, outcomes, duties or titles. Results only if the library has them.
@@ -79,11 +111,16 @@ group, each tagline part.
   ("fast", "large-scale", "successfully"), and merged results count as new claims.
 - Cut or rewrite every line that isn't OK. If the fact matters, ask the user and add the
   answer to the library first.
-- **With a shell, also run** `python3 scripts/check_claims.py resume.txt materials.md`
-  on the PDF's extracted text (`pdftotext`). It lists every number, tool and name that
-  doesn't appear word for word in the library. Check each one by hand. It can't catch
-  changed meaning (e.g. "nearly three years" → "three years", an added "fast"), so the
-  table above is still required.
+- After rendering, extract the final PDF text with `pdftotext`. With a shell, run
+  `python3 -I scripts/check_claims.py resume.txt confirmed-materials.md` on a private
+  copy of confirmed facts only. Exclude pending items, examples, negative lists,
+  job text and drafts. Review every flag in context before delivery. Without a shell,
+  do the same comparisons manually.
+- Check each number against its subject, unit, date range and role. Verify qualifiers
+  like “nearly,” “+” and “up to,” frequency, ownership, purpose versus outcome and
+  draft versus published status. A matching token from another role proves nothing.
+  The script covers common English numeric formats and some names. It cannot
+  establish meaning, catch every term or replace the source table.
 - Keep the table with the job's files. Show the user the rows for new or changed lines
   (the change table's Source column).
 *(Lesson from testing: a first draft said "three years" for under three and added

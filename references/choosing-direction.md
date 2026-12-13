@@ -5,8 +5,8 @@ supports, each backed by real postings they reacted to. Show, don't ask.
 
 ## Order (do not reorder)
 
-### 1. Interests first (one round, with options)
-Ask in one message, in the user's language:
+### 1. Interests first (with options)
+Use the following prompts as needed, one at a time in the user's language. Skip known answers.
 - What kind of work did you enjoy most in your past experience? (pick from what you
   heard in Stage 1, e.g. "explaining things to people", "building tools", "organizing
   processes", "analyzing data", "writing") + other

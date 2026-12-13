@@ -1,4 +1,4 @@
-# dig-and-apply
+# Dig and Apply · v0.1.0-beta
 
 **Dig up your experience first, then find your direction, then apply to the right jobs.**
 先挖经历，再找方向，最后投对的岗位。
@@ -8,15 +8,15 @@ experience your resume leaves out, helps you pick a direction by showing you rea
 postings, tailors a one-page resume to each verified job, and keeps your search running
 with a tracker and a list of skill gaps. It never applies or sends anything for you.
 
-<!-- DEMO: add a GIF or screenshots here: an interview turn, the application table, and a
-     before/after resume. -->
-![Demo](docs/demo.gif)
+![Illustrative example showing a vague onboarding line, a focused question and the resulting bullet](docs/demo.gif)
+
+[Follow the fictional example from first question to application table](examples/walkthrough.md) · [Beta test guide](docs/beta-test.md) · [Changes](CHANGELOG.md)
 
 ## What it does
 
 | Stage | What happens | What you get |
 |---|---|---|
-| 1. Dig up experience | An interview, one question at a time, using proven interview methods. Voice input welcome. | A material library of your real stories, with numbers you confirmed |
+| 1. Dig up experience | An interview, one question at a time, grounded in your own material. Voice input welcome. | A material library of your real stories, with a resume bullet and interview answer for each confirmed story |
 | 2. Choose a direction | Your interests → what your evidence supports → real, current postings you react to | 1–3 target directions and the search terms for them |
 | 3. Tailor resumes | One resume per real job posting, only from your material library | One-page PDFs, keyword and change tables |
 | 4. Run the search | Collect, verify the posting is really open, dedupe against what you already applied to, tailor, track | An application table: apply link + matching resume per row, plus a gap ledger |
@@ -27,32 +27,36 @@ with a tracker and a list of skill gaps. It never applies or sends anything for 
 - **Show, don't ask.** You choose directions and resume tone by reacting to real
   postings and real drafts.
 - **No fabrication.** Every resume line is matched to its source in your material
-  library before the PDF is made, and a script flags any number or name it can't find.
+  library before the PDF is made, and an optional Python helper flags possible quantity, date and name mismatches for human review.
   Gaps are marked TO FILL.
 - **Verified postings only.** Checks the employer's own job list, catches agency
   reposts, duplicates and "remote" roles with residency rules.
-- **No duplicate applications.** Checks your tracker, past recommendations and
-  application receipts in your email.
-- **Account-safe.** Strict LinkedIn limits; stops at any CAPTCHA or rate limit.
+- **Duplicate checks.** Reviews the tracker, past recommendations and authorized
+  email receipts. Missing history leaves a lead pending.
+- **LinkedIn limits.** Uses the signed-in browser only and stops at any CAPTCHA or rate limit.
 - **Works where you are.** Claude web/app or Claude Code. It checks which tools you have
   and tells you how to do the rest by hand.
 
 ## Install
 
-**1. Easiest: send this link to your AI.**
-Paste this into Claude (or another agent that supports skills):
-```
-Use the skill at https://github.com/taomatoi/dig-and-apply to help me with my job search.
-```
+While this repository is private, you need repository access or a copy from its owner.
+A link alone does not grant a chat assistant access.
 
-**2. Claude web / desktop app.**
-Download this repository as a ZIP, then upload it as a custom skill in Claude's
-settings (the Skills section).
+- **Claude web or desktop** — If custom skills are available, upload a ZIP containing
+  one folder named `dig-and-apply` with `SKILL.md` directly inside. Rename the extracted
+  GitHub folder if needed and zip it again. Keep the references, scripts and assets.
+- **Claude Code** — With GitHub access, clone into the personal skills directory if
+  the destination is unused.
 
-**3. Claude Code.**
-```
+```sh
 git clone https://github.com/taomatoi/dig-and-apply ~/.claude/skills/dig-and-apply
 ```
+
+- **Codex** — In a project with local skill discovery, place the folder at
+  `.agents/skills/dig-and-apply/` and start a new session. Keep private job data outside it.
+- **ChatGPT** — If file uploads are available, attach `SKILL.md` and the relevant
+  reference files and ask the chat to follow them. This uses the files in that chat.
+  Persistent installation, connected accounts and PDF rendering depend on the host.
 
 ## Usage
 
@@ -64,13 +68,18 @@ Start with any of these:
 - "What should I learn next?" → reads your gap ledger
 - "Weekly review." → what happened this week and the next 3 actions
 
-The first time, it asks a few setup questions in one go (where you are in your search,
-locations, work-authorization limits, old resume, tracker, resume language).
+Start with the task you have in mind. If it is unclear, the skill offers three
+starting points and asks one relevant question at a time. Existing preferences carry
+over when your private profile is available.
+
+Search runs are manual by default. Recurring runs require an explicit request,
+a host scheduler, access to private state and confirmation that the task is active.
+The skill itself has no background process.
 
 ## Philosophy
 
 1. **Most resume problems are unmined experience, not bad writing.** People forget what
-   they did. Interview first.
+   they did. Check the evidence first.
 2. **Apply to fewer jobs rather than invent a single word.**
 3. **AI runs the process; you make the judgment calls.** You choose, you approve facts,
    you click Submit.
@@ -84,6 +93,8 @@ locations, work-authorization limits, old resume, tracker, resume language).
 ```
 SKILL.md                              the workflow and hard rules
 profile-template.md                   your preferences, directions, do-not-claim list
+references/onboarding.md             first task and profile preferences
+references/scheduling.md             optional host-managed searches
 references/experience-mining.md       Stage 1 interview guide
 references/choosing-direction.md      Stage 2
 references/resume-writing.md          Stage 3 tailoring, self-check, PDF
@@ -92,7 +103,7 @@ references/tracker.md                 tracker, dedupe, logging, weekly review
 references/outreach.md                drafts for people to contact (on request)
 references/gap-ledger.md              skill gaps → learning plan
 assets/resume-template.html           three resume layouts
-scripts/check_claims.py               flags resume numbers and names not in your library
+scripts/check_claims.py               flags possible discrepancies for manual review
 ```
 
 ## Privacy
@@ -104,9 +115,10 @@ scripts/check_claims.py               flags resume numbers and names not in your
   keep and paste back next time. This repository contains no personal data and the skill sends nothing
   to the author.
 - **Who sees it:** you, and the AI tools you connect (subject to their own privacy
-  policies). Connected tools like Gmail are only read to find job alerts and application
-  receipts.
-- **How to delete it:** delete the profile, material library, tracker and run record
+  policies). With your permission Gmail is searched for job alerts and application
+  receipts. Keep only the relevant status, role and date. Remove sensitive information
+  before sharing files. Check the privacy settings of each host and connected tool.
+- **How to delete it:** cancel any scheduled task and delete the profile, material library, tracker, gap ledger, resumes and run record
   files (or sheets), and the conversations they're in.
 - **Never stored:** ID, passport, visa, social security, bank or card numbers. The skill
   refuses to save them even if you paste them.
@@ -122,13 +134,11 @@ the rule can go into the skill itself.
 
 ## Credits
 
+- Resume writing and responsible AI use draw on Columbia University Center for Career Education (CCE) — [Resumes & CVs](https://www.careereducation.columbia.edu/topics/resumes-cvs-home), [Resumes with Impact: Creating Strong Bullet Points](https://www.careereducation.columbia.edu/resources/resumes-impact-creating-strong-bullet-points) and [AI Guidance](https://www.careereducation.columbia.edu/career-resources/ai-guidance). These resources inform the writing approach. The workflow, bullet ranking and delivery format are project choices.
+
 - Structure inspired by Zara Zhang's [frontend-slides](https://github.com/zarazhangrui/frontend-slides)
-  skill (show-don't-ask, one-round questions, support-file table).
+  skill (show-don't-ask and the support-file table).
 - Interview methods: Cognitive Interview (Fisher & Geiselman), Critical Incident
   Technique (Flanagan), Behavioral Event Interview (McClelland), *The Mom Test*
   (Rob Fitzpatrick), OARS from Motivational Interviewing (Miller & Rollnick).
 - Built and tested on a real job search by [@taomatoi](https://github.com/taomatoi).
-
-## License
-
-MIT

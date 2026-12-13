@@ -1,0 +1,34 @@
+# Optional recurring searches
+
+A skill describes a workflow. The host must supply a scheduler. Manual is the default.
+
+1. Only schedule on an explicit request. Resolve missing days, local time, IANA time
+   zone, filters, source access and private output destination. Reuse known choices.
+   Show the next local occurrence, accounting for daylight saving time. Never infer
+   that permission to check email once includes unattended access.
+2. Check the host for an existing matching task. Update it instead of creating a
+   duplicate. If scheduling or persistent private state is unavailable, return the
+   proposed schedule and a reusable manual prompt. Mark it **inactive**.
+3. With a capable host, register the requested recurrence using references to the
+   private records, without copying resumes or inbox contents into task descriptions.
+   Confirm activation only from host confirmation. Save the task reference, time zone,
+   scope and next run if available. Verify pause, change and cancellation requests
+   against the host. Editing the profile alone cannot change a timer.
+
+## Run instructions
+
+> Read the current private profile, material library, tracker and latest run. Use
+> Stage 4 and the verification, tracker, resume and gap references. Check only
+> authorized sources. Return up to five verified new jobs with eligible PDFs in
+> the private workspace. Record coverage, pending checks and errors. Never submit,
+> contact anyone or change external accounts. Leave decisions for the user.
+
+- If another run is active, skip this occurrence. If state is unavailable, leave
+  a pending note without distributing recommendations. Pause for missing facts
+  on the affected job only. Do not wait for an interactive interview.
+- Count manual and scheduled LinkedIn sessions together. Skip LinkedIn without
+  an authorized browser or reliable daily counters. On a limit or challenge stop
+  LinkedIn for the day across runs. Continue other permitted sources.
+- Keep each failed source's last successful timestamp. Resume next time with
+  overlap and deduplication. Report partial coverage even if zero roles qualify.
+  Never turn a failed run into a “no new jobs” report.

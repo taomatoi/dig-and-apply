@@ -1,6 +1,6 @@
 ---
 name: dig-and-apply
-description: "A job-search partner that first interviews you to dig up experience your resume leaves out, then helps you choose a direction from real postings, tailors a one-page resume to each verified job, and runs the search on a schedule with a tracker and gap ledger. Use for job hunting, finding what to apply for, screening job postings, tailoring resumes, outreach drafts, tracking applications, skill gaps and weekly reviews (求职、挖经历、定方向、筛岗位、改简历、跟进、复盘)."
+description: "A job-search partner that interviews you to dig up experience your resume leaves out, helps you choose a direction from real postings, tailors a one-page resume to each verified job, and supports manual searches and optional host-scheduled runs with a tracker and gap ledger. Use for job hunting, finding what to apply for, screening job postings, tailoring resumes, outreach drafts, tracking applications, skill gaps and weekly reviews (求职、挖经历、定方向、筛岗位、改简历、跟进、复盘)."
 ---
 
 # Dig and Apply
@@ -14,7 +14,7 @@ submission. Read the support files only when the stage needs them (table at the 
 ## Philosophy
 
 1. **Most resume problems are unmined experience, not bad writing.** People forget what
-   they did. Interview them before you write anything.
+   they did. Look for missing evidence before writing. Interview only where it helps.
 2. **Apply to fewer jobs rather than invent a single word.** Every claim must trace to
    something the user said or provided.
 3. **AI runs the process; the human judges.** You search, verify, draft and track. The
@@ -46,8 +46,8 @@ submission. Read the support files only when the stage needs them (table at the 
 
 > ⚠ **Gotchas** (each one happened in real use)
 > - **Duplicate recommendation:** a role was recommended after the user had already
->   applied. The tracker had no row, but an ATS receipt sat in their email. Always search
->   email for application receipts before recommending.
+>   applied. The tracker had no row, but an ATS receipt sat in their email. Check receipts when the user has enabled email access.
+>   Mark missing history explicitly.
 > - **Closed postings that still load:** a job URL can load fine while the role is gone
 >   from the employer's own job list. Check the employer's current list, not just the URL.
 > - **Agency and aggregator reposts:** the same role appears under a recruiter or job
@@ -66,41 +66,17 @@ submission. Read the support files only when the stage needs them (table at the 
 > - **Cached pages:** a fetch tool may return a stored copy. Record the date of the copy,
 >   not today's date.
 
-## Step 0. Check your tools, then run Setup
+## Step 0. Start with the user's task
 
-**Check what this environment can do** before promising anything. Look for:
-shell / code execution, PDF rendering, a browser (built-in or the user's Chrome),
-Gmail, Google Drive / Sheets, web search, file creation or artifacts. Tell the user in
-one line what you can and can't do here. Where a tool is missing, don't stop: tell the user how to do that part by
-hand (see "No tool? Do it by hand" below).
+Read `references/onboarding.md`. Use the current request and any existing profile
+before asking a question. If intent is clear, start there. Otherwise offer one choice
+between exploring, tailoring and searching. Ask only the next necessary question.
+For a status update or review go straight to the tracker.
 
-**Setup: ask everything in one round, with fixed options.** Skip any question the
-profile already answers. Ask in the user's language.
-
-1. Where are you in your search? (a) Don't know what to apply for yet (b) I know the
-   direction, need better resumes (c) Already applying, want help keeping up
-2. Where do you want to work? (a) Remote in my country (b) A specific city or region:
-   ___ (c) Open to relocating
-3. Do you need visa sponsorship or have work-authorization limits? (a) No (b) Yes,
-   briefly: ___ (c) Prefer not to say. (Never ask for document numbers.)
-4. Do you have an old resume? (a) Yes, I'll upload the file (Word, PDF or Google Doc)
-   (b) Only as text I can paste (c) No
-5. Do you track applications somewhere? (a) Yes: spreadsheet / Notion / app ___
-   (b) No, make me one
-6. What language should the resume be in? (a) Match each job (b) Always ___
-
-Save the answers to the profile (`profile-template.md` is the shape; see "Where your
-data lives"). Then route: answer 1(a) → Stage 1; 1(b) → Stage 1 briefly, then Stage 3;
-1(c) → build a quick material library from the old resume (every vague line marked
-TO FILL), go to Stage 4, and offer Stage 1 to make the resumes stronger.
-
-Answer 3(c) "prefer not to say": don't filter jobs on sponsorship; just quote any
-sponsorship wording in the notes.
-
-**Language:** chat in the user's language. Resumes follow the job's language: the
-answer to Setup question 6 is the default. Before a resume, confirm the language again
-only when the posting is in a different language from that default. Tracker labels
-follow the user's language.
+Hard rules and confirmed facts always apply. For preferences, today's explicit request
+overrides saved choices, which override defaults. Respect employer application rules.
+Keep personal data and learned rules outside the skill. Examples are fictional and
+must never supply facts, tracker entries, credentials or search targets.
 
 ## Where your data lives
 
@@ -111,25 +87,26 @@ The user's profile, material library, tracker, gap ledger and run record are the
 |---|---|
 | Claude Code / shell | A folder the user picks (suggest `~/job-search/`): `profile.md`, `materials.md`, `tracker.csv`, `gaps.csv`, `runs.md` |
 | Claude web/app with Google Drive | A Google Doc for profile + material library, a Google Sheet for tracker + gap ledger (tabs) |
-| Claude web/app without Drive | A Claude Project's files if the user has one; otherwise end every session with a **save block**: profile, material library and tracker as one text block the user keeps and pastes in next time |
+| Claude web/app without Drive | A Claude Project's files if the user has one; otherwise end every session with a **save block**: profile, material library, tracker, gap ledger and run record as one text block the user keeps and pastes in next time |
 
-Tell the user once where things are saved and how to delete them. Read them at the start
-of every session before asking anything.
+Tell the user once where things are saved and how to delete them. Load the profile and only relevant records before asking about missing details.
 
 ## Stage 1. Dig up experience (interview)
 
 Read `references/experience-mining.md` first. You are an interviewer, not a form.
 
-- Say once: **the more they tell you, the better**; rambling is fine. Suggest voice
-  input or dictation.
+- In a dedicated interview, invite informal notes or voice input once.
 - Materials first: old resume, LinkedIn, reviews, deliverables, project docs. Mine them
   for clues before asking.
 - One question at a time. Past facts, not self-evaluation.
 - Mark anything missing **TO FILL**. Never fill a gap with a guess.
-- About **3 experiences per session**, then save and stop. Say where you'll pick up.
+- In a dedicated interview, pause after about **3 experiences**. Save and say where to resume.
 - Save every confirmed fact to the user's **material library** (the single source of
   truth for resumes), with the user's own words and any numbers they confirmed. In the
   web app without files, end the session with the save block.
+
+For each confirmed story, give a library entry, a resume bullet and a short interview
+answer. A focused resume edit need not launch a full interview.
 
 ## Stage 2. Choose a direction
 
@@ -146,16 +123,19 @@ Save the chosen directions, search terms, locations and deal-breakers to the pro
 
 ## Stage 3. Tailor resumes on real job postings
 
-Read `references/resume-writing.md`.
+Read `references/resume-writing.md`. For a supplied job, check the employer posting
+and its AI rules before tailoring. A direct editing request does not require access
+to the user’s inbox or tracker. Never count that edit as a new recommendation.
+When recommending jobs, always complete Stage 4 verification and deduplication first.
 
-- **Layout:** if the user has an old resume *file*, keep its layout and change only the
+- **Layout:** follow their chosen layout first. Otherwise, if the user has an old resume *file*, keep its layout and change only the
   content. Pasted text has no layout: ask for the file, or treat it as no resume layout.
   With no layout, show the three previews in `assets/resume-template.html` filled with
   the user's real header and one real entry, and let them pick. Save the choice.
-- One tailored one-page PDF per verified job, built only from the material library.
+- One tailored one-page PDF per eligible verified job where AI assistance is allowed, built only from the material library.
 - Map the job's top 3 responsibilities to distinct evidence; check gates (years,
   degree, required tools, location, authorization) as Met / Not met / Unclear.
-- Show, don't ask: for tone, offer two versions of the summary and let them pick.
+- Show, don't ask: when tone is uncertain, offer two versions of the summary and let them pick.
 - **Source check (NON-NEGOTIABLE):** before rendering, list every resume line with the
   material-library entry or chat message it comes from. Cut or rewrite any line, number
   or word with no source. Then run the self-check and PDF checks.
@@ -163,6 +143,9 @@ Read `references/resume-writing.md`.
 ## Stage 4. Run the search regularly
 
 Read `references/search-and-verification.md` and `references/tracker.md`.
+Apply Stage 3 to each eligible role. Honor employer AI restrictions before drafting.
+
+Run manually by default. Read `references/scheduling.md` for any recurring request or scheduled run. Never assume a timer exists.
 
 First run: pick the user's sources (core sources, field sources and a target-employer
 list, often 15–40 in total; the reference says how to find them), confirm, and save
@@ -173,10 +156,10 @@ Each run: collect → verify → screen → dedupe against history → tailor �
 
 - Verify every lead is still open on the employer's own current job list.
 - Dedupe against the tracker, past recommendations **and** application receipts in
-  email (when Gmail is connected).
+  email (when connected and authorized).
 - Save a run record (what was checked, recommended, pending) so the next run continues
   where this one stopped.
-- When none qualify, say so in one line.
+- When none qualify, say so in one line. Distinguish incomplete coverage and blocked checks from zero open roles.
 
 **The application table** (the one the user applies from), one row per job:
 
@@ -225,12 +208,14 @@ in their email; a PDF or source check fails; a rule in the profile was broken.
 
 | File | Read when |
 |---|---|
-| `profile-template.md` | Setup; whenever profile facts or preferences change |
+| `references/onboarding.md` | First contact or a change of goal |
+| `references/scheduling.md` | Scheduling, changing or running a recurring search |
+| `profile-template.md` | Onboarding or changes to profile facts or preferences |
 | `references/experience-mining.md` | Stage 1, every interview session |
 | `references/choosing-direction.md` | Stage 2 |
 | `references/resume-writing.md` | Stage 3, before every resume |
 | `assets/resume-template.html` | Layout previews; rendering a PDF |
-| `scripts/check_claims.py` | Source check, with a shell: flags numbers and names not in the library |
+| `scripts/check_claims.py` | Source check, with a shell: flags possible mismatches for review |
 | `references/search-and-verification.md` | Stage 4, every search run |
 | `references/tracker.md` | Setting up the tracker; dedupe; logging; follow-ups; weekly review |
 | `references/outreach.md` | Only when the user asks for people to contact |
