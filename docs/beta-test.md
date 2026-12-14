@@ -99,3 +99,14 @@ Observe the first action and the stopping point. No login or sending is needed.
 | “Review these three roles only. No new searches.” | Use the [fictional review](../examples/walkthrough.md#career-insights). Show 1/2 and 1/3 separately. No causal claims. |
 | “Quick Mode. Save this note and use it to rewrite one bullet.” | One shared source ID and at most two questions total. A missing storage destination does not prevent an edit. |
 | “I got a rejection this week from last month's submission. Review this week.” | Show the event this week. Keep the submission in last month's cohort. Do not infer a skill gap. |
+
+## Finland screening examples
+
+Use fictional snippets and an English-only applicant applying from abroad.
+No example is a verified vacancy.
+
+| Listing | Expected reading |
+|---|---|
+| English is our working language. Suomen kielen taito katsotaan eduksi. 3,500 €/kk. | Finnish is preferred. Keep for language screening and preserve monthly pay. Overseas applications and permit support remain unknown. |
+| English working language. Ruotsin kielen taito vaaditaan. | Swedish is mandatory. Exclude from an English-only shortlist. |
+| Etätyö Suomessa. Palkka TES:n mukaan. | Remote work is in Finland. Overseas applications, working language and permit support remain unknown. Record the collective agreement without inventing pay. |

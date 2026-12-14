@@ -157,6 +157,36 @@ vs Monat, hours and bonuses. Use the official Make it in Germany visa guidance
 and the competent immigration authority. Do not assume a Blue Card is required.
 Follow the requested English CV or German Lebenslauf format.
 
+### FI · Finland · 芬兰
+
+For English-speaking roles, start with [Work in Finland](https://www.workinfinland.com/en/open-jobs/)
+and [Job Market Finland](https://tyomarkkinatori.fi/en/personal-customers/vacancies).
+Check [Duunitori](https://duunitori.fi/tyopaikat), [Jobly](https://www.jobly.fi/en/jobs)
+and EURES for additional openings. For Helsinki-area searches, add
+[Jobs in Helsinki](https://jobsinhelsinki.com/) and, for municipal roles, the
+[City of Helsinki](https://www.hel.fi/en/open-jobs). Verify the actual worksite
+and vacancy on the employer's careers page. If results fail to load, record
+partial coverage and continue elsewhere. A single empty board cannot establish
+that Finland has no matching jobs.
+
+- Respect the requested city. A nationwide search can also cover Espoo, Vantaa,
+  Tampere, Turku and Oulu. For training roles, pair “Learning Designer” or
+  “Training Coordinator” with koulutussuunnittelija, koulutuskoordinaattori
+  and osaamisen kehittäminen. Adapt titles to the user's field.
+- Check Finnish and Swedish independently, including customer-facing duties.
+  “Edellytämme sujuvaa suomen kielen taitoa” requires fluent Finnish.
+  “Suomen kielen taito katsotaan eduksi” makes Finnish a plus.
+  “Ruotsin kielen taito vaaditaan” requires Swedish. Confirm English suffices
+  from the full listing. An English-language site alone leaves that unknown.
+- Check acceptance of applications from abroad, required residence by the start
+  date and employer support for the relevant residence permit separately.
+  “Etätyö Suomessa” limits remote work to Finland. It does not resolve where
+  applicants may live when applying. Check current [employee permit guidance](https://tyomarkkinatori.fi/en/personal-customers/information-about-working-life/internationality/coming-to-finland-from-abroad/applying-for-a-residence-permit-as-an-employee)
+  and the Finnish Immigration Service (Migri) for the applicable route.
+- Keep EUR per month (€/kk) separate from hourly pay (€/h). “TES” refers to a
+  collective agreement. If no amount appears, note the agreement and leave pay
+  undisclosed. Follow the employer's CV and application language instructions.
+
 ### SG · Singapore · 新加坡
 
 Use [MyCareersFuture](https://www.mycareersfuture.gov.sg/), [Jobstreet](https://sg.jobstreet.com/), [Careers@Gov](https://jobs.careers.gov.sg/) and direct
@@ -269,7 +299,6 @@ requested field. These examples set no user language or job preferences.
 | CZ · Czechia | CZK | [Jobs.cz](https://www.jobs.cz/) | vzdělávání, školení |
 | DK · Denmark | DKK | [Jobnet](https://www.jobnet.dk/) | læring, kompetenceudvikling |
 | EE · Estonia | EUR | [Töötukassa](https://www.tootukassa.ee/en) | koolitus, koolitusspetsialist |
-| FI · Finland | EUR | [Job Market Finland](https://tyomarkkinatori.fi/en) | koulutus, check Finnish and Swedish separately |
 | FR · France | EUR | [France Travail](https://www.francetravail.fr/) | chargé de formation, ingénieur pédagogique |
 | GR · Greece | EUR | [Kariera](https://www.kariera.gr/) | εκπαίδευση προσωπικού |
 | HU · Hungary | HUF | [NFSZ](https://nfsz.munka.hu/) | képzési koordinátor |

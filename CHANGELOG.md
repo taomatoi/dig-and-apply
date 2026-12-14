@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5.1-beta · Finland
+
+- Expand Finland into a detailed profile. Coverage remains 40 markets.
+- Add Work in Finland, Duunitori, Jobly and Jobs in Helsinki alongside Job Market
+  Finland, EURES and employer pages.
+- Check Finnish and Swedish requirements separately, distinguish remote work
+  within Finland from applying abroad, and preserve posted pay periods.
+
 ## v0.5.0-beta · Five modules in one install
 
 - Route requests to Dig My Experience, Career Explorer, Resume Tailor, Job Search

@@ -14,7 +14,7 @@ class RegionalDirectory(unittest.TestCase):
         expected = eu + "GB CH NO IS LI HK SG JP KR AU NZ US CA".split()
         detailed = re.findall(r"^### ([A-Z]{2}) · ", GUIDE, re.M)
         directory = re.findall(r"^\| ([A-Z]{2}) · ", GUIDE, re.M)
-        self.assertCountEqual(detailed, "HK GB IE NL DE SG JP KR AU NZ US CA".split())
+        self.assertCountEqual(detailed, "HK GB IE NL DE FI SG JP KR AU NZ US CA".split())
         self.assertCountEqual(detailed + directory, expected)
 
     def test_local_sources(self):
@@ -29,6 +29,15 @@ class RegionalDirectory(unittest.TestCase):
             for link in links:
                 self.assertEqual(urlsplit(link).scheme, "https")
                 self.assertTrue(urlsplit(link).hostname)
+
+    def test_finland_profile(self):
+        entry = GUIDE.split("### FI · Finland", 1)[1].split("\n### ", 1)[0]
+        hosts = {urlsplit(url).hostname for url in re.findall(r"\]\(([^)]+)\)", entry)}
+        self.assertTrue({"www.workinfinland.com", "tyomarkkinatori.fi", "duunitori.fi",
+                         "www.jobly.fi", "jobsinhelsinki.com"} <= hosts)
+        for cue in ("Finnish", "Swedish", "katsotaan eduksi", "Etätyö Suomessa",
+                    "applications from abroad", "residence permit", "€/kk", "€/h"):
+            self.assertIn(cue, entry)
 
     def test_asia_pacific_profiles(self):
         profiles = dict(re.findall(r"^### ([A-Z]{2}) · (.*?)(?=^##)", GUIDE, re.M | re.S))
