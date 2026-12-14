@@ -11,10 +11,10 @@ GUIDE = (ROOT / "references/regional-search.md").read_text(encoding="utf-8")
 class RegionalDirectory(unittest.TestCase):
     def test_coverage(self):
         eu = "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split()
-        expected = eu + "GB CH NO IS LI HK SG US CA".split()
+        expected = eu + "GB CH NO IS LI HK SG JP KR AU NZ US CA".split()
         detailed = re.findall(r"^### ([A-Z]{2}) · ", GUIDE, re.M)
         directory = re.findall(r"^\| ([A-Z]{2}) · ", GUIDE, re.M)
-        self.assertCountEqual(detailed, "HK GB IE NL DE SG US CA".split())
+        self.assertCountEqual(detailed, "HK GB IE NL DE SG JP KR AU NZ US CA".split())
         self.assertCountEqual(detailed + directory, expected)
 
     def test_local_sources(self):
@@ -29,6 +29,21 @@ class RegionalDirectory(unittest.TestCase):
             for link in links:
                 self.assertEqual(urlsplit(link).scheme, "https")
                 self.assertTrue(urlsplit(link).hostname)
+
+    def test_asia_pacific_profiles(self):
+        profiles = dict(re.findall(r"^### ([A-Z]{2}) · (.*?)(?=^##)", GUIDE, re.M | re.S))
+        for code, currency, authority in [
+            ("JP", "JPY", "www.mofa.go.jp"),
+            ("KR", "KRW", "www.visa.go.kr"),
+            ("AU", "AUD", "immi.homeaffairs.gov.au"),
+            ("NZ", "NZD", "www.immigration.govt.nz"),
+        ]:
+            with self.subTest(market=code):
+                entry = profiles[code]
+                self.assertIn(currency, entry)
+                hosts = {urlsplit(url).hostname for url in re.findall(r"\]\(([^)]+)\)", entry)}
+                self.assertIn(authority, hosts)
+                self.assertGreaterEqual(len(hosts), 3)
 
     def test_packaged_reference(self):
         skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")

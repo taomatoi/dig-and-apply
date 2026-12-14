@@ -141,6 +141,9 @@ whose duties match the user's directions even when the title has a word that sou
 
 Record working language evidence and any required proficiency. Distinguish mandatory,
 preferred and unknown. Hold unresolved hard requirements outside the application table.
+For cross-border searches use the three checks in `regional-search.md`. Report
+English sufficiency, acceptance of applications from abroad and employer visa
+support separately in the notes, without adding columns to the application table.
 Preserve original salary currency, period and basis in Pay. Keep quotes in screening notes.
 
 Skip, with the reason, when:
@@ -153,7 +156,7 @@ Skip, with the reason, when:
 
 Apply explicit "or equivalent experience" paths. Ignore platform match scores.
 
-## 4. Work authorization and sponsorship (only if the profile says it matters)
+## 4. Work authorization and sponsorship (when relevant to the request or profile)
 - For each hiring country, compare the exact wording to separately confirmed needs **now** and **in the future**.
   An explicit conflict at either time goes in the separate authorization exclusions
   with the quote and reason. For example, “no sponsorship now or in the future”

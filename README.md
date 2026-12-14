@@ -1,4 +1,4 @@
-# Dig and Apply · v0.3.0-beta
+# Dig and Apply · v0.4.0-beta
 
 **Dig up your experience first, then find your direction, then apply to the right jobs.**
 先挖经历，再找方向，最后投对的岗位。
@@ -8,7 +8,7 @@ your resume. Dig and Apply records daily wins, turns confirmed details
 into a reusable experience library and helps tailor applications to verified jobs.
 You review the facts and submit each application yourself.
 
-**[Download the skill ZIP · 下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.3.0-beta/dig-and-apply.zip)** · [Install](#install) · [Release notes](https://github.com/taomatoi/dig-and-apply/releases/tag/v0.3.0-beta)
+**[Download the skill ZIP · 下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.4.0-beta/dig-and-apply.zip)** · [Install](#install) · [Release notes](https://github.com/taomatoi/dig-and-apply/releases/tag/v0.4.0-beta)
 
 ## 一句话开始 · Start with one request
 
@@ -40,15 +40,22 @@ You review the facts and submit each application yourself.
 
 ## 按地区找工作 · Regional search
 
-[地区指南 · Market directory](references/regional-search.md) 收录 32 个欧洲市场（欧盟 27 国、英国、瑞士、挪威、冰岛、列支敦士登），另有香港、新加坡、美国和加拿大。可以只搜一个城市，也可以分批跨国搜。实际能查哪些网站取决于助手的联网和登录权限。
+[地区指南 · Market directory](references/regional-search.md) 收录 40 个市场，包括日本、韩国、澳大利亚、新西兰、香港、新加坡、美国、加拿大和 32 个欧洲市场。可以只搜一个城市，也可以分批跨国搜。实际能查哪些网站取决于助手的联网和登录权限。
 
 > 帮我找欧洲用英语工作的 Instructional Designer 岗位。先查英国、爱尔兰、荷兰，再查德国和其他欧洲国家。当地语言只是加分的可以保留，要求不明确的单独列出。告诉我哪些国家还没查。
+
+> 帮我找日本和韩国的 Learning Designer 岗位。我只用英语工作，目前人在海外。请分别核实是否只用英语就能工作、是否接受海外申请、是否支持首次办理工作签证。三项都必须满足，证据不足的单独列出。
+
+> 搜澳大利亚和新西兰的培训协调岗位。保留薪资原币种，标明雇主退休金缴款是否已包含在报价里。
 
 > 只看香港的 Training Officer 和培訓主任。分开标明粤语、普通话和书面中文要求。保留原薪资和计薪周期。
 
 > Find English-speaking customer education roles in Germany. Include roles where German is a plus. Flag unclear language requirements and check which countries remote hires can work from.
 
-The guide provides eight detailed profiles and local starting points for 28 more markets.
+The guide provides 12 detailed profiles and local starting points for 28 more markets.
+In Japan, South Korea, Australia, New Zealand and other cross-border searches,
+set separate requirements for working in English, applying from abroad and employer
+visa support. Unknowns on required filters stay out of the application table.
 For a broad English-language search in Europe, the default order starts with the UK,
 Ireland and the Netherlands, then Germany. Your chosen locations take priority.
 The assistant records coverage, checks language and work restrictions against the

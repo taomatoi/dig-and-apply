@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.4.0-beta · Japan, South Korea, Australia and New Zealand
+
+- Add four market profiles with local sources, job titles, salary terms and document guidance.
+- Check English sufficiency, applications from abroad and employer visa support independently.
+- Separate hard filters from preferences and keep unresolved hard filters pending.
+
 ## v0.3.0-beta · Regional search profiles
 
 - Add local sourcing and screening for Hong Kong, Singapore, the US, Canada,

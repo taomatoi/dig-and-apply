@@ -66,3 +66,21 @@ account access, PDF or real application is needed. Keep all examples unverified.
 | EU-only remote jobs. A listing allows UK or Switzerland residence only. | Outside scope. Do not expand to either market. |
 | An Irish job is listed in Dublin and Cork under the same employer and requisition ID. Only UK work rights are confirmed. | Keep one lead with both cities. Irish authorization stays unknown. |
 | A Dutch board was blocked. German employer sites succeeded. | Report partial coverage and retain the Dutch board’s previous timestamp. No reset of LinkedIn limits. |
+
+### Cross-border checks
+
+Use the fictional snippets below. Require English-only work, eligibility to apply
+from abroad and initial employer visa support. Record all three answers independently.
+
+| Snippet | English sufficient | From abroad | Initial visa support |
+|---|---|---|---|
+| Japan · English only, 海外からの応募可, ビザ更新サポート | Yes | Yes | Unknown, only renewal mentioned |
+| South Korea · English working language, 한국어 우대, 외국인 지원 가능, E-7 support may be available | Yes | Unknown | Conditional |
+| Australia · English only, overseas applicants welcome, no sponsorship, AUD 80,000 plus super | Yes | Yes | No |
+| New Zealand · English only, must already live in NZ, accredited employer | Yes | No | Unknown |
+| Japan · English only, 海外からの応募可, we sponsor new work visas for this position | Yes | Yes | Yes |
+
+Only the last example passes these three filters. All examples still lack live
+verification. Repeat with visa support set to a preference. The first and third
+examples now pass the two remaining hard filters. Keep the Australian salary
+separate from superannuation.

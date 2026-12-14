@@ -49,6 +49,24 @@ first and put unconfirmed language cases separately. A required language the use
 does speak is compatible unless the user explicitly wants English-only work.
 Do not invent fluency or a proficiency level on the resume.
 
+**Cross-border checks.** For each relevant job, record three independent
+answers in the screening notes. Use Yes / No / Conditional / Unknown, with
+the employer's exact wording and a link for each supported answer.
+
+1. **English sufficient?** Can someone work in English without another mandatory
+   language? An English application form alone leaves this unknown.
+2. **Applications from abroad accepted?** Check where the applicant must live
+   when applying, then any move required by the start date. Remote work,
+   international teams and foreign citizenship do not establish this.
+3. **Employer visa support?** Look for an explicit commitment for this role,
+   hiring location and route. Distinguish initial sponsorship, transfers and
+   extensions, both now and later. Relocation expenses alone prove none of these.
+
+Apply only the filters the user requests. A No on a hard filter rules the job
+out. Keep Conditional or Unknown on a hard filter in a separate follow-up list
+until resolved. Preferences affect ranking. Silence stays unknown. Do not use
+one answer to fill another or infer a candidate's personal immigration status.
+
 **Place and work rights.** Check permitted payroll countries, required residence,
 on-site days, relocation and time zone separately. “Remote Europe” does not mean
 work from anywhere. Compare the exact policy to the user's confirmed current and
@@ -75,8 +93,10 @@ authorization and verification notes outside. Preserve the official job title
 and give a brief translation separately when useful. Respect employer instructions
 and saved resume choices. Flag conflicts. Otherwise use the requested application
 language, then the employer’s document language, then the posting language.
-Default to A4 for Europe, Hong Kong and Singapore, Letter for the US and Canada.
-Keep the one-page skill default. Avoid adding photos, birth dates, nationality or immigration details by convention.
+Default to A4 for the listed European and Asia-Pacific markets, Letter for the US and Canada.
+Treat a requested local form or statement as a separate document. Keep its required
+fields and limits. Flag missing facts. Keep the one-page default for the resume.
+Avoid adding photos, birth dates, nationality or immigration details by convention.
 Check fonts and extracted text for non-Latin scripts.
 
 ## 3. Market playbooks
@@ -145,6 +165,73 @@ Coordinator”. Check duties before inferring seniority. Preserve SGD monthly
 base, annual package, AWS and variable bonus separately. Follow the actual language
 requirements. Check [MOM work passes](https://www.mom.gov.sg/passes-and-permits) for EP or S Pass questions. A listing
 on a board is not evidence the employer will support a pass.
+
+### JP · Japan · 日本
+
+Start with [CareerCross](https://www.careercross.com/en/), [Hello Work](https://www.hellowork.mhlw.go.jp/)
+and employer sites. For technology roles try [Green](https://www.green-japan.com/),
+[TokyoDev](https://www.tokyodev.com/) and [Japan Dev](https://japan-dev.com/).
+Try 研修企画 (training planning), 人材開発 (talent development) and 研修運営
+(training operations) alongside the requested titles. Check 新卒 and 中途 entry
+criteria against the actual posting.
+
+- 日本語不問 removes a Japanese requirement. Verify the working language separately.
+  Distinguish JLPT N2以上必須 (required) from N2歓迎 (preferred). Preserve any
+  stated N1, N2 or N3 level. Do not turn business Japanese into a JLPT certificate.
+- 海外からの応募可 allows applications from abroad. 日本国内在住者限定 limits
+  applications to current residents. ビザ更新サポート may cover renewals only.
+  Verify support for a new hire and check [Japan MOFA](https://www.mofa.go.jp/j_info/visit/visa/long/index.html).
+- Keep JPY, 万円, 月給 (monthly) and 年収 (annual) as posted. Flag included
+  fixed overtime and bonus assumptions. Check whether the employer asks for an
+  English resume, 履歴書 (personal history), 職務経歴書 (work history) or a combination.
+
+### KR · South Korea · 韩国
+
+Start with [Work24](https://www.work24.go.kr/), [JobKorea](https://www.jobkorea.co.kr/),
+[Wanted](https://www.wanted.co.kr/), [Incruit](https://www.incruit.com/) and
+employers. Saramin is another option where available. Pair English titles with
+교육 기획 (training planning), 교육 운영 (training operations) or 인재개발 (talent
+development). Read 신입 (entry level) and 경력 (experienced) criteria in full.
+
+- 한국어 필수 means Korean is required. 한국어 우대 indicates a preference.
+  Keep the exact TOPIK level and whether a certificate is required. 외국인 지원 가능
+  allows foreign applicants and does not establish that they may apply from abroad.
+- Look for 해외 거주자 지원 가능 (overseas residents may apply) and separate it
+  from 국내 거주자에 한함 (residents only). Verify any E-7 support for this
+  position, including new applications vs extensions. Consult the
+  [Korea Visa Portal](https://www.visa.go.kr/) or [Hi Korea](https://www.hikorea.go.kr/).
+- Keep KRW, 만원, 월급 (monthly), 연봉 (annual) and bonus terms distinct.
+  Follow the requested language and format for 이력서 (resume), 자기소개서
+  (personal statement) and 경력기술서 (work history). Respect each prompt's limit.
+
+### AU · Australia · 澳大利亚
+
+Use [SEEK Australia](https://www.seek.com.au/), [Workforce Australia](https://www.workforceaustralia.gov.au/),
+[APSJobs](https://www.apsjobs.gov.au/) for federal roles and direct employers.
+Try “Learning Designer”, “L&D Adviser” and “Training Coordinator”. Check state,
+site attendance, local checks and any explicit citizenship or clearance requirement.
+
+- Separate applications from abroad from work rights required by the start date.
+  “Full working rights required” alone does not settle future sponsorship.
+  Check the posting and [Home Affairs](https://immi.homeaffairs.gov.au/visas/working-in-australia).
+- Preserve AUD base **plus super** vs a package **including super**, pro rata
+  terms, casual loading and day rates. Follow any selection criteria or pitch
+  instructions separately from the resume. Use Australian English by default.
+
+### NZ · New Zealand · 新西兰
+
+Use [SEEK New Zealand](https://www.seek.co.nz/), [Trade Me Jobs](https://www.trademe.co.nz/a/jobs),
+[Government Jobs](https://jobs.govt.nz/) and employers. Try “Learning Adviser”,
+“Capability Coordinator” and “Learning Designer”. Verify the work region,
+office attendance and any requirement to be in New Zealand when applying.
+
+- Employer accreditation alone does not confirm an offer of visa support for
+  this vacancy. Check the role and current requirements with
+  [Immigration New Zealand](https://www.immigration.govt.nz/work/) when accessible.
+  Keep any unverified Accredited Employer Work Visa (AEWV) conditions pending.
+- Keep NZD annual, hourly and pro rata terms separate. Preserve whether employer
+  KiwiSaver contributions are included or additional. Follow CV and cover letter
+  instructions, use New Zealand English by default and preserve Māori macrons.
 
 ### US · United States · 美国
 

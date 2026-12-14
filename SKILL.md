@@ -96,9 +96,10 @@ must never supply facts, tracker entries, credentials or search targets.
 
 Read `references/regional-search.md` before finding real examples, screening a
 supplied job, tailoring a full resume or running a search (Stages 2–4). Use the
-requested markets and only the relevant entries. Check working language, remote
-residence, work rights and pay terms per country. Keep Quick Mode's question limit.
-Skip this setup for a daily note or an isolated bullet.
+requested markets and only the relevant entries. For cross-border searches check
+English sufficiency, acceptance of applications from abroad and visa support
+independently. Check remote residence, work rights and pay terms per market.
+Keep Quick Mode's question limit. Skip this setup for a daily note or an isolated bullet.
 
 ## Where your data lives
 

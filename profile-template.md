@@ -25,6 +25,10 @@ Leave unknowns open. Keep one-off requests separate from durable preferences.
 - Country, cities, priority and exclusions:
 - Remote hiring locations, residence, relocation and time zone constraints:
 - Working languages, confirmed spoken and written levels, required vs preferred:
+- For each, specify required / preferred / no filter when relevant:
+  - English alone is sufficient for work:
+  - Applications accepted from abroad:
+  - Employer visa support for the requested route:
 - Local title variants, boards and target employers:
 - Pay floor if any, currency, period, hours, base vs total, gross vs net:
 - Application language and page size overrides:

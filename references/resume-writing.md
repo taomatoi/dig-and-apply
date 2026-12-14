@@ -48,6 +48,9 @@ For a full application, check `regional-search.md`. Use the requested or saved
 language and flag conflicts with employer document requirements before delivery.
 Absent a preference, follow the employer's instructions, then the posting language.
 Translating a resume supplies no evidence of the candidate's language proficiency.
+For requested local forms, personal statements or selection criteria, follow the
+posting's format and length for each item. Apply the same source checks. Do not
+substitute the one-page resume for required documents or label a partial set complete.
 
 ## Layout
 Follow the user’s explicit layout preference first. Otherwise use these defaults.
@@ -164,7 +167,7 @@ group, each tagline part.
 
 ## PDF rendering (when a shell is available)
 - Set HTML `lang` and CSS `@page` size before rendering. If unspecified, use A4
-  for Europe, Hong Kong and Singapore or Letter for the US and Canada. Render with
+  for the listed European and Asia-Pacific markets or Letter for the US and Canada. Render with
   headless Chromium (Playwright `page.pdf`, `preferCSSPageSize`, headers/footers off).
   Verify the actual page size, page count and extracted names, accents and scripts.
 - If Chromium can't be installed (some sandboxes block the download), use WeasyPrint:
