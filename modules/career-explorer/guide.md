@@ -1,14 +1,16 @@
-# Choosing a direction
+# Career Explorer
 
-Read this in Stage 2. Goal: 1–3 target directions the user wants AND their evidence
-supports, each backed by real postings they reacted to. Show, don't ask.
+Start with interests and available evidence. A prior interview is optional.
+Return 1–3 directions, the supporting facts, uncertainties and titles to try.
+Save only directions the user confirms. Use the requested
+level of questioning. Stop after exploration unless a search was also requested.
 
 ## Order (do not reorder)
 
 ### 1. Interests first (with options)
 Use the following prompts as needed, one at a time in the user's language. Skip known answers.
 - What kind of work did you enjoy most in your past experience? (pick from what you
-  heard in Stage 1, e.g. "explaining things to people", "building tools", "organizing
+  already know, e.g. "explaining things to people", "building tools", "organizing
   processes", "analyzing data", "writing") + other
 - What do you want to avoid? (e.g. sales quotas, heavy travel, live teaching every day,
   people management, shift work) + other
@@ -29,10 +31,10 @@ the missing evidence separately. Revising lessons using student quizzes supports
 assessment design. It does not establish employee training or LMS administration.
 
 ### 3. Show real postings
-Select sources and title variants for the requested markets in `regional-search.md`.
+Select sources and title variants for the requested markets in `references/regional-search.md`.
 Show location and any decisive language requirement with each example.
 For each remaining direction, find 2–3 **real, current** postings (light check from
-`search-and-verification.md`: page open, date noted, labeled "not fully verified").
+`references/search-and-verification.md`: page open, date noted, labeled "not fully verified").
 Prefer employer or ATS pages over aggregators. For each, show title, company, location, 2–3 core duties
 in plain words, and one line on why it fits or stretches. Then ask:
 "Which of these tasks would you like to do most often?"

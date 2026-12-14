@@ -1,16 +1,25 @@
-# Dig and Apply · v0.4.0-beta
+# Dig and Apply · v0.5.0-beta
 
-**Dig up your experience first, then find your direction, then apply to the right jobs.**
-先挖经历，再找方向，最后投对的岗位。
+**One skill, five ways to start.** Record a win, explore a career direction,
+tailor a resume, search for jobs or review what is holding you back.
+Use plain language in Codex, Claude Code or Claude. You review the facts
+and submit every application yourself.
 
-**An AI agent skill for Codex, Claude Code and Claude.** Start with one line from
-your resume. Dig and Apply records daily wins, turns confirmed details
-into a reusable experience library and helps tailor applications to verified jobs.
-You review the facts and submit each application yourself.
+**只装一次，直接说你现在想做什么。** 五个模块共用你授权读取的私人素材和求职记录，可以从任一项开始。
 
-**[Download the skill ZIP · 下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.4.0-beta/dig-and-apply.zip)** · [Install](#install) · [Release notes](https://github.com/taomatoi/dig-and-apply/releases/tag/v0.4.0-beta)
+**[Download the skill ZIP · 下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.5.0-beta/dig-and-apply.zip)** · [Install](#install) · [Release notes](https://github.com/taomatoi/dig-and-apply/releases/tag/v0.5.0-beta)
 
-## 一句话开始 · Start with one request
+## 选一句直接试 · Start anywhere
+
+| 模块 | 你可以这样说 | 会得到什么 |
+|---|---|---|
+| [Dig My Experience](modules/experience/guide.md) | 我今天做了一份入职指南，先帮我记下来。 | 一条有来源的素材和保存状态 |
+| [Career Explorer](modules/career-explorer/guide.md) | 我喜欢写教程，有哪些岗位适合我？ | 1–3 个可探索的方向、依据和岗位示例 |
+| [Resume Tailor](modules/resume-tailor/guide.md) | 只改这条 bullet，保留我实际负责的范围。 | 单条修改，或按要求为已核实的职位定制整份简历 |
+| [Job Search](modules/job-search/guide.md) | 帮我搜日本和韩国的英语岗位。 | 经过核实、去重的岗位和待确认项，也可以只更新投递状态 |
+| [Career Insights](modules/career-insights/guide.md) | 看这几份 JD 和我的简历，最值得先补什么？ | 按证据归类的问题、影响范围和一个优先行动 |
+
+**一条可复制的试用指令**
 
 > 请使用 https://github.com/taomatoi/dig-and-apply 里的技能。先读取 SKILL.md 和相关参考文件。请用 Quick Mode 帮我记录今天完成的一件事。先问我做了什么。如果不能保存，给我一条可以复制的记录。
 
@@ -64,15 +73,31 @@ immigration eligibility or guarantee access to a job board.
 
 ## What it does
 
-| Stage | What happens | What you get |
+Choose any task in plain language. The skill loads the relevant guide. Quick Mode
+and Deep Dive Mode control how many questions you want, across all five modules.
+A full search can use several modules. A single edit stops after the edit.
+
+### Career Insights · 求职复盘
+
+每轮搜索结束会分别列出本轮和累计最常见的三项缺口，标注分母、硬要求和加分项。你也可以单独提供一份 JD 或投递表请求复盘。缺少历史数据时，只分析手上能核实的部分。
+
+| Type | 需要确认的区别 | Action |
 |---|---|---|
-| 1. Dig up experience | An interview, one question at a time, grounded in your own material. Voice input welcome. | A material library of your real stories, with a resume bullet and interview answer for each confirmed story |
-| 2. Choose a direction | Your interests → what your evidence supports → real, current postings you react to | 1–3 target directions and the search terms for them |
-| 3. Tailor resumes | One resume per real job posting, only from your material library | One-page PDFs, keyword and change tables |
-| 4. Run the search | Collect, verify the posting is really open, dedupe against what you already applied to, tailor, track | An application table: apply link + matching resume per row, plus a gap ledger |
+| Skill | 确认还不会用岗位要求的工具 | Practice a specific task |
+| Evidence | 做过，但缺少岗位要求的作品或证明 | Find a redacted example |
+| Resume | 素材已有，投递版本没写清楚 | Revise the relevant line |
+| Experience | 缺实际年限或特定场景经验 | Explore adjacent roles |
+| Market | 签证、居住地或语言硬要求与个人条件冲突 | Adjust the search separately |
+
+**虚构示例**　3 个相关岗位中，1 个要求当地居住，另外 2 个中有 1 个要求你确认还不会的工具。报告会分别写“居住地限制 1/3”和“工具缺口 1/2”。素材里没提到的能力会标为待确认。仅凭拒信或没有回复，无法判断简历出了什么问题。
+
+Ask for a weekly review to compare application cohorts, separate this week's
+events from older submissions and choose one concrete growth task. The skill
+distinguishes employer feedback from possible explanations. See the
+[worked example](examples/walkthrough.md#career-insights).
 
 **Key features**
-- **Interview, not a form.** Built on the Cognitive Interview, Critical Incident
+- **Guided interviews.** Built on the Cognitive Interview, Critical Incident
   Technique, Behavioral Event Interview, The Mom Test and OARS.
 - **Show, don't ask.** You choose directions and resume tone by reacting to real
   postings and real drafts.
@@ -90,8 +115,8 @@ immigration eligibility or guarantee access to a job board.
 ## Install
 
 The [Agent Skills](https://agentskills.io/) package has one folder named
-`dig-and-apply`. It contains `SKILL.md`, the profile template, references,
-the resume template and a Python helper. Review the files before installing.
+`dig-and-apply`. It contains one `SKILL.md`, five module guides, shared rules,
+references, a resume template and two optional local Python helpers. Review the files before installing.
 Use the **dig-and-apply.zip** release asset. GitHub's automatically generated
 source archives include development files and a different folder name.
 
@@ -100,7 +125,12 @@ source archives include development files and a different folder name.
 | [Codex](https://developers.openai.com/codex/skills/) with local skill discovery | Extract the ZIP. Put the folder in `~/.agents/skills/` for personal use or `.agents/skills/` inside a project for that project. Check for `dig-and-apply/SKILL.md` inside the chosen directory. Open a new session and invoke `$dig-and-apply`. |
 | Claude Code | Extract the ZIP. Put the folder in `~/.claude/skills/` and start a session with `/dig-and-apply`. |
 | [Claude web or desktop](https://support.claude.com/en/articles/12512180-use-skills-in-claude) | Upload the intact ZIP in Plugins → Add → Upload plugin. On the Customize layout, use Skills → + → Create skill → Upload a skill. Enable file creation and code execution if needed. Organization settings may restrict uploads. |
-| File-based chat, including ChatGPT | Attach the extracted `SKILL.md` and relevant references, then ask the assistant to follow them in the current chat. Check that the host can read the files before relying on them. |
+| File-based chat, including ChatGPT | Attach the extracted `SKILL.md`, the requested module guide and any needed support files, then ask the assistant to follow them in the current chat. Check that the host can read the files before relying on them. |
+
+**Updating from v0.4 or earlier** · Replace the whole skill folder or re-upload the
+new ZIP. Files have moved. Keep private records outside the skill. Continue using
+the existing profile, library, tracker and gap ledger. No migration is required.
+旧版用户请整体更新技能包，原有私人素材、投递表和缺口记录继续使用。历史统计缺少岗位明细时会单独标注。
 
 Try “Use dig-and-apply to interview me about a project. Ask one question at a time.”
 Keep personal files outside the skill and any shared repository.
@@ -124,12 +154,12 @@ If storage is unavailable, copy the unsaved entry somewhere private. The skill
 does not provide a hosted account or guarantee cross-chat memory.
 
 Start with any of these:
-- "I don't know what jobs to apply for." → starts with the interview
+- "I don't know what jobs to apply for." → compares interests with available evidence
 - "Help me rewrite my resume for this job: <paste the posting>" → tailors one resume
 - "Run my job search." → collects, verifies, dedupes and delivers the application table
 - "I applied to the Acme one." / "Interview next Tuesday." → updates your tracker
 - "What should I learn next?" → reads your gap ledger
-- "Weekly review." → what happened this week and the next 3 actions
+- "Weekly review." → weekly events, up to 3 actions and one growth task
 
 When the task is unclear, the skill asks one clarifying question. It reuses preferences from your available private profile.
 
@@ -137,35 +167,20 @@ Search runs are manual by default. Recurring runs require an explicit request,
 a host scheduler, access to private state and confirmation that the task is active.
 The skill itself has no background process.
 
-## Philosophy
-
-1. **Most resume problems are unmined experience, not bad writing.** People forget what
-   they did. Check the evidence first.
-2. **Apply to fewer jobs rather than invent a single word.**
-3. **AI runs the process; you make the judgment calls.** You choose, you approve facts,
-   you click Submit.
-4. **Show, don't ask.** Reacting to a real posting tells you more than answering "what
-   are you good at?".
-5. **Every failure becomes a rule.** When something goes wrong, it's written into your
-   profile so it doesn't happen again.
-
 ## Files
 
 ```
-SKILL.md                              the workflow and hard rules
-profile-template.md                   your preferences, directions, do-not-claim list
-references/onboarding.md             first task and profile preferences
-references/scheduling.md             optional host-managed searches
-references/experience-mining.md       Stage 1 interview guide
-references/choosing-direction.md      Stage 2
-references/resume-writing.md          Stage 3 tailoring, self-check, PDF
-references/regional-search.md        local sources, language, work rights and pay
-references/search-and-verification.md Stage 4 sources, LinkedIn limits, verification
-references/tracker.md                 tracker, dedupe, logging, weekly review
-references/outreach.md                drafts for people to contact (on request)
-references/gap-ledger.md              skill gaps → learning plan
-assets/resume-template.html           three resume layouts
-scripts/check_claims.py               flags possible discrepancies for manual review
+SKILL.md                          single entry point, task selection and hard rules
+modules/experience/               work notes and interviews
+modules/career-explorer/          evidence, directions and example jobs
+modules/resume-tailor/            bullet edits and application documents
+modules/job-search/               search, tracking, scheduling and outreach drafts
+modules/career-insights/          gap analysis and weekly reviews
+shared/                           private profile template, library, fact checks and privacy
+references/                       onboarding, market profiles and job verification
+assets/resume-template.html       three resume layouts
+scripts/check_claims.py           optional checks of extracted text
+scripts/gap_summary.py            optional counts from classified job records
 ```
 
 ## Privacy

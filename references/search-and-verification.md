@@ -1,8 +1,10 @@
 # Search, verification and screening
 
-Read this before every search run (Stage 4) and when finding postings for Stage 2.
+Job Search uses the entire guide. Career Explorer uses sources, safety and the
+light check. Resume Tailor uses verification on a supplied job without discovery
+or application-history access.
 
-Read `regional-search.md` for the user's target countries. Track each market
+Read `references/regional-search.md` for the user's target countries. Track each market
 separately while sharing a single job history and LinkedIn usage counter.
 
 ## 0. Run record (save as you go)
@@ -62,7 +64,7 @@ Trial sources in the target country first. Several examples below primarily serv
   (often the autumn a year before start): tell the user the timing.
 - **Government:** the official government jobs site for their country, state or city.
 
-### Picking sources (once, in Stage 2 or the first Stage 4 run)
+### Picking sources (once, in Career Explorer or the first Job Search run)
 1. If unknown and useful, ask “Where do people in your field look for jobs?”
 2. Search for the field: "best job boards for <role>", "where do <role>s find jobs".
 3. Check professional associations for the field; many run job boards.
@@ -117,7 +119,7 @@ postings read, shortlisted, pending, skipped by main reason.
 - **Date of the check:** if the fetch tool says it returned a stored copy, record the
   copy's date. A copy more than a few days old counts as "needs verification" before
   tailoring.
-- **Stage 2 is lighter:** when showing postings only to learn what the user likes, the
+- **Career Explorer is lighter:** when showing postings only to learn what the user likes, the
   page being open is enough; label it "not fully verified". Run the full checks before
   tailoring a resume.
 - **Aggregator and agency reposts:** find the employer's original posting and check it
@@ -141,7 +143,7 @@ whose duties match the user's directions even when the title has a word that sou
 
 Record working language evidence and any required proficiency. Distinguish mandatory,
 preferred and unknown. Hold unresolved hard requirements outside the application table.
-For cross-border searches use the three checks in `regional-search.md`. Report
+For cross-border searches use the three checks in `references/regional-search.md`. Report
 English sufficiency, acceptance of applications from abroad and employer visa
 support separately in the notes, without adding columns to the application table.
 Preserve original salary currency, period and basis in Pay. Keep quotes in screening notes.
@@ -174,7 +176,7 @@ Apply explicit "or equivalent experience" paths. Ignore platform match scores.
   **Never preset a Yes/No answer.**
 
 ## 5. Dedupe against history
-See `tracker.md` ("Before recommending"). Never treat missing history as empty.
+See `modules/job-search/tracker.md` ("Before recommending"). Never treat missing history as empty.
 Merge one employer requisition advertised in multiple countries, retaining all
 eligible locations and their respective pay bands. Check distinct requisition IDs
 separately even when titles match.

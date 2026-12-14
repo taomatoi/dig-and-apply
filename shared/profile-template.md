@@ -40,7 +40,7 @@ Leave unknowns open. Keep one-off requests separate from durable preferences.
 - Any rule about which jobs count (e.g. must relate to your degree):
 - Notes to flag on postings (e.g. E-Verify participation):
 
-## Directions (from Stage 2, in priority order)
+## Directions (from Career Explorer, in priority order)
 | direction | titles to search | why it fits (evidence) |
 |---|---|---|
 |  |  |  |
@@ -74,18 +74,18 @@ Residency limits (where you can legally/practically live):
 
 ## Material library
 Location (file or doc):
-(Shared by Quick Mode and Deep Dive Mode. Update the same entry for the same experience. See references/experience-mining.md.)
+(Shared by Quick Mode and Deep Dive Mode. Update the same entry for the same experience. See shared/material-library.md.)
 
 ## Tracker
 - Where: my own ___ / Google Sheet ___ / CSV at ___
 - Column mapping (if using your own):
-- Gap ledger location:
+- Gap ledger location (include per-job evidence or link to the run record):
 - Run record location:
 
 ## Accounts and sources
 - LinkedIn: signed-in browser available? yes / no · Premium? yes / no
 - Gmail connected (for job alerts and application receipts)? yes / no
-- Field sources to check (every one that passed the trial; see search-and-verification.md):
+- Field sources to check (every one that passed the trial; see references/search-and-verification.md):
 - Target employers to check directly (20–50 is normal; note the ATS each uses):
 - Schools for alumni outreach:
 

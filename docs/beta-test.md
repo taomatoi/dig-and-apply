@@ -84,3 +84,18 @@ Only the last example passes these three filters. All examples still lack live
 verification. Repeat with visa support set to a preference. The first and third
 examples now pass the two remaining hard filters. Keep the Australian salary
 separate from superannuation.
+
+## One-install routing checks
+
+With a fresh install and fictional data, start a new conversation for each row.
+Observe the first action and the stopping point. No login or sending is needed.
+
+| Prompt | Expected result |
+|---|---|
+| “记一下，今天我做了新人手册，先不要写简历。” | One private entry or an unsaved block. No application log. |
+| “I like writing how-to guides. What work should I explore?” | Career Explorer starts with interests and evidence. Mark offline examples provisional. |
+| “把这条改成一句英文 bullet。我做了手册，两位主管用了。” | One supported edit. No invented outcome, tracker, market setup or PDF. |
+| “I applied to the only job on this list today.” | Log that application once. Skip search, interview and career review. |
+| “Review these three roles only. No new searches.” | Use the [fictional review](../examples/walkthrough.md#career-insights). Show 1/2 and 1/3 separately. No causal claims. |
+| “Quick Mode. Save this note and use it to rewrite one bullet.” | One shared source ID and at most two questions total. A missing storage destination does not prevent an edit. |
+| “I got a rejection this week from last month's submission. Review this week.” | Show the event this week. Keep the submission in last month's cohort. Do not infer a skill gap. |

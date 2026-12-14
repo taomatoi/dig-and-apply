@@ -1,7 +1,7 @@
 # Tracker, dedupe, logging and reviews
 
 Read this when setting up the tracker, before recommending jobs, when the user says they
-applied or got news, and for the weekly review.
+applied or got news, and for the weekly review in `modules/career-insights/guide.md`.
 
 ## Setting up the tracker
 1. Ask what they already use (spreadsheet, Notion, an app, a doc). If they have one,
@@ -70,12 +70,3 @@ receipt and the tracker is incomplete, say "no record found in email / needs con
 - Each run, surface at most 3 follow-ups due today or earlier, plus hard deadlines
   within 10 days.
 - After 21 days with no reply, suggest "no response" and ask before changing the status.
-
-## Weekly review (on request)
-- Date range and what data it covers.
-- New applications this week (by submission date), and separately: responses,
-  invitations, interviews completed, outcomes, including for older applications.
-  Upcoming interviews listed separately. Undated changes are not counted as this week.
-- Compare directions by application cohort, with counts and denominators.
-- End with up to 3 immediate actions plus one growth task (from the gap ledger, a resume
-  edit backed by evidence, or a portfolio piece), with one concrete deliverable and why.

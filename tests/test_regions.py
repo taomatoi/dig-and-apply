@@ -48,8 +48,8 @@ class RegionalDirectory(unittest.TestCase):
     def test_packaged_reference(self):
         skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
         self.assertIn("| `references/regional-search.md` |", skill)
-        for filename in ["search-and-verification", "resume-writing", "scheduling"]:
-            text = (ROOT / f"references/{filename}.md").read_text(encoding="utf-8")
+        for filename in ["references/search-and-verification", "modules/resume-tailor/guide", "modules/job-search/scheduling"]:
+            text = (ROOT / f"{filename}.md").read_text(encoding="utf-8")
             self.assertIn("regional-search.md", text)
 
 

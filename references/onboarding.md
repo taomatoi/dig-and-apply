@@ -26,20 +26,11 @@ question, honor that limit and keep tentative suggestions provisional.
 For a mixed request, capture the update first, then use it for the requested task.
 Keep job search, logging and follow-up requests on their usual routes.
 
-| Intent | First useful action | Next missing input |
-|---|---|---|
-| Capture or update a work win | Read the Quick Mode instructions in `experience-mining.md`. Match the event to the private library. | Ask only if it changes the entry. Skip the resume, job posting, tracker and account setup. |
-| Explore or dig | Read Stage 1. Quote one promising line, point out what it leaves unclear. | Ask about one specific episode. Without a resume, ask for a project or a recent task. Move to Stage 2 when there is evidence to compare. |
-| Improve a line without a job | Start with the supplied words. Draft one accurate edit if possible. | Ask about the most important missing fact only. Skip job verification, tracker and layout for a standalone line edit. |
-| Tailor an existing resume | Compare the posting's top duty with the strongest confirmed example. Identify one gap. | Ask for the missing posting or a redacted resume, whichever is needed first. Run the Stage 1 evidence check, then Stage 3. |
-| Find new roles | Reuse saved targets and show which direction and location will be searched. | Ask for a missing target or location first. Check the evidence briefly, then Stage 4. If the person has no direction, offer Stage 2. |
-| Log, review or follow up | Resolve the role from context and use the tracker or outreach reference directly. | Ask only about ambiguous records. Never force a resume interview. |
-
 ## Collect details when they affect a decision
 
 - Ask one question per turn. Give an initial observation when possible. A user who
   declines an interview can proceed with confirmed facts. Omit unsupported details.
-- For a job or a search use `regional-search.md`. Reuse known country preferences.
+- For a job or a search use `references/regional-search.md`. Reuse known country preferences.
   Only clarify gaps that affect the immediate decision within the mode's budget.
   Never require the user to fill out every country's profile.
 - Before screening, establish location, remote residency, relocation, core years,

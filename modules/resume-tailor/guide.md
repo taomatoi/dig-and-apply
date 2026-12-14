@@ -1,7 +1,14 @@
-# Resume writing and PDF delivery
+# Resume Tailor
 
-Read this before every resume (Stage 3 and Stage 4). Every verified, shortlisted job gets
-a tailored one-page resume when employer rules permit it. Work in batches of up to 5.
+Read `shared/fact-checking.md`. Use the supplied text and confirmed evidence.
+An isolated edit stops after the requested lines. For a full job-specific draft,
+read the relevant market in `references/regional-search.md` and the verification
+section of `references/search-and-verification.md`. Check the employer posting,
+AI restrictions and application requirements. A supplied job needs no new search,
+inbox access or tracker check for editing. Do not count it as a recommendation.
+If verification is blocked, give supported edits only and label what remains
+unverified. Hold the application-ready PDF. For recommended roles, use the verified
+handoff from Job Search and deliver a one-page PDF for each eligible role.
 
 ## Quick Mode scope
 
@@ -34,17 +41,8 @@ The writing approach draws on Columbia University Center for Career Education (C
 - The ranking below, keyword count, layout defaults and change log are Dig and Apply
   design choices. CCE is a reference source and does not endorse this skill.
 
-## Sources (the only places facts can come from)
-1. The user's **material library** (built in Stage 1), including confirmed updates.
-2. Confirmed facts in chat. Respect storage choices and verify library updates.
-3. The user's old resume, for layout and for facts they still stand behind.
-
-Nothing else. If a fact is missing, ask only within the remaining question budget or
-leave it out. Keep a "pending, not usable yet" list for things the user is still
-building or hasn't confirmed; never use them until confirmed.
-
 ## Language
-For a full application, check `regional-search.md`. Use the requested or saved
+For a full application, check `references/regional-search.md`. Use the requested or saved
 language and flag conflicts with employer document requirements before delivery.
 Absent a preference, follow the employer's instructions, then the posting language.
 Translating a resume supplies no evidence of the candidate's language proficiency.
@@ -121,38 +119,10 @@ the process the person redesigned if supported. Never invent a result to win a t
 - Respect the "do not claim" tool list and wording rules in the profile.
 - Grammar check. No line ending with one lone word.
 
-## Source check (NON-NEGOTIABLE, before rendering)
-Make a table of every line on the resume: summary sentences, each bullet, each skill
-group, each tagline part.
+## Verification
 
-| Resume line | Source (library entry, or chat message + date) | OK? |
-|---|---|---|
-
-- A line is OK only if every fact, number, tool and claim in it appears in the source.
-  Rounding up ("nearly three years" → "three years"), new adjectives that add a claim
-  ("fast", "large-scale", "successfully"), and merged results count as new claims.
-- Cut or rewrite every line that isn't OK. If the fact matters and budget remains,
-  ask the user and record the confirmed answer before using it.
-- After rendering, extract the final PDF text with `pdftotext`. With a shell, run
-  `python3 -I scripts/check_claims.py resume.txt confirmed-materials.md` on a private
-  copy of confirmed facts only. Exclude pending items, examples, negative lists,
-  job text and drafts. Review every flag in context before delivery. Without a shell,
-  do the same comparisons manually.
-- Compare the verb and subject directly with the evidence. “Drafted” cannot become
-  “published”, and the team's ticket volume cannot become the candidate's output.
-  A career change may highlight transferable methods while retaining the actual
-  audience and setting. Never turn students into employees or a class into a client.
-- Check each number against its subject, unit, date range and role. Verify qualifiers
-  like “nearly,” “+” and “up to,” frequency, ownership, purpose versus outcome and
-  draft versus published status. A matching token from another role proves nothing.
-  The script covers common English numeric formats and some names. It cannot
-  establish meaning, catch every term or replace the source table. For a project
-  described as a draft, check its lines against that entry alone. The helper flags
-  some unsupported publication verbs, but another project's launch can mask one.
-- Keep the table with the job's files. Show the user the rows for new or changed lines
-  (the change table's Source column).
-*(Lesson from testing: a first draft said "three years" for under three and added
-"fast"; only a reread caught it.)*
+Before rendering and after PDF extraction, complete the line-by-line check
+in `shared/fact-checking.md`. Include the source of every change in delivery.
 
 ## Self-check (before delivering)
 - One page.
@@ -182,15 +152,17 @@ group, each tagline part.
 - Don't export from Google Docs to make the PDF; it often adds pages.
 - Visually inspect every final page (render to PNG if possible).
 - Provide DOCX too when the employer asks for Word.
-- No shell: follow the "No tool? Do it by hand" row in SKILL.md (browser Print → Save
-  as PDF, or paste into their old file), plus the checklist above to do by eye.
+- Without rendering, give filled HTML for browser Print → Save as PDF, or paste-ready
+  sections for an existing layout. Mark PDF checks pending. Give the visual checklist.
 
 ## File naming
 `<First>_<Last>_<Company>.pdf` (from the profile), same basename for DOCX. Two roles at
 one company: put them in separate folders so names stay clean and files don't overwrite.
 
 ## Delivery (per batch)
-1. The **application table** (see SKILL.md), each apply link paired with its own PDF in
+For a supplied job, deliver the requested file and the per-job checks below
+without marking it recommended or applied. For a search batch also include item 1.
+1. The **application table** (see `modules/job-search/guide.md`), each apply link paired with its own PDF in
    the same row. Check each file exists and names the right company and role.
 2. Under it, per job, in the user's language: gates line, keyword table, change table
    (section | original | new | why | source, one row per changed line, marking moves,

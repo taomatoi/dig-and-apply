@@ -1,7 +1,7 @@
 # Outreach drafts
 
 Read this only when the user asks for people to contact about a job. The user sends
-every message themselves. Never send, connect, follow or message on their behalf.
+every message themselves. Check claims using `shared/fact-checking.md`. Never send, connect, follow or message on their behalf.
 
 ## Who (1–3 per job)
 - The job poster or hiring team shown on the posting (LinkedIn often shows "Meet the
@@ -24,5 +24,5 @@ unaddressed draft instead. List: name, title, why them.
 - Never claim anything the library doesn't support.
 
 ## Tracking
-Log who was contacted and when in the tracker's contact/notes column. Set a follow-up
+Only after the user confirms sending, log who was contacted and when in the tracker's contact/notes column. Set a follow-up
 only for a named contact (~7 days). Keep contact attempts separate from application status.

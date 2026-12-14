@@ -83,3 +83,27 @@ unsupported phrases from the full posting.
 
 In a real run, verify the posting, check the history and link the actual application
 and matching PDF. A recommendation stays separate from a submission.
+
+## Career Insights
+
+Continue with Alex's fictional story. These are illustrative observations about
+three distinct postings. None is a recommendation.
+
+- **A** requires job aids. The checklist and adoption by two leads appear in E1.
+  The original resume omits both facts. The revised draft includes them.
+- **B** requires Storyline. Alex confirms they have never used it. They have
+  yet to confirm whether they handled course reporting.
+- **C** requires local residence when applying. Alex lives abroad. The role
+  also mentions Storyline. A second board repeats C with the same requisition.
+
+| Observation | Count | What to do |
+|---|---|---|
+| Skill · Storyline | 1/2 otherwise relevant jobs | Build a short branching scenario and test both paths. Allow roughly half a day if the tool is available. |
+| Resume · job aids | Closed for the revised draft | Retain the source link to E1. Preserve the submitted version if different. |
+| Course reporting | Needs confirming | Check one prior report for Alex's actual contribution. |
+| Market · current residence | 1/3 reviewed jobs | Keep C outside learning counts. Check residence terms earlier next time. |
+
+**One action first** · Check the existing course report before investing half
+a day in a project. That may resolve a question with a few minutes of work.
+There is no prior history here, so an overall trend is unavailable. These
+examples provide no evidence about the cause of a rejection.

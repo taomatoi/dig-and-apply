@@ -18,8 +18,8 @@ A skill describes a workflow. The host must supply a scheduler. Manual is the de
 ## Run instructions
 
 > Read the current private profile, material library, tracker and latest run. Use
-> Stage 4 and the verification, tracker, resume and gap references. Check only
-> authorized markets and sources using `regional-search.md`. Return up to five verified new jobs with eligible PDFs in
+> `modules/job-search/guide.md` for the full run, including Career Insights. Check only
+> authorized markets and sources using `references/regional-search.md`. Return up to five verified new jobs with eligible PDFs in
 > the private workspace. Record coverage, pending checks and errors. Never submit,
 > contact anyone or change external accounts. Leave decisions for the user.
 

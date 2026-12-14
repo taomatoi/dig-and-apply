@@ -1,4 +1,8 @@
-# Experience mining: how to interview the user
+# Dig My Experience
+
+Read `shared/material-library.md` for matching, corrections and entry format.
+Start from a note or one real episode. A capture ends with that entry. A dedicated
+interview ends with the requested story outputs. Never log a job application here.
 
 Use the same private material library for quick updates and dedicated interviews.
 Ask in the user's language. Ask ONE question at a time.
@@ -10,12 +14,7 @@ account is required. Read the specific entry if available. Use direct statements
 as evidence without asking the user to repeat them. Never treat a hypothetical,
 sample, draft, employer requirement or inferred result as personal evidence.
 
-1. **Match the work.** Use project, organization, time and context to find a
-   unique entry. Reuse its identifier. Merge new confirmed facts with their source
-   and capture date. Preserve prior details and distinguish capture date from work
-   date. For a new event create one entry with a unique local ID, the confirmed
-   facts, capture date and source. Repeat input leaves the record unchanged. If two entries could match,
-   ask which one or keep the update unlinked and pending. Do not guess which record to edit.
+1. **Match the work.** Apply the shared library rules before adding an entry.
 2. **Ask sparingly.** For “just save this”, record what is clear immediately.
    Otherwise ask only if the answer would materially change the result, for
    example “What part did you handle yourself?” A deliverable alone is useful.
@@ -25,7 +24,7 @@ sample, draft, employer requirement or inferred result as personal evidence.
 3. **Check before saving.** Compare actor, action, artifact, status, tools, units
    and results to the user's words. Preserve the difference between purpose and
    impact. An explicit correction supersedes the old claim. Follow the correction
-   rules in SKILL.md when it affects previous drafts.
+   rules in `shared/privacy.md` when it affects previous drafts.
 4. **Report actual storage.** For a capture request, write only to the established
    private destination and verify the updated entry. Say “saved” only after a
    successful check. If there is no destination, access is read-only, or a write
@@ -35,8 +34,8 @@ sample, draft, employer requirement or inferred result as personal evidence.
 
 Return the entry or a short update, its storage status and any important unknown.
 Do not add a bullet or STAR answer unless requested. For a standalone edit, use
-the source and writing rules in `resume-writing.md`, provide the supported edit
-and stop. For a full tailored resume continue to Stage 3 with the remaining
+`modules/resume-tailor/guide.md`, provide the supported edit
+and stop. For a full tailored resume use the same guide with the remaining
 question budget. The rest of this interview guide is optional for Quick Mode.
 
 ### Fictional example · no file access
@@ -148,19 +147,6 @@ At the close of a dedicated interview, show the following together for correctio
 Save confirmed facts separately from drafts. For a quick edit, include only the
 requested output and offer the story later. With no new facts, avoid generating
 three copies of the original line.
-
-## Material library entry (one per experience)
-
-```
-## <Organization> — <Role> (<start> – <end>, <location or remote>)
-Scope: <one or two sentences: what the job was, who it served, how big>
-Stories:
-- <Situation/Task> → <what they did, how, tools> → <result or proxy, as they said it>
-Numbers confirmed: <list, with the user's exact wording>
-Tools actually used: <list>
-TO FILL: <open questions to come back to>
-Source: <interview date / material it came from>
-```
 
 ## Never (The Mom Test + honesty)
 - Never ask the user to evaluate themselves: "What are you good at?", "Are you a leader?"

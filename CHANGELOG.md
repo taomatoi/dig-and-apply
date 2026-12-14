@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.5.0-beta · Five modules in one install
+
+- Route requests to Dig My Experience, Career Explorer, Resume Tailor, Job Search
+  or Career Insights. Keep one entry point and one private set of user records.
+- Share evidence, profile, correction and privacy rules. Quick Mode retains its
+  two-question limit across handoffs. Standalone edits skip search and tracking.
+- Separate skill, evidence, resume, experience and market findings. Count distinct
+  postings, report pending evidence separately and prioritize one practical action.
+- Add an optional local counting helper and move weekly reviews to Career Insights.
+- Replace the complete package when upgrading. Existing private records stay in place.
+
+
 ## v0.4.0-beta · Japan, South Korea, Australia and New Zealand
 
 - Add four market profiles with local sources, job titles, salary terms and document guidance.
