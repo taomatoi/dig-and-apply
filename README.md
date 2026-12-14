@@ -1,14 +1,27 @@
-# Dig and Apply · v0.1.0-beta
+# Dig and Apply · v0.2.0-beta
 
 **Dig up your experience first, then find your direction, then apply to the right jobs.**
 先挖经历，再找方向，最后投对的岗位。
 
 **An AI agent skill for Codex, Claude Code and Claude.** Start with one line from
-your resume. Dig and Apply asks about your actual work, turns confirmed details
+your resume. Dig and Apply records daily wins, turns confirmed details
 into a reusable experience library and helps tailor applications to verified jobs.
 You review the facts and submit each application yourself.
 
-**[Download the skill ZIP · 下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.1.0-beta/dig-and-apply.zip)** · [Install](#install) · [Release notes](https://github.com/taomatoi/dig-and-apply/releases/tag/v0.1.0-beta)
+**[Download the skill ZIP · 下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.2.0-beta/dig-and-apply.zip)** · [Install](#install) · [Release notes](https://github.com/taomatoi/dig-and-apply/releases/tag/v0.2.0-beta)
+
+## 一句话开始 · Start with one request
+
+> 请使用 https://github.com/taomatoi/dig-and-apply 里的技能。先读取 SKILL.md 和相关参考文件。请用 Quick Mode 帮我记录今天完成的一件事。先问我做了什么。如果不能保存，给我一条可以复制的记录。
+
+支持读取仓库的助手可以先在当前对话里试用。若无法读取文件或想持续使用，请按下方步骤安装。
+
+| 模式 | 你可以这样说 | 会得到什么 |
+|---|---|---|
+| **Quick Mode · 快速模式** | “帮我记一下今天的项目”“只改这条 bullet”“按这个 JD 改简历” | 已有信息够用就直接做，整次请求最多追问两次。没法写入时会给你可复制的记录。 |
+| **Deep Dive Mode · 深度模式** | “我不知道实习有什么值得写”“我不知道适合什么岗位” | 一次问一个问题。梳理经历时生成素材条目、简历要点和面试故事，探索方向时结合真实岗位。 |
+
+按需求自动选择，随时可以说“先记下来”或“继续深挖”。两种模式共用一份私人素材库，并执行相同的事实核查。换对话时请确保助手能读取你的素材库，或贴回上次的记录。
 
 ## 中文快速上手
 
@@ -70,6 +83,22 @@ Keep personal files outside the skill and any shared repository.
 
 ## Usage
 
+You can start without choosing a mode. Switch at any time by saying “just save
+this” or “dig deeper.” Both modes share one private library and the same rules
+for checking facts. To resume across sessions, provide access to that library
+or paste the previous entry.
+
+- **Quick Mode** — “Log the onboarding guide I wrote today.” Save a work note,
+  update an existing entry, edit one bullet or tailor a resume to a specific job.
+  With enough evidence, expect zero questions. Otherwise expect at most two across
+  the request. A full resume keeps the source checks and change log.
+- **Deep Dive Mode** — “I can't tell which experiences matter.” Explore one
+  story at a time. Turn confirmed stories into a library entry, a resume bullet
+  and an interview answer, or explore possible directions with current postings.
+
+If storage is unavailable, copy the unsaved entry somewhere private. The skill
+does not provide a hosted account or guarantee cross-chat memory.
+
 Start with any of these:
 - "I don't know what jobs to apply for." → starts with the interview
 - "Help me rewrite my resume for this job: <paste the posting>" → tailors one resume
@@ -78,9 +107,7 @@ Start with any of these:
 - "What should I learn next?" → reads your gap ledger
 - "Weekly review." → what happened this week and the next 3 actions
 
-Start with the task you have in mind. If it is unclear, the skill offers three
-starting points and asks one relevant question at a time. Existing preferences carry
-over when your private profile is available.
+When the task is unclear, the skill asks one clarifying question. It reuses preferences from your available private profile.
 
 Search runs are manual by default. Recurring runs require an explicit request,
 a host scheduler, access to private state and confirmation that the task is active.

@@ -1,6 +1,6 @@
 ---
 name: dig-and-apply
-description: "A job-search partner that interviews you to dig up experience your resume leaves out, helps you choose a direction from real postings, tailors a one-page resume to each verified job, and supports manual searches and optional host-scheduled runs with a tracker and gap ledger. Use for job hunting, finding what to apply for, screening job postings, tailoring resumes, outreach drafts, tracking applications, skill gaps and weekly reviews (求职、挖经历、定方向、筛岗位、改简历、跟进、复盘)."
+description: "A job-search partner that logs daily work wins, rewrites individual bullets, interviews you to uncover experience, helps you choose a direction from real postings, tailors a one-page resume to each verified job, and supports manual searches and optional host-scheduled runs with a tracker and gap ledger. Use for job hunting, finding what to apply for, screening job postings, tailoring resumes, outreach drafts, tracking applications, skill gaps and weekly reviews (记录工作成果、更新素材库、改一条 bullet、求职、挖经历、定方向、筛岗位、改简历、跟进、复盘)."
 ---
 
 # Dig and Apply
@@ -69,9 +69,23 @@ submission. Read the support files only when the stage needs them (table at the 
 ## Step 0. Start with the user's task
 
 Read `references/onboarding.md`. Use the current request and any existing profile
-before asking a question. If intent is clear, start there. Otherwise offer one choice
-between exploring, tailoring and searching. Ask only the next necessary question.
-For a status update or review go straight to the tracker.
+before asking a question. Choose the mode from the task without a setup menu.
+Follow an explicit mode choice and switch on request without restarting.
+
+- **Quick Mode** for capturing or updating a work accomplishment, editing a bullet,
+  or tailoring to a supplied posting. Use confirmed material first. Ask zero questions
+  when possible, at most two total per request, one at a time. Deliver only what was
+  requested. Read the Quick Mode section in `references/experience-mining.md`.
+- **Deep Dive Mode** for building a library from scratch, uncovering forgotten
+  experience or exploring directions. Use Stage 1 as needed, then Stage 2 for
+  direction questions. Follow one story at a time and pause whenever requested.
+- Applications, job status, reviews and scheduled searches keep their own workflows.
+  A work accomplishment belongs in the material library. A submission belongs in
+  the tracker. Do not create one from the other.
+
+Both modes use the same private library and all hard rules. Check each drafted claim
+against the source, including who did the work, its scale and any observed outcome.
+Mode changes how much to ask. It never relaxes verification or authorizes new access.
 
 Hard rules and confirmed facts always apply. For preferences, today's explicit request
 overrides saved choices, which override defaults. Respect employer application rules.
@@ -87,11 +101,11 @@ The user's profile, material library, tracker, gap ledger and run record are the
 |---|---|
 | Codex, Claude Code or shell | A folder the user picks (suggest `~/job-search/`): `profile.md`, `materials.md`, `tracker.csv`, `gaps.csv`, `runs.md` |
 | Web or desktop app with Google Drive | A Google Doc for profile + material library, a Google Sheet for tracker + gap ledger (tabs) |
-| Web or desktop app without Drive | Private project files if available, otherwise end every session with a **save block**: profile, material library, tracker, gap ledger and run record as one text block the user keeps and pastes in next time |
+| Web or desktop app without Drive | Private project files if available. Otherwise return a copyable **save block** of changed records only. For a quick capture, just the entry suffices. |
 
-Tell the user once where things are saved and how to delete them. Load the profile and only relevant records before asking about missing details.
+Follow the same storage checks for both modes. Verify writes before saying “saved”. Honor requests to avoid storage. Tell the user once where saved records live and how to delete them. Load the profile and only relevant records before asking about missing details.
 
-## Stage 1. Dig up experience (interview)
+## Stage 1. Dig up experience (Deep Dive Mode)
 
 Read `references/experience-mining.md` first. You are an interviewer, not a form.
 
@@ -105,8 +119,8 @@ Read `references/experience-mining.md` first. You are an interviewer, not a form
   truth for resumes), with the user's own words and any numbers they confirmed. In the
   web app without files, end the session with the save block.
 
-For each confirmed story, give a library entry, a resume bullet and a short interview
-answer. A focused resume edit need not launch a full interview.
+For each confirmed interview story, give a library entry, a resume bullet and a short
+interview answer unless the user requested a narrower output.
 
 ## Stage 2. Choose a direction
 
@@ -131,13 +145,12 @@ to the user’s inbox or tracker. Never count that edit as a new recommendation.
 When recommending jobs, always complete Stage 4 verification and deduplication first.
 
 - **Layout:** follow their chosen layout first. Otherwise, if the user has an old resume *file*, keep its layout and change only the
-  content. Pasted text has no layout: ask for the file, or treat it as no resume layout.
-  With no layout, show the three previews in `assets/resume-template.html` filled with
-  the user's real header and one real entry, and let them pick. Save the choice.
+  content. For pasted text or no layout, follow the mode-specific layout rules in
+  `references/resume-writing.md`.
 - One tailored one-page PDF per eligible verified job where AI assistance is allowed, built only from the material library.
 - Map the job's top 3 responsibilities to distinct evidence; check gates (years,
   degree, required tools, location, authorization) as Met / Not met / Unclear.
-- Show, don't ask: when tone is uncertain, offer two versions of the summary and let them pick.
+- In Quick Mode use the existing tone or a clear professional default. Offer alternatives on request.
 - **Source check (NON-NEGOTIABLE):** before rendering, list every resume line with the
   material-library entry or chat message it comes from. Cut or rewrite any line, number
   or word with no source. Then run the self-check and PDF checks.
@@ -213,9 +226,9 @@ in their email; a PDF or source check fails; a rule in the profile was broken.
 | `references/onboarding.md` | First contact or a change of goal |
 | `references/scheduling.md` | Scheduling, changing or running a recurring search |
 | `profile-template.md` | Onboarding or changes to profile facts or preferences |
-| `references/experience-mining.md` | Stage 1, every interview session |
+| `references/experience-mining.md` | Quick captures and edits, Stage 1 interviews |
 | `references/choosing-direction.md` | Stage 2 |
-| `references/resume-writing.md` | Stage 3, before every resume |
+| `references/resume-writing.md` | Standalone bullet edits and all resume drafts |
 | `assets/resume-template.html` | Layout previews; rendering a PDF |
 | `scripts/check_claims.py` | Source check, with a shell: flags possible mismatches for review |
 | `references/search-and-verification.md` | Stage 4, every search run |

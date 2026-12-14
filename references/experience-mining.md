@@ -1,10 +1,59 @@
 # Experience mining: how to interview the user
 
-Read this in Stage 1 ("dig up experience"). You are an interviewer, not a form.
-The user only talks. Turning their words into stories and resume bullets is your job.
+Use the same private material library for quick updates and dedicated interviews.
 Ask in the user's language. Ask ONE question at a time.
 
-## Before a dedicated interview (say this once)
+## Quick Mode
+
+**A work note is enough.** No resume, job description, interview or connected
+account is required. Read the specific entry if available. Use direct statements
+as evidence without asking the user to repeat them. Never treat a hypothetical,
+sample, draft, employer requirement or inferred result as personal evidence.
+
+1. **Match the work.** Use project, organization, time and context to find a
+   unique entry. Reuse its identifier. Merge new confirmed facts with their source
+   and capture date. Preserve prior details and distinguish capture date from work
+   date. For a new event create one entry with a unique local ID, the confirmed
+   facts, capture date and source. Repeat input leaves the record unchanged. If two entries could match,
+   ask which one or keep the update unlinked and pending. Do not guess which record to edit.
+2. **Ask sparingly.** For “just save this”, record what is clear immediately.
+   Otherwise ask only if the answer would materially change the result, for
+   example “What part did you handle yourself?” A deliverable alone is useful.
+   Do not chase a metric. Ask one question per turn, at most two across the whole
+   Quick request. Stop sooner if the user declines. Record unknowns separately
+   as TO FILL only when useful. Exclude them from all application text.
+3. **Check before saving.** Compare actor, action, artifact, status, tools, units
+   and results to the user's words. Preserve the difference between purpose and
+   impact. An explicit correction supersedes the old claim. Follow the correction
+   rules in SKILL.md when it affects previous drafts.
+4. **Report actual storage.** For a capture request, write only to the established
+   private destination and verify the updated entry. Say “saved” only after a
+   successful check. If there is no destination, access is read-only, or a write
+   cannot be verified, return a small copyable entry marked “not saved” or
+   “save unverified” as appropriate. Respect requests to keep work in chat only.
+   Never put a personal note in the skill or a public repository.
+
+Return the entry or a short update, its storage status and any important unknown.
+Do not add a bullet or STAR answer unless requested. For a standalone edit, use
+the source and writing rules in `resume-writing.md`, provide the supported edit
+and stop. For a full tailored resume continue to Stage 3 with the remaining
+question budget. The rest of this interview guide is optional for Quick Mode.
+
+### Fictional example · no file access
+
+User: “Just record this. I wrote a guide to help new hires find internal tools.”
+
+> **Not saved · copy to your library**
+> Onboarding guide — Wrote a guide to help new hires find internal tools.
+> Source — User's work note. Adoption and impact unconfirmed.
+
+Later: “Two supervisors used that guide during onboarding.” If the original entry
+is available and unique, append that adoption fact to it. Keep the supervisors
+as users of the guide. Do not infer improved productivity or personal delivery
+of the training. If the original entry is unavailable, ask for it or return an
+unlinked update. On “dig deeper”, start from this entry without retelling it.
+
+## Deep Dive Mode · before a dedicated interview (say this once)
 - The more they say, the better. Rambling is fine; you will do the sorting.
 - Offer voice input or dictation if it helps. Encourage redaction of sensitive details.
 - If they have materials, ask for them first: old resume, LinkedIn, performance reviews,
@@ -23,7 +72,7 @@ For “Assisted with onboarding and created training materials,” start with �
 new hires learn the process before you made those materials?” If the user has already
 described that, ask about their personal contribution or what happened next.
 Follow the answer, one question at a time. For a quick edit, respect the two-question
-limit per job. If evidence is sufficient, proceed without asking. If the user declines,
+limit per request. If evidence is sufficient, proceed without asking. If the user declines,
 use the supported portion only. Never block unrelated work.
 
 When someone has no paid experience, start with a specific task from a class,
@@ -43,7 +92,7 @@ stand on its own if its effect is unknown.
 | Closing each experience | OARS | Reflect back and summarize; it surfaces more |
 
 ## 1. Open: reinstate the context (Cognitive Interview)
-- "Take me back to that job. Where did you sit, who was around you?"
+- "Take me back to that job. What do you remember about the setting?"
 - "What was the first thing you did on a typical Monday?"
 - "What tools or systems did you have open all day?"
 - "Tell me everything you remember, even small details. Don't filter."
@@ -52,10 +101,10 @@ stand on its own if its effect is unknown.
 Use story hooks. One hook often unlocks a whole experience.
 - "Was there a time something went wrong and you had to fix it?"
 - "Did anyone ever thank you, or come back to you for help?"
-- "Did you teach or train anyone? Write a guide or doc others used?"
-- "Did you change a process, template, or tool? What was it like before?"
+- "What did you do to help someone else learn the job?"
+- "What was the process like before your change?"
 - "What's something you made that is still being used after you left?"
-- "What was the busiest or hardest week? What happened?"
+- "What happened during your busiest week?"
 - "What did your manager rely on you for?"
 - Don't skip unpaid work: volunteering, side projects, student groups, things built for
   friends or family. Ask about them too.
@@ -67,7 +116,7 @@ Ask only ONE of these per turn, like a conversation:
 - "Then what happened?"
 - "What happened as a result?"
 - "How did you know it worked?"
-If there is no number, ask for a proxy: how many people, how often, how big, before vs. after.
+When useful, ask for a known proxy such as frequency or scope. Accept a qualitative outcome or completed deliverable.
 
 ## 4. When they can't remember (Cognitive Interview, change the angle)
 Do not ask the same question again. Instead:
@@ -123,5 +172,5 @@ Source: <interview date / material it came from>
 - Never save ID, visa, passport, social security, bank or card numbers, even if they
   appear in a pasted document.
 
-## Pacing
+## Deep Dive pacing
 - About 3 experiences per session, then save and stop. Tell the user where you'll pick up next time.

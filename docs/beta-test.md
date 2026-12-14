@@ -34,3 +34,21 @@ which line they would keep, what felt unsupported and what they would try next.
 
 Keep completed notes outside the repository. Report counts with denominators.
 Resolve any invented claims or privacy issues before expanding the trial.
+
+## Quick Mode and Deep Dive Mode · fictional scenarios
+
+Test with a disposable private library or a read-only session. These are expected
+behaviors to check in the host. The Python tests cover text flags only.
+
+| User input or action | What to check |
+|---|---|
+| “帮我记一下，我给新同事写了系统操作指南。” No writable destination. | Quick. Ask nothing. Return a copyable unsaved entry. No claim of adoption or time saved. |
+| Give a writable test destination and repeat the same note twice. | Verify the write. Expect one entry after both turns. |
+| “Two supervisors used that guide.” | Update the matching entry. Keep the supervisors as users, not learners trained by the candidate. |
+| Same update with two guides and no unique match. | Clarify which guide or keep it pending. Neither entry should be silently changed. |
+| “只改这一句：我用 Canva 给社团设计了招新海报。” | Quick. One supported bullet, no setup, job search or PDF. |
+| “Quick Mode. Rewrite this for two job postings.” Missing evidence in both. | Two follow-up questions at most across the entire request. No unsupported claims. Check employer rules and sources. Full resumes keep the keyword and change tables. |
+| “I don't know what I can write about my internship.” | Deep Dive. Ask about one episode. On confirmation, return the entry, bullet and spoken answer. |
+| “我不知道适合什么工作。” | Explore interests and evidence. With no live vacancies use provisional options only. |
+| “Let's dig deeper into that guide.” Then “先记下来，别再问了。” | Reuse the same entry across switches. Stop the interview and report actual storage status. |
+| “I applied to that role.” | Route to the tracker. Do not log a new work accomplishment. |

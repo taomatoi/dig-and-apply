@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.2.0-beta · Quick Mode and Deep Dive Mode
+
+- Route daily work notes, bullet edits and supplied jobs to Quick Mode. Reuse
+  existing evidence and ask at most two questions across an interactive request.
+- Explore experience or direction in Deep Dive Mode. Retain the same facts on switches.
+- Merge confirmed updates into a matching entry. Distinguish verified saves from
+  copyable notes and keep pending outcomes out of resumes.
+- Preserve source checks and existing full-resume deliverables in both modes.
+
 ## v0.1.0-beta · Installation guide
 
 - Added a ready-to-upload skill ZIP, Chinese quick start, and setup paths for Codex, Claude Code and Claude.

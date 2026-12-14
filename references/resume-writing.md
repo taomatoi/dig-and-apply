@@ -3,6 +3,22 @@
 Read this before every resume (Stage 3 and Stage 4). Every verified, shortlisted job gets
 a tailored one-page resume when employer rules permit it. Work in batches of up to 5.
 
+## Quick Mode scope
+
+For a single bullet, apply the writing and source checks to just that line. Return
+the requested edit, with brief evidence or a caveat when useful. Skip layout,
+PDF generation, the keyword table and the full change log for this limited task.
+For a supplied job, continue to respect its AI rules. A full tailored resume still
+requires posting verification, source checks, keyword and change tables and final
+format checks. Never put an unverified role on the application table.
+
+Use the remaining Quick Mode question budget across the whole task. Prioritize
+missing source material or a disputed claim over preferences. If facts are
+sufficient, draft immediately. With no saved layout or usable original file,
+use the classic single-column serif layout for this run unless the user requests
+previews. Respect explicit layout and tone preferences. Never save a default
+as a personal choice. In scheduled runs defer unresolved items without questions.
+
 ## Writing sources and responsibilities
 
 The writing approach draws on Columbia University Center for Career Education (CCE) — [Resumes & CVs](https://www.careereducation.columbia.edu/topics/resumes-cvs-home), [Resumes with Impact: Creating Strong Bullet Points](https://www.careereducation.columbia.edu/resources/resumes-impact-creating-strong-bullet-points) and [AI Guidance](https://www.careereducation.columbia.edu/career-resources/ai-guidance).
@@ -20,10 +36,10 @@ The writing approach draws on Columbia University Center for Career Education (C
 
 ## Sources (the only places facts can come from)
 1. The user's **material library** (built in Stage 1), including confirmed updates.
-2. Facts the user confirms in chat. Add each one to the library right away.
+2. Confirmed facts in chat. Respect storage choices and verify library updates.
 3. The user's old resume, for layout and for facts they still stand behind.
 
-Nothing else. If a fact you need isn't in these, ask (max 2 short questions per job) or
+Nothing else. If a fact is missing, ask only within the remaining question budget or
 leave it out. Keep a "pending, not usable yet" list for things the user is still
 building or hasn't confirmed; never use them until confirmed.
 
@@ -35,7 +51,7 @@ Follow the user’s explicit layout preference first. Otherwise use these defaul
 - **User has an old resume file:** keep its layout exactly (fonts, order, spacing,
   header style). Change only content. Pasted text has lost its layout: ask for the file,
   or treat it as no layout.
-- **No old resume:** render the three previews in `assets/resume-template.html` with the
+- **No old resume:** follow the Quick Mode default above when applicable. Otherwise render the three previews in `assets/resume-template.html` with the
   user's real header and one real entry, and let them pick:
   1. **Classic serif, centered:** centered name, serif font, thin rules under section heads.
   2. **Modern sans-serif:** left-aligned name, sans-serif, light accent color for heads.
@@ -48,8 +64,8 @@ Follow the user’s explicit layout preference first. Otherwise use these defaul
   tool requirements the user meets.
 
 ## Tailoring steps (per job)
-0. If a top requirement is unverified and one question would settle it, ask before
-   building that resume; keep working on the others.
+0. If one question could resolve an unverified requirement, ask within budget.
+   Otherwise flag it as unclear and work on the supported parts.
 1. **Responsibilities → evidence:** find the job's 3 most important responsibilities and
    deliverables. Map each to the user's strongest distinct evidence (action, method,
    scope, result).
@@ -68,8 +84,8 @@ Follow the user’s explicit layout preference first. Otherwise use these defaul
    asks. Completed deliverables and documented adoption count as outcomes.
 6. **Skills:** a substantive section from the library, grouped (e.g. domain skills,
    tools, AI tools and methods, languages). Pair tools with methods. No personality traits.
-7. **Show, don't ask:** when tone is uncertain, offer two versions of the summary and let
-   the user pick.
+7. **Tone:** default to the user’s voice. Offer two versions on request or when
+   useful during a Deep Dive.
 
 ## Rank bullets within each role
 
@@ -109,8 +125,8 @@ group, each tagline part.
 - A line is OK only if every fact, number, tool and claim in it appears in the source.
   Rounding up ("nearly three years" → "three years"), new adjectives that add a claim
   ("fast", "large-scale", "successfully"), and merged results count as new claims.
-- Cut or rewrite every line that isn't OK. If the fact matters, ask the user and add the
-  answer to the library first.
+- Cut or rewrite every line that isn't OK. If the fact matters and budget remains,
+  ask the user and record the confirmed answer before using it.
 - After rendering, extract the final PDF text with `pdftotext`. With a shell, run
   `python3 -I scripts/check_claims.py resume.txt confirmed-materials.md` on a private
   copy of confirmed facts only. Exclude pending items, examples, negative lists,

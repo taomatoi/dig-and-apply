@@ -59,7 +59,7 @@ Residency limits (where you can legally/practically live):
 
 ## Material library
 Location (file or doc):
-(Built in Stage 1. One entry per experience. See references/experience-mining.md.)
+(Shared by Quick Mode and Deep Dive Mode. Update the same entry for the same experience. See references/experience-mining.md.)
 
 ## Tracker
 - Where: my own ___ / Google Sheet ___ / CSV at ___
