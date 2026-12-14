@@ -39,6 +39,9 @@ Keep job search, logging and follow-up requests on their usual routes.
 
 - Ask one question per turn. Give an initial observation when possible. A user who
   declines an interview can proceed with confirmed facts. Omit unsupported details.
+- For a job or a search use `regional-search.md`. Reuse known country preferences.
+  Only clarify gaps that affect the immediate decision within the mode's budget.
+  Never require the user to fill out every country's profile.
 - Before screening, establish location, remote residency, relocation, core years,
   stretch range and exclusions. Never infer seniority from graduation dates. Surface
   unknowns rather than silently filtering. Ask about work authorization only when
@@ -48,8 +51,8 @@ Keep job search, logging and follow-up requests on their usual routes.
   sources for alerts and receipts. If access is missing, offer a manual check and keep
   unconfirmed matches out of the application table. A confirmed first search with no
   previous recommendations or applications counts as known empty history.
-- Before writing, use the saved resume language or match the posting. An explicit
-  “always English” takes precedence. Use the profile layout before template defaults.
+- Before writing, check the requested and saved language against the employer’s
+  document instructions. Flag conflicts. Otherwise match the posting. Use the profile layout before template defaults.
 - Store durable preferences privately. A one-off change applies to this task only.
   Never import sample data, unresolved notes or a job requirement as evidence.
   For conflicting factual claims, clarify within the question budget or withhold the disputed claim.

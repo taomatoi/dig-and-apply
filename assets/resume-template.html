@@ -10,7 +10,9 @@
   otherwise headless Chromium silently falls back to another font. Then e.g. Playwright:
     page.pdf({ path: "First_Last_Company.pdf", preferCSSPageSize: true,
                printBackground: true, displayHeaderFooter: false })
-  Change @page size to A4 if the user's country expects it.
+  Choose the document language and fonts covering all scripts. Set @page below
+  to A4 for Europe, Hong Kong or Singapore by default. US and Canada default
+  to Letter. Check user preferences and employer instructions first.
 -->
 <html lang="en">
 <head>

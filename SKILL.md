@@ -1,6 +1,6 @@
 ---
 name: dig-and-apply
-description: "A job-search partner that logs daily work wins, rewrites individual bullets, interviews you to uncover experience, helps you choose a direction from real postings, tailors a one-page resume to each verified job, and supports manual searches and optional host-scheduled runs with a tracker and gap ledger. Use for job hunting, finding what to apply for, screening job postings, tailoring resumes, outreach drafts, tracking applications, skill gaps and weekly reviews (记录工作成果、更新素材库、改一条 bullet、求职、挖经历、定方向、筛岗位、改简历、跟进、复盘)."
+description: "A job-search partner that logs daily work wins, rewrites individual bullets, interviews you to uncover experience, helps you choose a direction from real postings, tailors a one-page resume to each verified job, and supports manual searches and optional host-scheduled runs with a tracker and gap ledger. Use for job hunting, finding what to apply for, searching across countries, screening job postings, tailoring resumes, outreach drafts, tracking applications, skill gaps and weekly reviews (记录工作成果、更新素材库、改一条 bullet、求职、挖经历、定方向、筛岗位、改简历、跟进、复盘)."
 ---
 
 # Dig and Apply
@@ -92,6 +92,14 @@ overrides saved choices, which override defaults. Respect employer application r
 Keep personal data and learned rules outside the skill. Examples are fictional and
 must never supply facts, tracker entries, credentials or search targets.
 
+## Select the hiring market for job-specific work
+
+Read `references/regional-search.md` before finding real examples, screening a
+supplied job, tailoring a full resume or running a search (Stages 2–4). Use the
+requested markets and only the relevant entries. Check working language, remote
+residence, work rights and pay terms per country. Keep Quick Mode's question limit.
+Skip this setup for a daily note or an isolated bullet.
+
 ## Where your data lives
 
 The user's profile, material library, tracker, gap ledger and run record are theirs.
@@ -149,7 +157,7 @@ When recommending jobs, always complete Stage 4 verification and deduplication f
   `references/resume-writing.md`.
 - One tailored one-page PDF per eligible verified job where AI assistance is allowed, built only from the material library.
 - Map the job's top 3 responsibilities to distinct evidence; check gates (years,
-  degree, required tools, location, authorization) as Met / Not met / Unclear.
+  degree, required tools, working language, location, authorization) as Met / Not met / Unclear.
 - In Quick Mode use the existing tone or a clear professional default. Offer alternatives on request.
 - **Source check (NON-NEGOTIABLE):** before rendering, list every resume line with the
   material-library entry or chat message it comes from. Cut or rewrite any line, number
@@ -162,9 +170,8 @@ Apply Stage 3 to each eligible role. Honor employer AI restrictions before draft
 
 Run manually by default. Read `references/scheduling.md` for any recurring request or scheduled run. Never assume a timer exists.
 
-First run: pick the user's sources (core sources, field sources and a target-employer
-list, often 15–40 in total; the reference says how to find them), confirm, and save
-them to the profile.
+On the first run or when adding a market, choose local, field and employer
+sources for each country. Confirm before saving lasting preferences.
 
 Each run: collect → verify → screen → dedupe against history → tailor → deliver the
 **application table** → update gap ledger. Deliver in batches of up to 5 jobs.
@@ -183,7 +190,7 @@ Each run: collect → verify → screen → dedupe against history → tailor �
 
 Apply link goes straight to where they submit, labeled by type (direct ATS form,
 employer apply page, posting page, email). Prefer the employer over aggregators. Resume
-is the matching PDF. Pay is the posted range or "not disclosed". Screening notes,
+is the matching PDF. Pay retains the posted currency and period or says "not disclosed". Screening notes,
 keywords and change tables go outside the table. Translate headers into the user's
 language.
 
@@ -231,6 +238,7 @@ in their email; a PDF or source check fails; a rule in the profile was broken.
 | `references/resume-writing.md` | Standalone bullet edits and all resume drafts |
 | `assets/resume-template.html` | Layout previews; rendering a PDF |
 | `scripts/check_claims.py` | Source check, with a shell: flags possible mismatches for review |
+| `references/regional-search.md` | Stages 2–4, market choice, eligibility and local conventions |
 | `references/search-and-verification.md` | Stage 4, every search run |
 | `references/tracker.md` | Setting up the tracker; dedupe; logging; follow-ups; weekly review |
 | `references/outreach.md` | Only when the user asks for people to contact |

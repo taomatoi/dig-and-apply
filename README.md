@@ -1,4 +1,4 @@
-# Dig and Apply · v0.2.0-beta
+# Dig and Apply · v0.3.0-beta
 
 **Dig up your experience first, then find your direction, then apply to the right jobs.**
 先挖经历，再找方向，最后投对的岗位。
@@ -8,7 +8,7 @@ your resume. Dig and Apply records daily wins, turns confirmed details
 into a reusable experience library and helps tailor applications to verified jobs.
 You review the facts and submit each application yourself.
 
-**[Download the skill ZIP · 下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.2.0-beta/dig-and-apply.zip)** · [Install](#install) · [Release notes](https://github.com/taomatoi/dig-and-apply/releases/tag/v0.2.0-beta)
+**[Download the skill ZIP · 下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.3.0-beta/dig-and-apply.zip)** · [Install](#install) · [Release notes](https://github.com/taomatoi/dig-and-apply/releases/tag/v0.3.0-beta)
 
 ## 一句话开始 · Start with one request
 
@@ -37,6 +37,23 @@ You review the facts and submit each application yourself.
 ![Illustrative example showing a vague onboarding line, a focused question and the resulting bullet](docs/demo.gif)
 
 [Follow the fictional example from first question to application table](examples/walkthrough.md) · [Six fictional test cases](docs/simulation-round-1.md) · [Beta test guide](docs/beta-test.md) · [Changes](CHANGELOG.md)
+
+## 按地区找工作 · Regional search
+
+[地区指南 · Market directory](references/regional-search.md) 收录 32 个欧洲市场（欧盟 27 国、英国、瑞士、挪威、冰岛、列支敦士登），另有香港、新加坡、美国和加拿大。可以只搜一个城市，也可以分批跨国搜。实际能查哪些网站取决于助手的联网和登录权限。
+
+> 帮我找欧洲用英语工作的 Instructional Designer 岗位。先查英国、爱尔兰、荷兰，再查德国和其他欧洲国家。当地语言只是加分的可以保留，要求不明确的单独列出。告诉我哪些国家还没查。
+
+> 只看香港的 Training Officer 和培訓主任。分开标明粤语、普通话和书面中文要求。保留原薪资和计薪周期。
+
+> Find English-speaking customer education roles in Germany. Include roles where German is a plus. Flag unclear language requirements and check which countries remote hires can work from.
+
+The guide provides eight detailed profiles and local starting points for 28 more markets.
+For a broad English-language search in Europe, the default order starts with the UK,
+Ireland and the Netherlands, then Germany. Your chosen locations take priority.
+The assistant records coverage, checks language and work restrictions against the
+posting and keeps pay in the original currency and period. It cannot determine
+immigration eligibility or guarantee access to a job board.
 
 ## What it does
 
@@ -135,6 +152,7 @@ references/scheduling.md             optional host-managed searches
 references/experience-mining.md       Stage 1 interview guide
 references/choosing-direction.md      Stage 2
 references/resume-writing.md          Stage 3 tailoring, self-check, PDF
+references/regional-search.md        local sources, language, work rights and pay
 references/search-and-verification.md Stage 4 sources, LinkedIn limits, verification
 references/tracker.md                 tracker, dedupe, logging, weekly review
 references/outreach.md                drafts for people to contact (on request)

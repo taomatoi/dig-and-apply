@@ -2,23 +2,27 @@
 
 Read this before every search run (Stage 4) and when finding postings for Stage 2.
 
+Read `regional-search.md` for the user's target countries. Track each market
+separately while sharing a single job history and LinkedIn usage counter.
+
 ## 0. Run record (save as you go)
 Keep a private run record the next run can read (a file, a sheet tab, or the tracker's
 notes): run date, sources checked and their last successful check time, sources
 unavailable, job IDs and URLs seen, decisions (shortlisted / skipped + reason /
 needs verification), resumes delivered, and remaining work.
 - On start, read the latest record and continue unfinished work.
-- First run: search the past 7 days. Later runs: search since each source's last
-  successful check, with a little overlap; dedupe by employer plus requisition ID (see tracker).
-- A source that was unavailable keeps its old timestamp.
+- For each country, source and query scope, start with the past 7 days unless
+  requested otherwise. Later runs resume with overlap from its last successful
+  check. Record unvisited markets and the next search to run.
+- Blocked or partial checks keep their old timestamp. Report them separately from zero matches.
 
 ## 1. Collect
 Use the sources saved in the profile (see "Picking sources" below). Record which ones
-you actually checked and which you couldn't reach. No list covers every job, so cast a
-wide net: the core sources, every field source that passes the trial, and the careers
-pages of every target employer. A typical setup is 15–40 sources in total.
+you actually checked and which you couldn't reach. Use local boards and public employment services
+alongside employer sites. Pair titles in English and the local language, then
+check duties and seniority in the original posting.
 
-### Core sources (everyone)
+### Additional sources (choose by market and field)
 1. **Employer career pages and public ATS boards** via web search, e.g.
    `site:job-boards.greenhouse.io`, `site:jobs.lever.co`, `site:jobs.ashbyhq.com`,
    `site:myworkdayjobs.com`, `site:jobs.smartrecruiters.com`, `site:apply.workable.com`,
@@ -42,7 +46,7 @@ pages of every target employer. A typical setup is 15–40 sources in total.
    use as leads only. Coverage can be thin for some roles and places; say so.
 
 ### Field sources (picked per person)
-Add every source for the user's field that passes the trial below. Examples, not a complete list:
+Trial sources in the target country first. Several examples below primarily serve the US.
 - **Higher education and student services:** HigherEdJobs, Inside Higher Ed careers,
   Chronicle jobs, and the careers sites of universities in their area (posting dates
   and close dates are often blank: record "date not shown").
@@ -64,8 +68,8 @@ Add every source for the user's field that passes the trial below. Examples, not
 3. Check professional associations for the field; many run job boards.
 4. List target employers and note which ATS each uses; check them directly.
 5. Try each candidate once: does it show recent postings for this role and place? Does
-   it link to the employer's posting? Does it need a login? Drop any that show nothing.
-6. Keep the core sources, every field source that passed, and a target-employer list
+   it link to the employer's posting? Does it need a login? Keep inaccessible sources separate from irrelevant ones.
+6. Keep relevant local and field sources that passed and a target-employer list
    (20–50 employers is normal; quant and big-company searches can be longer). Show the
    list to the user, then save it in the profile under "Accounts and sources".
 7. Track what each source adds. In the run record, note how many new postings each
@@ -74,7 +78,7 @@ Add every source for the user's field that passes the trial below. Examples, not
    new for 3 runs in a row. Each run, state which sources were checked and which
    weren't, so the user never thinks it searched everywhere.
 
-Run each search phrase from the profile for each location group, in priority order.
+Search in market priority order. Split large requests into batches and state which markets remain.
 Use both grouped OR searches and short single-title searches. Review up to ~3 result
 pages per search. Report only counts you actually observed: sources checked or
 unavailable, cards seen, distinct postings, already applied, previously recommended,
@@ -84,7 +88,7 @@ postings read, shortlisted, pending, skipped by main reason.
 - Only through the user's own signed-in browser, at human pace (a few seconds between
   clicks). No guest/backend endpoints, no direct API requests, no bulk scraping.
 - At most **2 LinkedIn sessions a day** and **40 full job descriptions read per
-  session**, counting manual and scheduled runs together. Record counts in the run record.
+  session**, counting all countries, manual and scheduled runs together. Record counts in the run record.
 - Open a posting only when its card suggests relevant duties and history doesn't already
   show an application.
 - The only write allowed: clicking **Save** on shortlisted jobs, if the user wants that.
@@ -121,8 +125,9 @@ postings read, shortlisted, pending, skipped by main reason.
 - **Duplicates:** two agencies (or an agency and the employer) can post the same role
   almost word for word, and one role can be posted in many cities. Flag likely
   duplicates so the user applies once.
-- **Location rule:** read it in full. A "remote" role requiring residence somewhere the
-  user doesn't live is skipped, with the reason.
+- **Location rule:** check permitted hiring countries and residence by the required
+  date, including any confirmed relocation plan. Skip a confirmed mismatch.
+  If unclear, keep the role pending. Time zone overlap alone proves nothing.
 - **How to apply:** note the route (direct ATS form, employer apply page, posting page
   with an Apply button, Easy Apply, email to a named address). The application table needs it.
 - **AI-use rules:** if the employer states limits on AI use or asks for disclosure in
@@ -133,6 +138,10 @@ Use titles to prioritize. For unclear titles, read the first three real duties, 
 full posting for deliverables, direct reports, required experience and travel. Open roles
 whose duties match the user's directions even when the title has a word that sounds off
 (the profile lists such signals).
+
+Record working language evidence and any required proficiency. Distinguish mandatory,
+preferred and unknown. Hold unresolved hard requirements outside the application table.
+Preserve original salary currency, period and basis in Pay. Keep quotes in screening notes.
 
 Skip, with the reason, when:
 - Minimum years exceed the user's range (profile). One step above can be a **stretch**,
@@ -145,7 +154,7 @@ Skip, with the reason, when:
 Apply explicit "or equivalent experience" paths. Ignore platform match scores.
 
 ## 4. Work authorization and sponsorship (only if the profile says it matters)
-- Compare the exact wording to separately confirmed needs **now** and **in the future**.
+- For each hiring country, compare the exact wording to separately confirmed needs **now** and **in the future**.
   An explicit conflict at either time goes in the separate authorization exclusions
   with the quote and reason. For example, “no sponsorship now or in the future”
   conflicts with confirmed future need even when the user can work today.
@@ -163,6 +172,9 @@ Apply explicit "or equivalent experience" paths. Ignore platform match scores.
 
 ## 5. Dedupe against history
 See `tracker.md` ("Before recommending"). Never treat missing history as empty.
+Merge one employer requisition advertised in multiple countries, retaining all
+eligible locations and their respective pay bands. Check distinct requisition IDs
+separately even when titles match.
 
 ## 6. Shortlist
 Keep verified roles with matching core duties that passed screening and history checks, best fit first,

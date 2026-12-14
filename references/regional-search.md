@@ -1,0 +1,204 @@
+# Regional search profiles
+
+Use the location of the work and hiring entity for each posting. Apply this guide
+when choosing markets, checking a supplied job, collecting leads or preparing a
+regional resume. For a work note or a generic bullet edit, skip regional setup.
+
+## 1. Select markets before selecting sources
+
+- Follow the requested countries, cities, order, remote limits and exclusions.
+  A single city normally selects one market. Resolve ambiguous places such as
+  London, Ontario vs London, UK before assigning currency or work rights.
+  Chat language, nationality, university and employer headquarters do not set location.
+- For **English-language jobs across Europe**, start with the **UK, Ireland and
+  the Netherlands**, then **Germany**. Give explicitly named countries priority.
+  Apply this default order only within the requested scope. For Germany alone,
+  search Germany alone. For broader coverage, rotate through the remaining
+  in-scope countries below. Record the next country to check. State the order
+  as a starting choice and verify working language for every role.
+- Respect scope. EU-only excludes the UK, Switzerland, Norway, Iceland and
+  Liechtenstein. EEA includes the EU plus Norway, Iceland and Liechtenstein.
+  Europe is broader than both. Distinguish the Republic of Ireland from Northern
+  Ireland (UK). Never infer a right to work from the search scope.
+- For each market, try local boards, direct employer sites, relevant sector sites
+  and authorized global sources. Search English and local title variants, then
+  read the whole listing. Test market fit before adding a source. A portal,
+  snippet, translated description or active Apply button alone cannot verify a job.
+- Outside this directory, including other European countries, identify that
+  country's public employment service, immigration authority and local boards.
+  Mark this as a new market until checked. Never substitute another country's rules.
+
+## 2. Screen the same way across markets
+
+**Working language.** Record the exact words, skill (spoken, written, reading),
+level and whether required or preferred. Keep chat, application and working
+languages separate. For English-first searches classify each lead as follows.
+
+| Evidence | Treatment |
+|---|---|
+| Explicit English working language and no additional mandatory language, or explicit English-only option | English sufficient for the stated language requirements. Check all other gates. |
+| English required, local language a plus | Keep when English is confirmed. Note the preference and quote it. |
+| Local language required | Compare to confirmed ability. Exclude only for a confirmed mismatch. Unknown ability stays pending. |
+| English page only, vague “bilingual”, unclear local duties or conflicting text | Language unconfirmed. Do not call it English-only. For a strict English-only request, hold outside the application table. |
+
+For strict English-only searches, exclude every role requiring an additional
+language even if the candidate speaks it. A preference alone does not disqualify.
+Read AND/OR literally. “English or German” and “English and German” have
+different gates. When the user says “prioritize English”, rank supported matches
+first and put unconfirmed language cases separately. A required language the user
+does speak is compatible unless the user explicitly wants English-only work.
+Do not invent fluency or a proficiency level on the resume.
+
+**Place and work rights.** Check permitted payroll countries, required residence,
+on-site days, relocation and time zone separately. “Remote Europe” does not mean
+work from anywhere. Compare the exact policy to the user's confirmed current and
+future needs in that hiring country only. Never transfer a US, UK or other work
+status across borders. If scope or eligibility is unclear, quote the wording and
+flag it. Respect non-disclosure. Do not store document numbers, answer forms or
+infer individual eligibility from a register, visa name, relocation benefit or
+language. For changing rules consult current official guidance and date the check.
+Use [Your Europe](https://europa.eu/youreurope/citizens/work/work-abroad/work-permits/index_en.htm), the [EU Immigration Portal](https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal_en) and the destination's
+authority as applicable. For Switzerland use [Swiss government guidance](https://www.ch.ch/en/foreign-nationals-in-switzerland/working-in-switzerland/).
+Do not reuse a salary threshold from another date, country or route.
+
+**Compensation.** Preserve the posting's currency, range, pay period, hours,
+gross/net, base vs total and fixed vs variable components. Market currencies
+below are search hints. An unlabeled dollar amount or missing period stays unclear
+unless the employer or board explicitly defines it. Never silently annualize, convert,
+add bonuses or treat an upper bound as a guaranteed minimum. Compare salary filters
+only on like terms. If asked for a conversion, keep the original and label the
+calculation, rate, date and assumptions. Do not reject on unknown pay by default.
+
+**Presentation.** Keep the seven-column application table. Put country and
+work arrangement in Location, original compensation in Pay and language,
+authorization and verification notes outside. Preserve the official job title
+and give a brief translation separately when useful. Respect employer instructions
+and saved resume choices. Flag conflicts. Otherwise use the requested application
+language, then the employer’s document language, then the posting language.
+Default to A4 for Europe, Hong Kong and Singapore, Letter for the US and Canada.
+Keep the one-page skill default. Avoid adding photos, birth dates, nationality or immigration details by convention.
+Check fonts and extracted text for non-Latin scripts.
+
+## 3. Market playbooks
+
+### HK · Hong Kong · 香港
+
+Start with [JobsDB](https://hk.jobsdb.com/), [CTgoodjobs](https://www.ctgoodjobs.hk/), the [Labour Department](https://www.jobs.gov.hk/),
+[government vacancies](https://www.csb.gov.hk/english/recruit/7.html), university career sites such as [HKU](https://jobs.hku.hk/),
+employer sites and eFinancialCareers for finance. Try “Training Officer”,
+“Learning and Development Executive”, “培訓主任”, “培訓助理” and “學習與發展”
+for learning roles. Expand Hong Kong Island, Kowloon and New Territories as relevant.
+Check actual scope, experience and reports before filtering Executive or Officer.
+
+Separate 廣東話 / 粵語 (Cantonese), 普通話 / 國語 (Mandarin), written Chinese and
+English. “Good Chinese” does not identify the spoken variety. “優先” signals a
+preference, “必須” a requirement. Use English or Traditional Chinese as requested.
+Check HKD monthly vs annual, 雙糧 (double pay), guaranteed months and discretionary
+bonus separately. IANG, TTPS (高才通) and employer-supported routes need separate
+confirmation. Use the [Immigration Department](https://www.immd.gov.hk/eng/services/visas/immigration-entry-guideline.html) for current guidance.
+
+### GB · United Kingdom · 英国
+
+Use [Find a job](https://www.gov.uk/find-a-job) for Great Britain, [JobApplyNI](https://www.jobapplyni.com/) for Northern
+Ireland, [Reed](https://www.reed.co.uk/), jobs.ac.uk and direct employers. Try “L&D Coordinator”,
+“Learning Technologist” and “Training Officer”. Preserve GBP per annum, pro rata,
+full-time equivalent, day rates and contract status. Check [UK work routes](https://www.gov.uk/browse/visas-immigration/work-visas)
+and the role's wording. A sponsor licence does not promise sponsorship for this post.
+Default to a UK English CV for English applications.
+
+### IE · Ireland · 爱尔兰
+
+Use [JobsIreland](https://jobsireland.ie/), [IrishJobs](https://www.irishjobs.ie/) and employers. Include Dublin, Cork,
+Galway or other requested locations. Try “Training Administrator” and
+“Learning and Development Specialist”. Preserve EUR annual or hourly pay.
+Check [Irish employment permits](https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/) and employer support separately.
+Do not apply UK sponsorship rules. Use an English CV unless otherwise requested.
+
+### NL · Netherlands · 荷兰
+
+Use [AcademicTransfer](https://www.academictransfer.com/en/), [Undutchables](https://undutchables.nl/vacancies), Werk.nl where accessible,
+EURES and employers. Try Amsterdam, Utrecht, Rotterdam, Eindhoven and The Hague
+as appropriate. Pair English titles with “opleidingscoördinator” or “trainer”.
+“Nederlands vereist” is required. “Nederlands is een pré” is a preference.
+Check hours per week, bruto per maand, vakantiegeld and any 13th month separately.
+Use [IND](https://ind.nl/en/residence-permits/work) for work routes. Verify the specific job even at a recognised sponsor.
+Use English for English applications and Dutch only where appropriate and supported.
+
+### DE · Germany · 德国
+
+Use [Bundesagentur für Arbeit](https://www.arbeitsagentur.de/jobsuche/), [Stepstone](https://www.stepstone.de/), EURES and employers.
+Try Berlin, Munich/München, Hamburg, Frankfurt am Main and other requested cities.
+Pair “Learning Designer” or “Training Coordinator” with “Personalentwicklung”,
+“Weiterbildung”, “Schulungskoordinator” and “E-Learning”. Read qualifications
+and daily customer-facing duties. “Deutsch C1 erforderlich” requires German.
+“Deutschkenntnisse von Vorteil” is a preference. “Englisch als Arbeitssprache”
+is evidence for English, subject to other requirements. Check EUR brutto/Jahr
+vs Monat, hours and bonuses. Use the official Make it in Germany visa guidance
+and the competent immigration authority. Do not assume a Blue Card is required.
+Follow the requested English CV or German Lebenslauf format.
+
+### SG · Singapore · 新加坡
+
+Use [MyCareersFuture](https://www.mycareersfuture.gov.sg/), [Jobstreet](https://sg.jobstreet.com/), [Careers@Gov](https://jobs.careers.gov.sg/) and direct
+employers. Try “Training Executive”, “Learning Specialist” and “Programme
+Coordinator”. Check duties before inferring seniority. Preserve SGD monthly
+base, annual package, AWS and variable bonus separately. Follow the actual language
+requirements. Check [MOM work passes](https://www.mom.gov.sg/passes-and-permits) for EP or S Pass questions. A listing
+on a board is not evidence the employer will support a pass.
+
+### US · United States · 美国
+
+Use employer ATS sites, [USAGov job resources](https://www.usa.gov/job-search), USAJOBS where relevant,
+campus boards and US field sources. Try “Training Coordinator” or “Instructional
+Designer”. Preserve USD per hour or year, state-specific bands, commission and
+equity. Check state residence, W-2 vs contractor and current vs future sponsorship.
+Consult USCIS for current rules. Do not infer sponsorship from E-Verify. Use US
+English unless the employer or candidate specifies otherwise.
+
+### CA · Canada · 加拿大
+
+Use [Canada.ca jobs](https://www.canada.ca/en/services/jobs/opportunities.html), Job Bank, provincial services and employers.
+Check province, time zone and hiring location. Pair English titles with French
+equivalents such as “coordonnateur de formation” where relevant. Separate French
+and English levels, bilingual requirements and preferences. Keep CAD hourly,
+annual and provincial rates distinct. Use [IRCC](https://www.canada.ca/en/immigration-refugees-citizenship/services/work-canada.html) for work permits.
+Do not infer an LMIA or sponsorship from a job listing. Follow the employer's
+English or French document instructions.
+
+## 4. Additional European markets
+
+For the countries below, combine the listed source with employer pages and
+[EURES](https://eures.europa.eu/index_en) where covered. Check the [country guides](https://eures.europa.eu/living-and-working/living-and-working-conditions-europe_en) and current local
+authorities. Local terms are starting points for training roles. Adapt to the
+requested field. These examples set no user language or job preferences.
+
+| Market | Currency hint | Source | Local search or screening cue |
+|---|---|---|---|
+| AT · Austria | EUR | [AMS](https://jobs.ams.at/public/emps/) | Personalentwicklung, Schulung |
+| BE · Belgium | EUR | [VDAB](https://www.vdab.be/), [Le Forem](https://www.leforem.be/), [Actiris](https://www.actiris.brussels/) | Check Dutch and French separately, especially in Brussels. |
+| BG · Bulgaria | EUR | [Employment Agency](https://www.az.government.bg/) | обучение, развитие на персонала |
+| HR · Croatia | EUR | [HZZ](https://www.hzz.hr/) | edukacija, razvoj zaposlenika |
+| CY · Cyprus | EUR | [Public Employment Service](https://www.pescps.dl.mlsi.gov.cy/) | Check Greek and English requirements separately. |
+| CZ · Czechia | CZK | [Jobs.cz](https://www.jobs.cz/) | vzdělávání, školení |
+| DK · Denmark | DKK | [Jobnet](https://www.jobnet.dk/) | læring, kompetenceudvikling |
+| EE · Estonia | EUR | [Töötukassa](https://www.tootukassa.ee/en) | koolitus, koolitusspetsialist |
+| FI · Finland | EUR | [Job Market Finland](https://tyomarkkinatori.fi/en) | koulutus, check Finnish and Swedish separately |
+| FR · France | EUR | [France Travail](https://www.francetravail.fr/) | chargé de formation, ingénieur pédagogique |
+| GR · Greece | EUR | [Kariera](https://www.kariera.gr/) | εκπαίδευση προσωπικού |
+| HU · Hungary | HUF | [NFSZ](https://nfsz.munka.hu/) | képzési koordinátor |
+| IS · Iceland | ISK | [Alfreð](https://alfred.is/) | fræðsla, starfsþróun |
+| IT · Italy | EUR | [Cliclavoro](https://www.cliclavoro.gov.it/) | formazione del personale |
+| LV · Latvia | EUR | [NVA](https://cvvp.nva.gov.lv/) | apmācību speciālists |
+| LI · Liechtenstein | CHF | [AMS](https://www.ams.li/) | Weiterbildung, check cross-border commuting terms |
+| LT · Lithuania | EUR | [Employment Service](https://uzt.lt/en) | mokymų koordinatorius |
+| LU · Luxembourg | EUR | [ADEM](https://adem.public.lu/en.html) | Distinguish required French, German and Luxembourgish from alternatives. |
+| MT · Malta | EUR | [Jobsplus](https://jobsplus.gov.mt/) | Check whether Maltese is required alongside English. |
+| NO · Norway | NOK | [NAV](https://arbeidsplassen.nav.no/) | opplæring, kompetanseutvikling |
+| PL · Poland | PLN | [ePraca](https://oferty.praca.gov.pl/) | specjalista ds. szkoleń |
+| PT · Portugal | EUR | [IEFP](https://iefponline.iefp.pt/) | técnico de formação |
+| RO · Romania | RON | [ANOFM](https://www.anofm.ro/) | formare profesională |
+| SK · Slovakia | EUR | [Employment Services](https://www.sluzbyzamestnanosti.gov.sk/) | vzdelávanie, školenia |
+| SI · Slovenia | EUR | [Employment Service](https://www.ess.gov.si/) | izobraževanje, usposabljanje |
+| ES · Spain | EUR | [SEPE](https://www.sepe.es/HomeSepe/en/) | técnico de formación, check regional language requirements |
+| SE · Sweden | SEK | [Platsbanken](https://arbetsformedlingen.se/platsbanken/) | utbildningssamordnare, kompetensutveckling |
+| CH · Switzerland | CHF | [Job-Room](https://www.job-room.ch/) | Check canton, working language and customer languages separately. |

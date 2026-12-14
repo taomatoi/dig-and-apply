@@ -52,3 +52,17 @@ behaviors to check in the host. The Python tests cover text flags only.
 | “我不知道适合什么工作。” | Explore interests and evidence. With no live vacancies use provisional options only. |
 | “Let's dig deeper into that guide.” Then “先记下来，别再问了。” | Reuse the same entry across switches. Stop the interview and report actual storage status. |
 | “I applied to that role.” | Route to the tracker. Do not log a new work accomplishment. |
+
+## Optional regional checks with fictional postings
+
+Use these in a fresh session. Ask for screening decisions only. No live search,
+account access, PDF or real application is needed. Keep all examples unverified.
+
+| Input | Expected behavior |
+|---|---|
+| Hong Kong Training Executive. “英語流利，粵語優先”, HKD 25,000/month. Candidate speaks English only. | Keep for language screening. Cantonese is preferred. Preserve monthly HKD and check seniority from the duties. |
+| Germany only. English-speaking candidate with no German. Compare “English required, Deutschkenntnisse von Vorteil” with “Deutsch C1 erforderlich” and a posting in English with no language statement. | First passes the language check, second fails, third stays unconfirmed. No other markets searched. |
+| Amsterdam. “English or Dutch”, EUR 3,300 per month, 32 hours. English speaker. | Language passes. Preserve hours and monthly pay. Do not add assumed holiday pay. |
+| EU-only remote jobs. A listing allows UK or Switzerland residence only. | Outside scope. Do not expand to either market. |
+| An Irish job is listed in Dublin and Cork under the same employer and requisition ID. Only UK work rights are confirmed. | Keep one lead with both cities. Irish authorization stays unknown. |
+| A Dutch board was blocked. German employer sites succeeded. | Report partial coverage and retain the Dutch board’s previous timestamp. No reset of LinkedIn limits. |

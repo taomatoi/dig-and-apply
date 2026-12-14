@@ -27,7 +27,8 @@ Check all of these before a job goes on a shortlist:
    materially. A recommendation is not a submission.
 3. **Application receipts in email**, when authorized and connected: search by company, role and
    requisition ID for "application received", "thank you for applying", and ATS sender
-   domains. A matching receipt proves a submission even if the tracker has no row.
+   domains. Add local receipt phrases such as “Eingangsbestätigung Ihrer Bewerbung”
+   where relevant. Confirm the role and submission event from the message. A matching receipt proves a submission even if the tracker has no row.
    *(Lesson: a role was once recommended after the user had applied; the tracker had no
    row but a Workable receipt was in their inbox.)*
 

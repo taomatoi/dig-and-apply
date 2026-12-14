@@ -29,6 +29,8 @@ the missing evidence separately. Revising lessons using student quizzes supports
 assessment design. It does not establish employee training or LMS administration.
 
 ### 3. Show real postings
+Select sources and title variants for the requested markets in `regional-search.md`.
+Show location and any decisive language requirement with each example.
 For each remaining direction, find 2–3 **real, current** postings (light check from
 `search-and-verification.md`: page open, date noted, labeled "not fully verified").
 Prefer employer or ATS pages over aggregators. For each, show title, company, location, 2–3 core duties

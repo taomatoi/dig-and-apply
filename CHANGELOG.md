@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.3.0-beta · Regional search profiles
+
+- Add local sourcing and screening for Hong Kong, Singapore, the US, Canada,
+  the UK, Ireland, the Netherlands and Germany, plus 28 European directory entries.
+- Respect country limits, separate required and preferred languages and record
+  remote restrictions, pay periods and sponsorship needs for each hiring market.
+- Track partial searches by country, source and query. Share history and LinkedIn
+  limits across countries. Apply local document defaults to full resumes.
+
 ## v0.2.0-beta · Quick Mode and Deep Dive Mode
 
 - Route daily work notes, bullet edits and supplied jobs to Quick Mode. Reuse

@@ -44,7 +44,10 @@ leave it out. Keep a "pending, not usable yet" list for things the user is still
 building or hasn't confirmed; never use them until confirmed.
 
 ## Language
-Use the requested or saved resume language. Otherwise match the posting.
+For a full application, check `regional-search.md`. Use the requested or saved
+language and flag conflicts with employer document requirements before delivery.
+Absent a preference, follow the employer's instructions, then the posting language.
+Translating a resume supplies no evidence of the candidate's language proficiency.
 
 ## Layout
 Follow the user’s explicit layout preference first. Otherwise use these defaults.
@@ -69,7 +72,7 @@ Follow the user’s explicit layout preference first. Otherwise use these defaul
 1. **Responsibilities → evidence:** find the job's 3 most important responsibilities and
    deliverables. Map each to the user's strongest distinct evidence (action, method,
    scope, result).
-2. **Gates:** years, degree, required tools, location, authorization → Met / Not met /
+2. **Gates:** years, degree, required tools, working language, location, authorization → Met / Not met /
    Unclear. Never write around a gate; report "Not met" in the notes.
 3. **Keywords:** rank the top 10 phrases from the posting (fewer if the posting has fewer distinct phrases), keep them intact. For each:
    *usable* / *partly* (state the exact safe claim) / *no evidence* (leave out), with the
@@ -160,15 +163,17 @@ group, each tagline part.
 - Every action verb is something the user can explain in an interview.
 
 ## PDF rendering (when a shell is available)
-- HTML → PDF with headless Chromium (e.g. Playwright `page.pdf`, Letter or A4 as the
-  user's country expects, `preferCSSPageSize`, headers/footers off).
+- Set HTML `lang` and CSS `@page` size before rendering. If unspecified, use A4
+  for Europe, Hong Kong and Singapore or Letter for the US and Canada. Render with
+  headless Chromium (Playwright `page.pdf`, `preferCSSPageSize`, headers/footers off).
+  Verify the actual page size, page count and extracted names, accents and scripts.
 - If Chromium can't be installed (some sandboxes block the download), use WeasyPrint:
   `pip install weasyprint`, then `weasyprint resume.html out.pdf`. Tested with
   `assets/resume-template.html`.
 - When filling the template from a script, find the real `<body class=...>` tag, not the
   first `<body` string.
 - **Embed fonts as base64 `@font-face`**; otherwise Chromium silently falls back to
-  another font. Liberation Serif/Sans are safe open fonts on Linux.
+  another font. Choose fonts covering every script, including CJK where needed.
 - Margins at least 0.5in (36pt). Body 10–11pt, never below 10pt. Fit the page by choosing
   evidence and trimming wording before shrinking type.
 - Don't export from Google Docs to make the PDF; it often adds pages.

@@ -19,7 +19,7 @@ A skill describes a workflow. The host must supply a scheduler. Manual is the de
 
 > Read the current private profile, material library, tracker and latest run. Use
 > Stage 4 and the verification, tracker, resume and gap references. Check only
-> authorized sources. Return up to five verified new jobs with eligible PDFs in
+> authorized markets and sources using `regional-search.md`. Return up to five verified new jobs with eligible PDFs in
 > the private workspace. Record coverage, pending checks and errors. Never submit,
 > contact anyone or change external accounts. Leave decisions for the user.
 
@@ -29,6 +29,7 @@ A skill describes a workflow. The host must supply a scheduler. Manual is the de
 - Count manual and scheduled LinkedIn sessions together. Skip LinkedIn without
   an authorized browser or reliable daily counters. On a limit or challenge stop
   LinkedIn for the day across runs. Continue other permitted sources.
-- Keep each failed source's last successful timestamp. Resume next time with
+- Keep the last successful timestamp per country, source and query scope.
+  Do not advance it for blocked, incomplete or unvisited searches. Resume next time with
   overlap and deduplication. Report partial coverage even if zero roles qualify.
   Never turn a failed run into a “no new jobs” report.

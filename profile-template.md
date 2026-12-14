@@ -19,7 +19,18 @@ or card numbers here.**
 - Started searching on:
 - Old resume: yes (file: ___) / no
 
-## Work authorization (only what matters for applications)
+## Market preferences (repeat for each hiring country when relevant)
+
+Leave unknowns open. Keep one-off requests separate from durable preferences.
+- Country, cities, priority and exclusions:
+- Remote hiring locations, residence, relocation and time zone constraints:
+- Working languages, confirmed spoken and written levels, required vs preferred:
+- Local title variants, boards and target employers:
+- Pay floor if any, currency, period, hours, base vs total, gross vs net:
+- Application language and page size overrides:
+
+### Work authorization for this country (optional)
+- Current right to work, restrictions, unknown or prefer not to say:
 - Need sponsorship now? yes / no / prefer not to say
 - Need sponsorship later? yes / no / not sure
 - Any rule about which jobs count (e.g. must relate to your degree):
@@ -39,7 +50,7 @@ Signals to open even when the title looks off:
 ## Locations (in priority order)
 1.
 2.
-3. Anywhere else only if an unusually strong fit (mark "needs relocation")
+3. Other places only if explicitly included:
 
 Residency limits (where you can legally/practically live):
 
@@ -51,7 +62,7 @@ Residency limits (where you can legally/practically live):
 ## Resume
 - Layout: keep my old resume's layout / classic serif centered / modern sans-serif / compact single column
 - Preferred section order, text size and spacing (optional):
-- Page size: Letter / A4
+- Page size: market default / Letter / A4
 - Never on a resume (e.g. a side business, a project you don't want shown):
 - **Do not claim these tools** (you haven't used them):
 - Wording rules (e.g. "describe tool X as editing and publishing, not admin"):
