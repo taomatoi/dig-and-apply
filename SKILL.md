@@ -85,9 +85,9 @@ The user's profile, material library, tracker, gap ledger and run record are the
 
 | Environment | Where to keep it |
 |---|---|
-| Claude Code / shell | A folder the user picks (suggest `~/job-search/`): `profile.md`, `materials.md`, `tracker.csv`, `gaps.csv`, `runs.md` |
-| Claude web/app with Google Drive | A Google Doc for profile + material library, a Google Sheet for tracker + gap ledger (tabs) |
-| Claude web/app without Drive | A Claude Project's files if the user has one; otherwise end every session with a **save block**: profile, material library, tracker, gap ledger and run record as one text block the user keeps and pastes in next time |
+| Codex, Claude Code or shell | A folder the user picks (suggest `~/job-search/`): `profile.md`, `materials.md`, `tracker.csv`, `gaps.csv`, `runs.md` |
+| Web or desktop app with Google Drive | A Google Doc for profile + material library, a Google Sheet for tracker + gap ledger (tabs) |
+| Web or desktop app without Drive | Private project files if available, otherwise end every session with a **save block**: profile, material library, tracker, gap ledger and run record as one text block the user keeps and pastes in next time |
 
 Tell the user once where things are saved and how to delete them. Load the profile and only relevant records before asking about missing details.
 

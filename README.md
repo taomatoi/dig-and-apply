@@ -3,10 +3,23 @@
 **Dig up your experience first, then find your direction, then apply to the right jobs.**
 先挖经历，再找方向，最后投对的岗位。
 
-A Claude skill that runs your job search with you: it interviews you to find the
-experience your resume leaves out, helps you pick a direction by showing you real
-postings, tailors a one-page resume to each verified job, and keeps your search running
-with a tracker and a list of skill gaps. It never applies or sends anything for you.
+**An AI agent skill for Codex, Claude Code and Claude.** Start with one line from
+your resume. Dig and Apply asks about your actual work, turns confirmed details
+into a reusable experience library and helps tailor applications to verified jobs.
+You review the facts and submit each application yourself.
+
+**[Download the skill ZIP · 下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.1.0-beta/dig-and-apply.zip)** · [Install](#install) · [Release notes](https://github.com/taomatoi/dig-and-apply/releases/tag/v0.1.0-beta)
+
+## 中文快速上手
+
+1. 下载上方的 `dig-and-apply.zip`。安装前可在本仓库查看技能说明和脚本。
+2. **Claude 网页版或桌面版** 直接上传 ZIP。进入 Plugins → Add → Upload plugin。旧界面可用 Customize → Skills → + → Create skill → Upload a skill。找不到入口时，检查是否开启了代码执行和文件创建，以及所在组织是否允许上传。
+3. **Codex 或 Claude Code** 解压一次。把整个 `dig-and-apply` 文件夹放进对应的技能目录，具体路径见下方 [Install](#install)。任选一种平台即可。
+4. 新开对话，试试这句话。
+
+> 请用 dig-and-apply 帮我梳理一段经历，每次只问一个问题。等我确认事实后，帮我写一条英文简历 bullet，标出依据，不要补编数字。
+
+第一轮可以只说一件做过的小事，不需要连接邮箱。请先隐去个人联系方式和公司机密。请勿把简历、邮箱截图或投递记录发到公开的 GitHub Issues。
 
 ![Illustrative example showing a vague onboarding line, a focused question and the resulting bullet](docs/demo.gif)
 
@@ -34,29 +47,26 @@ with a tracker and a list of skill gaps. It never applies or sends anything for 
 - **Duplicate checks.** Reviews the tracker, past recommendations and authorized
   email receipts. Missing history leaves a lead pending.
 - **LinkedIn limits.** Uses the signed-in browser only and stops at any CAPTCHA or rate limit.
-- **Works where you are.** Claude web/app or Claude Code. It checks which tools you have
-  and tells you how to do the rest by hand.
+- **Tool availability.** Search, email, file creation and scheduling depend on
+  the host and permissions. Start with a single interview without connecting accounts.
 
 ## Install
 
-While this repository is private, you need repository access or a copy from its owner.
-A link alone does not grant a chat assistant access.
+The [Agent Skills](https://agentskills.io/) package has one folder named
+`dig-and-apply`. It contains `SKILL.md`, the profile template, references,
+the resume template and a Python helper. Review the files before installing.
+Use the **dig-and-apply.zip** release asset. GitHub's automatically generated
+source archives include development files and a different folder name.
 
-- **Claude web or desktop** — If custom skills are available, upload a ZIP containing
-  one folder named `dig-and-apply` with `SKILL.md` directly inside. Rename the extracted
-  GitHub folder if needed and zip it again. Keep the references, scripts and assets.
-- **Claude Code** — With GitHub access, clone into the personal skills directory if
-  the destination is unused.
+| Platform | How to install |
+|---|---|
+| [Codex](https://developers.openai.com/codex/skills/) with local skill discovery | Extract the ZIP. Put the folder in `~/.agents/skills/` for personal use or `.agents/skills/` inside a project for that project. Check for `dig-and-apply/SKILL.md` inside the chosen directory. Open a new session and invoke `$dig-and-apply`. |
+| Claude Code | Extract the ZIP. Put the folder in `~/.claude/skills/` and start a session with `/dig-and-apply`. |
+| [Claude web or desktop](https://support.claude.com/en/articles/12512180-use-skills-in-claude) | Upload the intact ZIP in Plugins → Add → Upload plugin. On the Customize layout, use Skills → + → Create skill → Upload a skill. Enable file creation and code execution if needed. Organization settings may restrict uploads. |
+| File-based chat, including ChatGPT | Attach the extracted `SKILL.md` and relevant references, then ask the assistant to follow them in the current chat. Check that the host can read the files before relying on them. |
 
-```sh
-git clone https://github.com/taomatoi/dig-and-apply ~/.claude/skills/dig-and-apply
-```
-
-- **Codex** — In a project with local skill discovery, place the folder at
-  `.agents/skills/dig-and-apply/` and start a new session. Keep private job data outside it.
-- **ChatGPT** — If file uploads are available, attach `SKILL.md` and the relevant
-  reference files and ask the chat to follow them. This uses the files in that chat.
-  Persistent installation, connected accounts and PDF rendering depend on the host.
+Try “Use dig-and-apply to interview me about a project. Ask one question at a time.”
+Keep personal files outside the skill and any shared repository.
 
 ## Usage
 
@@ -109,11 +119,10 @@ scripts/check_claims.py               flags possible discrepancies for manual re
 ## Privacy
 
 - **Where your data is stored:** wherever you run the skill, never inside the skill's
-  own folder. In Claude Code: a folder you choose (e.g. `~/job-search/`). In Claude
-  web/app: your own Google Drive (a Doc and a Sheet) if connected, a Claude Project's
+  own folder. In Codex or Claude Code, choose a private folder outside a shared checkout.
+  In a web app, use your own Google Drive if connected, private project
   files, or a "save block" of text the skill gives you at the end of each session to
-  keep and paste back next time. This repository contains no personal data and the skill sends nothing
-  to the author.
+  keep and paste back next time. The release contains a blank profile. The skill has no reporting service.
 - **Who sees it:** you, and the AI tools you connect (subject to their own privacy
   policies). With your permission Gmail is searched for job alerts and application
   receipts. Keep only the relevant status, role and date. Remove sensitive information

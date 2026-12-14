@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.1.0-beta · Installation guide
+
+- Added a ready-to-upload skill ZIP, Chinese quick start, and setup paths for Codex, Claude Code and Claude.
+
 ## 2026-12-13 · First simulation round
 
 - [Walked through six fictional scenarios](docs/simulation-round-1.md).

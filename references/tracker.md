@@ -7,7 +7,7 @@ applied or got news, and for the weekly review.
 1. Ask what they already use (spreadsheet, Notion, an app, a doc). If they have one,
    **use theirs** and map its columns; don't move them.
 2. If they have none: Google Sheet if Google Drive/Sheets is connected; otherwise a CSV
-   in the user's job-search folder (Claude Code), or a table in chat that goes into the
+   in the user's job-search folder (Codex or Claude Code), or a table in chat that goes into the
    end-of-session save block (web app). Never inside the skill's folder.
 3. Columns (labels in the user's language):
 
