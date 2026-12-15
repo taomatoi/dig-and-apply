@@ -21,6 +21,13 @@ A shown job may later be selected. A duplicate appearance never starts a new job
 - Blocked or partial checks keep their old timestamp. Report them separately from zero matches.
 
 ## 1. Collect
+
+For every market, distinguish a reachable homepage, searchable listings and
+verified vacancies. If a board requires login, a security check or an app,
+record where access stopped. Never bypass a restriction, initiate recruiter
+chat or send a resume. Continue with direct employer sources and accessible
+boards. A user-supplied screenshot or pasted JD can support screening only.
+Keep unverified roles outside recommendations. Report coverage by market.
 Use the profile and current additions to choose sources. Record which ones
 you actually checked and which you couldn't reach. Use local boards and public employment services
 alongside employer sites. Pair titles in English and the local language, then
@@ -110,7 +117,10 @@ shown, pending and skipped by main reason.
 ## 2. Verify every lead (before it can be shortlisted)
 - **Still open:** open the posting; there's an apply button and no "closed" notice.
   Search results include old and closed posts. An undated post that can't be opened
-  goes to "needs verification", not the shortlist.
+  goes to "needs verification", not the shortlist. For official hiring notices
+  with no web form, check the current employer vacancy list, named role or
+  post code, active submission instructions and unexpired deadline instead.
+  Keep conflicting or incomplete evidence pending.
 - **On the employer's current list:** every lead, including LinkedIn, counts as open only if the
   same requisition ID (or canonical posting, or a verified title + location match) is on
   the employer's own current job list. A job URL that loads the whole board, or a page

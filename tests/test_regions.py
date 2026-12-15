@@ -11,10 +11,10 @@ GUIDE = (ROOT / "references/regional-search.md").read_text(encoding="utf-8")
 class RegionalDirectory(unittest.TestCase):
     def test_coverage(self):
         eu = "AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE".split()
-        expected = eu + "GB CH NO IS LI HK SG JP KR AU NZ US CA".split()
+        expected = eu + "GB CH NO IS LI HK CN SG JP KR AU NZ US CA".split()
         detailed = re.findall(r"^### ([A-Z]{2}) · ", GUIDE, re.M)
         directory = re.findall(r"^\| ([A-Z]{2}) · ", GUIDE, re.M)
-        self.assertCountEqual(detailed, "HK GB IE NL DE FI SG JP KR AU NZ US CA".split())
+        self.assertCountEqual(detailed, "HK CN GB IE NL DE FI SG JP KR AU NZ US CA".split())
         self.assertCountEqual(detailed + directory, expected)
 
     def test_local_sources(self):
@@ -29,6 +29,20 @@ class RegionalDirectory(unittest.TestCase):
             for link in links:
                 self.assertEqual(urlsplit(link).scheme, "https")
                 self.assertTrue(urlsplit(link).hostname)
+
+    def test_hong_kong_and_mainland_are_separate(self):
+        profiles = dict(re.findall(r"^### ([A-Z]{2}) · (.*?)(?=^##)", GUIDE, re.M | re.S))
+        mainland = profiles["CN"]
+        hk = profiles["HK"]
+        for term in ("cpjobs.com", "jobmarket.com.hk", "jobs.hku.hk", "polyu.edu.hk",
+                     "hkust.edu.hk", "HKD", "粵語", "普通話", "fresh graduates"):
+            self.assertIn(term, hk)
+        for term in ("zhipin.com", "51job.com", "liepin.com", "zhaopin.com",
+                     "ncss.cn", "shixiseng.com", "gaoxiaojob.com", "CNY", "13薪", "校招"):
+            self.assertIn(term, mainland)
+        self.assertNotIn("HKD", mainland)
+        self.assertNotIn("CNY", hk)
+        self.assertNotIn("TW", profiles)
 
     def test_finland_profile(self):
         entry = GUIDE.split("### FI · Finland", 1)[1].split("\n### ", 1)[0]

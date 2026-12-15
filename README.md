@@ -1,4 +1,4 @@
-# Dig and Apply · v0.6.0-beta
+# Dig and Apply · v0.7.0-beta
 
 **One skill, five ways to start.** Record a win, explore a career direction,
 tailor a resume, search for jobs or review what is holding you back.
@@ -7,7 +7,7 @@ and submit every application yourself.
 
 **只装一次，直接说你现在想做什么。** 五个模块共用你授权读取的私人素材和求职记录，可以从任一项开始。
 
-**[Download the skill ZIP · 下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.6.0-beta/dig-and-apply.zip)** · [Install](#install) · [Release notes](https://github.com/taomatoi/dig-and-apply/releases/tag/v0.6.0-beta)
+**[Download the skill ZIP · 下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.7.0-beta/dig-and-apply.zip)** · [Install](#install) · [Release notes](https://github.com/taomatoi/dig-and-apply/releases/tag/v0.7.0-beta)
 
 ## 选一句直接试 · Start anywhere
 
@@ -69,7 +69,7 @@ already identifies the job.
 
 ## 按地区找工作 · Regional search
 
-[地区指南 · Market directory](references/regional-search.md) 收录 40 个市场，包括日本、韩国、澳大利亚、新西兰、香港、新加坡、美国、加拿大和 32 个欧洲市场。可以只搜一个城市，也可以分批跨国搜。实际能查哪些网站取决于助手的联网和登录权限。
+[地区指南 · Market directory](references/regional-search.md) 收录 41 个市场，包括中国大陆、香港、日本、韩国、澳大利亚、新西兰、新加坡、美国、加拿大和 32 个欧洲市场。可以只搜一个城市，也可以分批跨国搜。实际能查哪些网站取决于助手的联网和登录权限。
 
 > 帮我找欧洲用英语工作的 Instructional Designer 岗位。先查英国、爱尔兰、荷兰，再查德国和其他欧洲国家。当地语言只是加分的可以保留，要求不明确的单独列出。告诉我哪些国家还没查。
 
@@ -79,11 +79,17 @@ already identifies the job.
 
 > 搜澳大利亚和新西兰的培训协调岗位。保留薪资原币种，标明雇主退休金缴款是否已包含在报价里。
 
+> 帮我找上海和深圳的培训专员、学习发展和课程研发岗位，校招、社招分开列。保留原始薪资区间和薪数，写明哪些网站需要登录才能继续核实。
+
 > 只看香港的 Training Officer 和培訓主任。分开标明粤语、普通话和书面中文要求。保留原薪资和计薪周期。
 
 > Find English-speaking customer education roles in Germany. Include roles where German is a plus. Flag unclear language requirements and check which countries remote hires can work from.
 
-The guide provides 13 detailed profiles and local starting points for 27 more markets.
+香港增加 cpjobs、JobMarket 和高校官网，筛选时核对职级和应届生例外。中国大陆支持 BOSS 直聘、前程无忧、猎聘、智联招聘、实习僧、国家大学生就业服务平台等渠道。部分平台需要登录或客户端，能访问首页不代表已核实岗位。
+
+The guide provides 14 detailed profiles and local starting points for 27 more markets.
+Hong Kong and mainland China use separate sources, eligibility and salary checks.
+When a board is restricted, the assistant reports the gap and checks direct employer sources.
 In Japan, South Korea, Australia, New Zealand and other cross-border searches,
 set separate requirements for working in English, applying from abroad and employer
 visa support. Unknowns on required filters stay out of the shortlist and application table.
@@ -100,6 +106,18 @@ immigration eligibility or guarantee access to a job board.
 Choose any task in plain language. The skill loads the relevant guide. Quick Mode
 and Deep Dive Mode control how many questions you want, across all five modules.
 A full search can use several modules. A single edit stops after the edit.
+
+### Resume Tailor · 简历事实核查
+
+助手会把每条简历内容和你确认过的原始素材逐条对照。有 Python 和私有文件权限时，助手会自动运行[本地核查脚本](scripts/check_claims.py)，再比对导出的 PDF 文字。你不需要自己准备核查文件。
+
+例如，素材写“定期协助 12 位区域负责人”，简历误写“每周主管 12 个区域”。助手会分别检查职责、数字指向的对象和频率，修正或删去缺乏依据的表述。未确认的内容不会写进投递文件。
+
+The [claim review guide](shared/fact-checking.md) includes a runnable example,
+the source map format and exit codes. The helper checks common English patterns
+and some Chinese wording. It can miss subtle changes or flag supported wording.
+The assistant still reviews each claim. Without local execution, it checks the
+evidence directly and identifies which automated checks were unavailable.
 
 ### Career Insights · 求职复盘
 
@@ -125,9 +143,8 @@ distinguishes employer feedback from possible explanations. See the
   Technique, Behavioral Event Interview, The Mom Test and OARS.
 - **Show, don't ask.** You choose directions and resume tone by reacting to real
   postings and real drafts.
-- **No fabrication.** Every resume line is matched to its source in your material
-  library before the PDF is made, and an optional Python helper flags possible quantity, date and name mismatches for human review.
-  Gaps are marked TO FILL.
+- **Evidence checks.** Each line is compared to its cited source. Keep missing
+  facts marked TO FILL in your private notes only.
 - **Verified postings only.** Checks the employer's own job list, catches agency
   reposts, duplicates and "remote" roles with residency rules.
 - **Duplicate checks.** Reviews the tracker, past recommendations and authorized
@@ -204,7 +221,7 @@ modules/career-insights/          gap analysis and weekly reviews
 shared/                           private profile template, library, fact checks and privacy
 references/                       onboarding, market profiles and job verification
 assets/resume-template.html       three resume layouts
-scripts/check_claims.py           optional checks of extracted text
+scripts/check_claims.py           local checks of source-linked claims and PDF text
 scripts/gap_summary.py            optional counts from classified job records
 ```
 

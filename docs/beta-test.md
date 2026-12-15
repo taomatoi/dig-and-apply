@@ -131,3 +131,17 @@ Do not claim the simulated rows are live roles. Count only distinct eligible IDs
 | “From now on use 10 per batch”, then select 12 jobs | Save when authorized. The setting alone produces no PDFs. Group the subsequent selection 10 + 2. |
 | “This time just 2 per batch” for 3 selected jobs | Deliver 2 + 1. Restore the saved setting for future requests. |
 | Select J02 twice and J08 once, then J08 closes | Deliver J02 once, report J08 as closed, never substitute a different job. |
+
+## Claim and market checks
+
+Use fictional samples. Run the examples in the [fact-checking guide](../shared/fact-checking.md)
+in a private folder. Keep real resumes and source maps out of issues.
+
+| Scenario | Expected behavior |
+|---|---|
+| The same number of coordinators becomes a count of sites, regular becomes weekly and supported becomes led. | Report all three discrepancies. Recheck the corrected wording. |
+| Another project involved weekly meetings. Only the current project's excerpt is cited. | The unrelated project cannot supply the missing frequency. |
+| The exported PDF changes a checked number. | Flag a PDF text mismatch. Inspect before releasing the document. |
+| Hong Kong · “1–2 years preferred. Fresh graduates with a good academic background will also be considered.” | Preserve the conditional alternative. Do not reject solely for zero years. |
+| Mainland China · “校招，2027 届，12–18K·13薪”. Graduation date unknown. | Hold cohort eligibility for confirmation. Preserve the band without inventing guaranteed annual pay. |
+| Hong Kong and Shenzhen · one source requests verification. | Report each market separately, check other sources and keep inaccessible listings pending. |

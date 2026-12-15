@@ -104,19 +104,72 @@ Check fonts and extracted text for non-Latin scripts.
 
 ### HK · Hong Kong · 香港
 
-Start with [JobsDB](https://hk.jobsdb.com/), [CTgoodjobs](https://www.ctgoodjobs.hk/), the [Labour Department](https://www.jobs.gov.hk/),
-[government vacancies](https://www.csb.gov.hk/english/recruit/7.html), university career sites such as [HKU](https://jobs.hku.hk/),
-employer sites and eFinancialCareers for finance. Try “Training Officer”,
-“Learning and Development Executive”, “培訓主任”, “培訓助理” and “學習與發展”
-for learning roles. Expand Hong Kong Island, Kowloon and New Territories as relevant.
-Check actual scope, experience and reports before filtering Executive or Officer.
+Search English and Traditional Chinese titles across several sources. Use
+[JobsDB](https://hk.jobsdb.com/), [CTgoodjobs](https://www.ctgoodjobs.hk/),
+[cpjobs](https://www.cpjobs.com/hk/en) and [JobMarket](https://www.jobmarket.com.hk/en)
+for discovery. Check employer sites for the original posting. Include Hong Kong
+Island, Kowloon and New Territories when searching citywide. Do not silently
+expand a Hong Kong search to Shenzhen or other mainland cities.
 
-Separate 廣東話 / 粵語 (Cantonese), 普通話 / 國語 (Mandarin), written Chinese and
-English. “Good Chinese” does not identify the spoken variety. “優先” signals a
-preference, “必須” a requirement. Use English or Traditional Chinese as requested.
-Check HKD monthly vs annual, 雙糧 (double pay), guaranteed months and discretionary
-bonus separately. IANG, TTPS (高才通) and employer-supported routes need separate
-confirmation. Use the [Immigration Department](https://www.immd.gov.hk/eng/services/visas/immigration-entry-guideline.html) for current guidance.
+- Public roles · [Labour Department](https://www.jobs.gov.hk/) and
+  [Civil Service Bureau](https://www.csb.gov.hk/english/recruit/7.html).
+  Check residence, examinations and language qualifications per vacancy.
+- Universities · [HKU](https://jobs.hku.hk/jobs/search),
+  [PolyU](https://www.polyu.edu.hk/hro/careers/external_adv/) and
+  [HKUST](https://hkustcareers.hkust.edu.hk/). For finance also try
+  eFinancialCareers and for education or social services try Ming Pao JUMP
+  where accessible. Record blocked sources separately.
+- Try “Training Officer”, “L&D Executive”, “培訓主任”, “培訓助理” and “學習與發展”.
+  For academic administration try “Programme Assistant”, “Executive Assistant”,
+  “Clerk II”, “課程助理” and “教務助理”. Adapt these to the user's field.
+  Read both rank and functional title. An Officer or Executive title alone
+  does not imply management. Read “fresh graduates will also be considered”
+  and “歡迎應屆畢業生” as possible alternatives to an experience threshold.
+  Preserve any stated conditions. Do not assume an automatic waiver.
+- Check 廣東話 / 粵語 (Cantonese), 普通話 / 國語 (Mandarin), written Chinese
+  and English separately. “Good Chinese” leaves the spoken variety unclear.
+  “優先” signals a preference, “必須” a requirement. Check “and” vs “or”.
+- Keep HKD monthly and annual pay, 雙糧 (double pay), contract-end gratuity
+  and discretionary bonuses separate. Preserve the employer's application
+  language and closing time. Check local work rights, overseas applicants and
+  employer support separately. Consult the [Immigration Department](https://www.immd.gov.hk/eng/services/visas/immigration-entry-guideline.html)
+  for current IANG, TTPS (高才通) and employment routes.
+
+### CN · Mainland China · 中国大陆
+
+Use the requested mainland cities and districts. A mainland-only request
+excludes Hong Kong and Macao. For a combined search, keep each market's
+location, currency, eligibility and coverage separate. For a nationwide
+search rotate through cities in scope and disclose what remains unchecked.
+
+- General hiring · [BOSS直聘](https://www.zhipin.com/),
+  [前程无忧](https://www.51job.com/), [猎聘](https://www.liepin.com/)
+  and [智联招聘](https://www.zhaopin.com/) where accessible.
+- Campus and internship hiring · [国家大学生就业服务平台](https://www.ncss.cn/student/jobs/index.html),
+  [实习僧](https://www.shixiseng.com/) and 应届生求职 where accessible.
+  Read 校招 / 社招 / 实习, eligible graduation dates, degree, student status,
+  location and return-offer terms. “可转正” describes a possibility.
+- Public and university hiring · [中国就业网](https://chinajob.mohrss.gov.cn/)
+  for recruitment notices and [高校人才网](https://www.gaoxiaojob.com/) for
+  leads. Verify the hiring unit's official notice, original vacancy list,
+  application channel and deadline. Check the exact post code or named role
+  in a current official vacancy attachment. A general employer homepage is insufficient.
+- Search direct employer career pages in Simplified Chinese and English.
+  Pair “培训专员 / 学习发展 / 人才发展” with “Training Specialist / L&D”,
+  “教学设计 / 课程研发” with “Instructional Designer” and “客户培训 /
+  实施顾问” with “Customer Trainer / Implementation Consultant”. Check
+  whether 运营, 顾问 or 管培生 includes quotas, rotation or travel. Keep the
+  original job title and actual work city, including on-site client assignments.
+- Read “必须 / 需具备” vs “优先 / 加分项” literally. Distinguish English as a
+  working language from a certificate, test score or interview requirement.
+  Verify authorization in the hiring city and employer support separately.
+  Use [government guidance](https://english.www.gov.cn/services/liveandworkinchina)
+  and current local authorities when relevant. Do not infer personal eligibility.
+- Preserve CNY / RMB and exact bands such as “12–18K·13薪”. Check the stated
+  period, base, guaranteed months, variable pay and probation terms. Do not
+  guarantee a 13th payment or calculate annual pay from the headline alone.
+  Keep 面议 as undisclosed and 元/天 as a daily rate. Follow the requested
+  Chinese or English document format without adding sensitive personal details.
 
 ### GB · United Kingdom · 英国
 

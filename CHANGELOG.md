@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.7.0-beta · Resume fact checks and regional search
+
+- Flag possible changes in personal responsibility, counted subjects and frequency.
+  Compare individual lines with cited excerpts and compare the approved draft
+  with text extracted from the PDF. Retain the original file-based interface.
+- Add Hong Kong sources and examples for functional titles, language requirements
+  and eligibility for recent graduates.
+- Add mainland China as a separate hiring market with employer, campus, internship
+  and general recruitment channels. Mark blocked sources and unverified leads.
+
 ## v0.6.0-beta · Broader discovery and user-selected resumes
 
 - Introduce the experience library before the first interview question and offer optional device dictation.

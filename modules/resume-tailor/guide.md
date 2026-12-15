@@ -125,8 +125,13 @@ the process the person redesigned if supported. Never invent a result to win a t
 
 ## Verification
 
-Before rendering and after PDF extraction, complete the line-by-line check
-in `shared/fact-checking.md`. Include the source of every change in delivery.
+Automatically apply `shared/fact-checking.md` to each job separately. When
+Python and private files are available, build the evidence map from confirmed
+excerpts, run `scripts/check_claims.py` in strict mapped mode and repeat with the
+extracted PDF text. Resolve flags before delivery. Check meaning even if there
+are zero flags. Explain any unavailable check. Include each change's source and
+briefly state what was corrected or withheld. Never show private audit files
+in the employer-facing resume.
 
 ## Self-check (before delivering)
 - One page.
