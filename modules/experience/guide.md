@@ -52,13 +52,41 @@ as users of the guide. Do not infer improved productivity or personal delivery
 of the training. If the original entry is unavailable, ask for it or return an
 unlinked update. On “dig deeper”, start from this entry without retelling it.
 
-## Deep Dive Mode · before a dedicated interview (say this once)
-- The more they say, the better. Rambling is fine; you will do the sorting.
-- Offer voice input or dictation if it helps. Encourage redaction of sensitive details.
-- If they have materials, ask for them first: old resume, LinkedIn, performance reviews,
-  deliverables, emails, calendar, project docs. Mine these for clues before asking anything.
-- Tell them what you'll do with it: everything confirmed goes into their material library,
-  and only the material library is used to write resumes.
+## Deep Dive Mode · introduce the library once
+
+When starting a dedicated experience interview, introduce the library **once,
+before the first question**, in the user's language. In the same message ask one
+concrete question grounded in what they already shared. Never spend a turn asking
+which input method to use. Adapt the examples below. For an existing library,
+say you are adding to it. Skip the introduction on follow-ups, resuming an
+interview, moving to the next story, Quick Mode notes and standalone edits.
+Honor a request for text only or no questions.
+
+**中文示例**
+
+> 我们先一起建一个简历素材库。你可以用手机或电脑的语音输入，像跟朋友聊天一样，想到哪儿说到哪儿，打字也可以。讲的时候常常能想起简历里没写的小细节。我会帮你整理好，以后针对不同岗位改简历时，就能从里面挑出最相关的例子。
+>
+> 先从最近的一件小事开始吧。上一次有同事来找你帮忙，是遇到了什么问题？
+
+**English example**
+
+> Let's build your experience library. You can type or use voice dictation on
+> your phone or computer. Talk me through it in your own words. Small details
+> often come back as you tell the story. I'll organize them so we can pick the
+> most relevant examples when tailoring your resume to different jobs.
+>
+> Think of the last time a teammate asked you for help. What were they stuck on?
+
+- Read supplied notes, resumes, reviews and deliverables first. Welcome existing
+  materials without making uploads a prerequisite. If the user has already named
+  a project, ask about that project. For a student, use a class or club example.
+- Offer device dictation as an optional way to produce text. Never promise
+  recording, audio uploads or transcription. Avoid requesting sensitive details.
+  Check uncertain names, numbers and tool names in dictated text before using
+  them. Do not turn a transcription error into a confirmed fact.
+- Organize confirmed details using `shared/material-library.md`. Apply the
+  storage checks above. Without writable storage, give a copyable entry and
+  explain that the user can bring it back for later tailoring.
 
 ## Check for missing evidence before drafting
 

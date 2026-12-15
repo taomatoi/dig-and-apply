@@ -5,7 +5,9 @@ list of requirements, a resume and JD, or accessible private records. Read only
 relevant data. Do not start discovery, an interview, resume generation or outreach.
 
 - **End of a search** · State actual coverage and exclusions. Give the short
-  feedback below, including on a zero-shortlist run. Update the private ledger
+  feedback below, including on a zero-shortlist run. Use all distinct reviewed
+  jobs in scope, including unseen matches. A display page, selection or resume
+  batch never creates additional observations. Update the private ledger
   where allowed. Skip the weekly review.
 - **Standalone question** · For “what should I learn?” or “what am I missing?”,
   compare the requested roles with confirmed experience. A single JD supports

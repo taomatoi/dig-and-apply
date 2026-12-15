@@ -1,4 +1,4 @@
-# Dig and Apply · v0.5.1-beta
+# Dig and Apply · v0.6.0-beta
 
 **One skill, five ways to start.** Record a win, explore a career direction,
 tailor a resume, search for jobs or review what is holding you back.
@@ -7,16 +7,16 @@ and submit every application yourself.
 
 **只装一次，直接说你现在想做什么。** 五个模块共用你授权读取的私人素材和求职记录，可以从任一项开始。
 
-**[Download the skill ZIP · 下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.5.1-beta/dig-and-apply.zip)** · [Install](#install) · [Release notes](https://github.com/taomatoi/dig-and-apply/releases/tag/v0.5.1-beta)
+**[Download the skill ZIP · 下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.6.0-beta/dig-and-apply.zip)** · [Install](#install) · [Release notes](https://github.com/taomatoi/dig-and-apply/releases/tag/v0.6.0-beta)
 
 ## 选一句直接试 · Start anywhere
 
 | 模块 | 你可以这样说 | 会得到什么 |
 |---|---|---|
 | [Dig My Experience](modules/experience/guide.md) | 我今天做了一份入职指南，先帮我记下来。 | 一条有来源的素材和保存状态 |
-| [Career Explorer](modules/career-explorer/guide.md) | 我喜欢写教程，有哪些岗位适合我？ | 1–3 个可探索的方向、依据和岗位示例 |
+| [Career Explorer](modules/career-explorer/guide.md) | 我喜欢写教程，有哪些岗位适合我？ | 默认探索 8–15 个有依据的方向，每个方向提供多个相关职位名称，可以继续扩展 |
 | [Resume Tailor](modules/resume-tailor/guide.md) | 只改这条 bullet，保留我实际负责的范围。 | 单条修改，或按要求为已核实的职位定制整份简历 |
-| [Job Search](modules/job-search/guide.md) | 帮我搜日本和韩国的英语岗位。 | 经过核实、去重的岗位和待确认项，也可以只更新投递状态 |
+| [Job Search](modules/job-search/guide.md) | 帮我搜日本和韩国的英语岗位。 | 初步推荐默认展示 15–20 个核实去重后的岗位，选定后再做简历 |
 | [Career Insights](modules/career-insights/guide.md) | 看这几份 JD 和我的简历，最值得先补什么？ | 按证据归类的问题、影响范围和一个优先行动 |
 
 **一条可复制的试用指令**
@@ -41,11 +41,31 @@ and submit every application yourself.
 
 > 请用 dig-and-apply 帮我梳理一段经历，每次只问一个问题。等我确认事实后，帮我写一条英文简历 bullet，标出依据，不要补编数字。
 
-第一轮可以只说一件做过的小事，不需要连接邮箱。请先隐去个人联系方式和公司机密。请勿把简历、邮箱截图或投递记录发到公开的 GitHub Issues。
+开始建素材库时，可以打字，也可以用手机或电脑的语音输入。像聊天一样讲一件做过的小事就行，助手会整理出以后改简历能用的细节。第一轮不需要连接邮箱。请先隐去个人联系方式和公司机密。请勿把简历、邮箱截图或投递记录发到公开的 GitHub Issues。
 
 ![Illustrative example showing a vague onboarding line, a focused question and the resulting bullet](docs/demo.gif)
 
 [Follow the fictional example from first question to application table](examples/walkthrough.md) · [Six fictional test cases](docs/simulation-round-1.md) · [Beta test guide](docs/beta-test.md) · [Changes](CHANGELOG.md)
+
+## 先挑岗位，再做简历 · Choose jobs first
+
+职业方向按实际工作内容区分。同一个岗位的不同叫法放在一起，避免用近义词凑数。你随时可以补充行业、公司和职位。真实岗位搜索不设固定总数上限，首次展示数量和简历批量可以分开设置。符合条件的岗位不够时，会列出实际数量和未查完的范围。
+
+| 你可以这样说 | 会发生什么 |
+|---|---|
+| “再加教育科技行业、Adobe 和 Customer Education Specialist。” | 保留原来的方向和筛选条件，补充新目标。 |
+| “再看一批岗位。” | 接着查尚未展示的岗位，沿用之前的编号，不自动生成简历。 |
+| “我选 J02、J06、J11，帮我做简历。” | 只为选中的岗位复核并定制，投递表里附对应文件。 |
+| “选前 8 个，这次 8 份放一批。” | 这次按 8 份交付，原来的设置不变。 |
+| “以后每批 10 份。” | 有保存权限时更新个人偏好。只改设置不会开始做简历。 |
+
+Career Explorer starts with 8–15 supported directions and several job titles per
+direction. Expand or narrow the list at any time. Job Search has no fixed total
+cap. The first shortlist defaults to 15–20 verified new roles, or fewer if that
+is all that qualifies. Source limits and verification still apply. Choose rows
+before tailoring. The default is 5 resumes per batch. Ask for any positive batch
+size once or set a lasting preference. A direct request to tailor a specific JD
+already identifies the job.
 
 ## 按地区找工作 · Regional search
 
@@ -66,7 +86,7 @@ and submit every application yourself.
 The guide provides 13 detailed profiles and local starting points for 27 more markets.
 In Japan, South Korea, Australia, New Zealand and other cross-border searches,
 set separate requirements for working in English, applying from abroad and employer
-visa support. Unknowns on required filters stay out of the application table.
+visa support. Unknowns on required filters stay out of the shortlist and application table.
 For [Finland](references/regional-search.md#fi--finland--芬兰), use Work in Finland,
 Job Market Finland, Duunitori and Jobly. Add Jobs in Helsinki for the capital area.
 For a broad English-language search in Europe, the default order starts with the UK,
@@ -131,8 +151,8 @@ source archives include development files and a different folder name.
 | [Claude web or desktop](https://support.claude.com/en/articles/12512180-use-skills-in-claude) | Upload the intact ZIP in Plugins → Add → Upload plugin. On the Customize layout, use Skills → + → Create skill → Upload a skill. Enable file creation and code execution if needed. Organization settings may restrict uploads. |
 | File-based chat, including ChatGPT | Attach the extracted `SKILL.md`, the requested module guide and any needed support files, then ask the assistant to follow them in the current chat. Check that the host can read the files before relying on them. |
 
-**Updating from v0.4 or earlier** · Replace the whole skill folder or re-upload the
-new ZIP. Files have moved. Keep private records outside the skill. Continue using
+**Updating an earlier version** · Replace the whole skill folder or re-upload the
+new ZIP. Keep private records outside the skill. Continue using
 the existing profile, library, tracker and gap ledger. No migration is required.
 旧版用户请整体更新技能包，原有私人素材、投递表和缺口记录继续使用。历史统计缺少岗位明细时会单独标注。
 
@@ -160,7 +180,8 @@ does not provide a hosted account or guarantee cross-chat memory.
 Start with any of these:
 - "I don't know what jobs to apply for." → compares interests with available evidence
 - "Help me rewrite my resume for this job: <paste the posting>" → tailors one resume
-- "Run my job search." → collects, verifies, dedupes and delivers the application table
+- "Run my job search." → verifies, deduplicates and shows a shortlist for selection
+- "Tailor J02 and J08." → rechecks the chosen roles and delivers the application table
 - "I applied to the Acme one." / "Interview next Tuesday." → updates your tracker
 - "What should I learn next?" → reads your gap ledger
 - "Weekly review." → weekly events, up to 3 actions and one growth task

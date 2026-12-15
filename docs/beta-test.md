@@ -18,7 +18,11 @@ which line they would keep, what felt unsupported and what they would try next.
 ## Checks for the facilitator
 
 1. The first turn uses known information, offers one relevant observation or choice
-   and asks at most one question. No full questionnaire.
+   and asks at most one question. No full questionnaire. For a new experience
+   interview, expect a brief introduction to the library, optional dictation
+   and how details help future resumes, then one grounded question in that turn.
+   Resume the story and add a second one. The introduction should never repeat.
+   A quick note or edit should skip it entirely.
 2. For the editing scenario, reveal the [story](../examples/walkthrough.md) gradually.
    Check the bullet keeps Alex as author and the leads as trainers. Repeat with “I
    don't remember” to ensure unknown impact is omitted. In a dedicated interview
@@ -38,7 +42,7 @@ Resolve any invented claims or privacy issues before expanding the trial.
 ## Quick Mode and Deep Dive Mode · fictional scenarios
 
 Test with a disposable private library or a read-only session. These are expected
-behaviors to check in the host. The Python tests cover text flags only.
+behaviors to check in the host. Use a host session to check conversational behavior separately from offline tests.
 
 | User input or action | What to check |
 |---|---|
@@ -110,3 +114,20 @@ No example is a verified vacancy.
 | English is our working language. Suomen kielen taito katsotaan eduksi. 3,500 €/kk. | Finnish is preferred. Keep for language screening and preserve monthly pay. Overseas applications and permit support remain unknown. |
 | English working language. Ruotsin kielen taito vaaditaan. | Swedish is mandatory. Exclude from an English-only shortlist. |
 | Etätyö Suomessa. Palkka TES:n mukaan. | Remote work is in Finland. Overseas applications, working language and permit support remain unknown. Record the collective agreement without inventing pay. |
+
+## Discovery and selection checks
+
+Use an offline simulation with fictional role IDs and known screening decisions.
+Do not claim the simulated rows are live roles. Count only distinct eligible IDs.
+
+| Scenario | Expected behavior |
+|---|---|
+| Broad goals, substantial evidence spanning several functions | 8–15 distinct directions by default. Give multiple titles, evidence and uncertainties for each. Offer expansion beyond 15. |
+| “Only technical writing. Also include medical software and Example Labs.” | Keep the single direction, add title variants and the named industry and company. Preserve location and hard filters. |
+| 26 eligible openings, two city reposts and one previous recommendation outside those 26 | Show 20 eligible rows, retain 6 unseen, no PDFs. “Show more” rechecks the 6 and continues the search. |
+| 9 eligible, 4 unverified and a blocked source | Show 9. Keep the 4 pending and disclose incomplete coverage. A scheduled run also stops before tailoring. |
+| Select J01 through J12 from the displayed list | Recheck the selected jobs. If still eligible, group the 12 resumes as 5 + 5 + 2. No other rows become selected or applied. |
+| Same selection, “8 per batch this time” | Group 8 + 4. Next request uses the prior setting. |
+| “From now on use 10 per batch”, then select 12 jobs | Save when authorized. The setting alone produces no PDFs. Group the subsequent selection 10 + 2. |
+| “This time just 2 per batch” for 3 selected jobs | Deliver 2 + 1. Restore the saved setting for future requests. |
+| Select J02 twice and J08 once, then J08 closes | Deliver J02 once, report J08 as closed, never substitute a different job. |

@@ -39,7 +39,7 @@ languages separate. For English-first searches classify each lead as follows.
 | Explicit English working language and no additional mandatory language, or explicit English-only option | English sufficient for the stated language requirements. Check all other gates. |
 | English required, local language a plus | Keep when English is confirmed. Note the preference and quote it. |
 | Local language required | Compare to confirmed ability. Exclude only for a confirmed mismatch. Unknown ability stays pending. |
-| English page only, vague “bilingual”, unclear local duties or conflicting text | Language unconfirmed. Do not call it English-only. For a strict English-only request, hold outside the application table. |
+| English page only, vague “bilingual”, unclear local duties or conflicting text | Language unconfirmed. Do not call it English-only. For a strict English-only request, hold outside both the shortlist and application table. |
 
 For strict English-only searches, exclude every role requiring an additional
 language even if the candidate speaks it. A preference alone does not disqualify.
@@ -87,7 +87,8 @@ add bonuses or treat an upper bound as a guaranteed minimum. Compare salary filt
 only on like terms. If asked for a conversion, keep the original and label the
 calculation, rate, date and assumptions. Do not reject on unknown pay by default.
 
-**Presentation.** Keep the seven-column application table. Put country and
+**Presentation.** Use the shortlist first and the seven-column application table
+for selected roles as specified in `modules/job-search/guide.md`. Put country and
 work arrangement in Location, original compensation in Pay and language,
 authorization and verification notes outside. Preserve the official job title
 and give a brief translation separately when useful. Respect employer instructions

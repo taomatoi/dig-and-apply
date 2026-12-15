@@ -22,7 +22,7 @@ Never put ID, visa or bank numbers in the tracker.
 ## Before recommending (dedupe, NON-NEGOTIABLE)
 Check all of these before a job goes on a shortlist:
 1. **The tracker.**
-2. **Past recommendations** (run records and earlier application tables). Mark roles
+2. **Past recommendations** (shown shortlists, run records and earlier application tables). Mark roles
    already recommended and keep them out of the new list unless the posting changed
    materially. A recommendation is not a submission.
 3. **Application receipts in email**, when authorized and connected: search by company, role and
@@ -48,6 +48,16 @@ cases once evidence arrives. On a rerun, count a submission only once.
 If history is missing, label results **"not deduped yet"**, keep them in a separate pending list and
 ask for the missing history. Exclude pending items from the application table and PDF batch. Never treat missing history as empty. If email shows no
 receipt and the tracker is incomplete, say "no record found in email / needs confirming".
+
+## Returning to a list
+
+Count a recommendation when a verified role is shown on the shortlist. A discovery
+record, a provisional example or an unseen match is not a recommendation. Recheck
+unseen matches before showing them. Preserve the original display references.
+Resolve selections against those references even if a later ranking changed.
+A user may select a previously shown row for tailoring without receiving it as
+a fresh recommendation. Recheck for subsequent applications and changed postings.
+Record selected jobs and delivered document batches separately from submissions.
 
 ## Logging
 - Log a submission when the user confirms that specific role, or an employer/ATS receipt

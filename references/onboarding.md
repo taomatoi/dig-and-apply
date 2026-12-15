@@ -24,7 +24,16 @@ switch to a longer interview.
 and “我不知道适合什么工作”. If the person wants a quick answer to an exploratory
 question, honor that limit and keep tentative suggestions provisional.
 For a mixed request, capture the update first, then use it for the requested task.
+When building the experience library, use the opening in `modules/experience/guide.md`
+once, in the same message as the first question. Skip it for a quick capture,
+career exploration alone, follow-up questions and resumed interviews.
 Keep job search, logging and follow-up requests on their usual routes.
+
+At any point accept extra industries, companies and roles. Apply one-off additions
+to this request and retain previous choices unless the user replaces them. A request
+to see more results continues the shortlist. A request to tailor the next batch
+continues the selected queue. If “more” is ambiguous, clarify the requested action
+before generating documents. Never interpret a new preference as a job selection.
 
 ## Collect details when they affect a decision
 
@@ -40,7 +49,7 @@ Keep job search, logging and follow-up requests on their usual routes.
   wording only, without filtering on that basis.
 - Before recommendations, check existing tracker and prior runs. Use only authorized
   sources for alerts and receipts. If access is missing, offer a manual check and keep
-  unconfirmed matches out of the application table. A confirmed first search with no
+  unconfirmed matches out of both the shortlist and application table. A confirmed first search with no
   previous recommendations or applications counts as known empty history.
 - Before writing, check the requested and saved language against the employer’s
   document instructions. Flag conflicts. Otherwise match the posting. Use the profile layout before template defaults.

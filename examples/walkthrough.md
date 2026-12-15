@@ -14,8 +14,12 @@ for this information again.
 **Alex** — My resume says “Assisted with onboarding and created training materials.”
 I don't know what else to say about it.
 
-**Guide** — You mention materials, but I can't tell what problem they solved. How
-did new hires learn the process before you made them?
+**Guide** — Let's build your experience library. You can type or use voice
+dictation. Talking it through often brings back small details. I'll organize
+them so we can choose examples for different jobs later.
+
+You mentioned onboarding materials. How did new hires learn the process before
+you made them?
 
 **Alex** — They watched a shift lead open the store. People kept asking how to find
 the returns form.
@@ -62,6 +66,16 @@ job aids, onboarding support and course reporting. E1 supports the first two.
 Alex would need a separate example for reporting. Never count E1 as two independent
 projects or turn an unknown into a claim.
 
+**Shortlist excerpt** · fictional data, one row shown for brevity.
+
+| Company | Role | What the job is | Location | Pay | Apply link | Why it fits |
+|---|---|---|---|---|---|---|
+| Example Retail | J07 · Training Coordinator | Write job aids and coordinate onboarding | Chicago, hybrid | Undisclosed | Demo only | E1 shows checklist development |
+
+Alex chooses “Tailor J07.” Only now does the assistant recheck the role and
+prepare the application materials. If Alex asks for more opportunities instead,
+continue the search with no PDFs and keep J07 available for later selection.
+
 | Posting phrase | Decision | Evidence |
 |---|---|---|
 | Job aids | Usable | Checklist with screenshots, E1 |
@@ -79,7 +93,7 @@ unsupported phrases from the full posting.
 
 | Company | Role | What the job is | Location | Pay | Apply link | Resume |
 |---|---|---|---|---|---|---|
-| Example Retail | Training Coordinator | Write job aids and coordinate onboarding | Chicago, hybrid | Undisclosed | Demo only | Alex_Rivera_Example_Retail.pdf |
+| Example Retail | J07 · Training Coordinator | Write job aids and coordinate onboarding | Chicago, hybrid | Undisclosed | Demo only | Alex_Rivera_Example_Retail.pdf |
 
 In a real run, verify the posting, check the history and link the actual application
 and matching PDF. A recommendation stays separate from a submission.

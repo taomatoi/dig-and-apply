@@ -1,11 +1,20 @@
 # Career Explorer
 
 Start with interests and available evidence. A prior interview is optional.
-Return 1–3 directions, the supporting facts, uncertainties and titles to try.
-Save only directions the user confirms. Use the requested
-level of questioning. Stop after exploration unless a search was also requested.
+Explore **8–15 distinct directions** by default. Expand beyond 15 on request.
+Honor a narrower brief, including one industry or role. Use only directions
+supported by the user's experience, interests or stated learning goals.
+If fewer are defensible, show those and name the missing evidence. Never pad
+with synonyms or imply that an interest proves a qualification.
 
-## Order (do not reorder)
+### Working with the user
+
+Start with useful suggestions from the evidence already available. Users may add
+industries, companies or roles at any time, including ones outside the original
+list. Incorporate additions immediately, keep earlier choices unless replaced,
+and distinguish one-run interests from confirmed profile changes. If a new target
+conflicts with a hard constraint, flag it instead of silently dropping either.
+Stop after exploration unless the user also requested a search.
 
 ### 1. Interests first (with options)
 Use the following prompts as needed, one at a time in the user's language. Skip known answers.
@@ -18,37 +27,51 @@ Use the following prompts as needed, one at a time in the user's language. Skip 
   nonprofit / government / education / don't mind)
 - Seniority you're aiming at: entry level / 1–3 years / 3–5 years / more
 
-### 2. Filter by the material library
-For each direction the interests suggest:
-- List up to 3 distinct pieces of evidence. One well-supported example is enough to explore.
-- List what a typical posting asks for that the library lacks (preview of the gap ledger).
-- Drop directions with no real evidence, or keep them as "stretch" and say why.
-Suggest adjacent titles the user may not know exist (e.g. someone who wrote internal
-guides may fit "technical writer", "enablement specialist", "customer education").
+### 2. Compare different kinds of work
 
-For career changes, pair a demonstrated skill with the original setting and name
-the missing evidence separately. Revising lessons using student quizzes supports
-assessment design. It does not establish employee training or LMS administration.
+Build the list from tasks the user enjoyed, problems solved, audiences served
+and transferable methods. Group by the main work and deliverable. Cover these
+three groups where supported, without forcing quotas.
 
-### 3. Show real postings
-Select sources and title variants for the requested markets in `references/regional-search.md`.
-Show location and any decisive language requirement with each example.
-For each remaining direction, find 2–3 **real, current** postings (light check from
-`references/search-and-verification.md`: page open, date noted, labeled "not fully verified").
-Prefer employer or ATS pages over aggregators. For each, show title, company, location, 2–3 core duties
-in plain words, and one line on why it fits or stretches. Then ask:
-"Which of these tasks would you like to do most often?"
+- **Direct** · similar work with confirmed evidence.
+- **Transferable** · a demonstrated method in another setting. Explain the link
+  and preserve the original audience and scope.
+- **Exploratory** · a stated interest or adjacent task with a clear learning
+  goal. Label unproven skills and unresolved entry requirements.
 
-If fewer examples are accessible, show only the ones actually found. With no live
-postings, compare two plausible tasks drawn from the person's history. Label them
-as illustrations, ask one preference question, and keep any resulting direction
-provisional until checked against real postings. Never invent listings or URLs.
+For each direction give **at least two related job titles**, a typical task,
+one specific reason to explore it and the main uncertainty. Use regional or
+industry terms where useful. Group alternate spellings, translations and
+seniority variants under the same direction. If a niche field has only one
+credible title, add a task-based search phrase and disclose the limitation.
 
-Their reactions are the data. A direction they react to warmly with decent evidence
-becomes a target. Repeat with new postings if nothing clicks.
+| Direction | Job titles | Typical work | Supporting evidence | What to check |
+|---|---|---|---|---|
+| Technical writing | Technical Writer, Documentation Specialist | Write step-by-step documentation | Authored an internal guide | Product documentation samples |
+| Customer education | Customer Education Specialist, Customer Trainer | Teach customers a workflow | Explained the process to colleagues | External audiences and live delivery |
+
+These rows illustrate transferable experience. Use only the user's own facts
+in actual results. When asked for more, add genuinely different work, preserve
+the earlier list and explain the new connection.
+
+### 3. Test the directions against real work
+
+Use `references/regional-search.md` and the light check in
+`references/search-and-verification.md`. Sample current employer postings across
+different groups. Show company, official title, location, key duties, working
+language, link and check date. Label examples “not fully verified”. Examples
+illustrate duties. They do not count as recommendations or limit the search.
+
+Where live examples are unavailable, label the relevant directions provisional.
+Never invent postings. Invite the user to choose tasks they like or suggest
+other titles. Save only confirmed choices. For a combined request, pass the
+requested directions, title variants, constraints and user additions to
+`modules/job-search/guide.md` without forcing a second interview. Do not
+silently restrict the search to the first few directions.
 
 ## Save to the profile
 - Target directions, in priority order, with the titles to search
+- Industries, employers and extra roles the user wants to keep
 - Search phrases per direction (both grouped OR searches and short single titles)
 - Locations in priority order, and the residency or relocation rule
 - Deal-breakers and "open even when the title looks wrong" signals

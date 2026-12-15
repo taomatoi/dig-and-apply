@@ -10,8 +10,10 @@ separately while sharing a single job history and LinkedIn usage counter.
 ## 0. Run record (save as you go)
 Keep a private run record the next run can read (a file, a sheet tab, or the tracker's
 notes): run date, sources checked and their last successful check time, sources
-unavailable, job IDs and URLs seen, decisions (shortlisted / skipped + reason /
-needs verification), resumes delivered, and remaining work.
+unavailable, job IDs and URLs seen, decisions and reasons. Distinguish verified
+but unseen, shown, pending, excluded, selected, resume delivered and applied.
+Preserve the display reference, stable job identity and next page or query.
+A shown job may later be selected. A duplicate appearance never starts a new job.
 - On start, read the latest record and continue unfinished work.
 - For each country, source and query scope, start with the past 7 days unless
   requested otherwise. Later runs resume with overlap from its last successful
@@ -19,7 +21,7 @@ needs verification), resumes delivered, and remaining work.
 - Blocked or partial checks keep their old timestamp. Report them separately from zero matches.
 
 ## 1. Collect
-Use the sources saved in the profile (see "Picking sources" below). Record which ones
+Use the profile and current additions to choose sources. Record which ones
 you actually checked and which you couldn't reach. Use local boards and public employment services
 alongside employer sites. Pair titles in English and the local language, then
 check duties and seniority in the original posting.
@@ -72,8 +74,8 @@ Trial sources in the target country first. Several examples below primarily serv
 5. Try each candidate once: does it show recent postings for this role and place? Does
    it link to the employer's posting? Does it need a login? Keep inaccessible sources separate from irrelevant ones.
 6. Keep relevant local and field sources that passed and a target-employer list
-   (20–50 employers is normal; quant and big-company searches can be longer). Show the
-   list to the user, then save it in the profile under "Accounts and sources".
+   for the requested scope. Save only confirmed long-term choices in the profile
+   under "Accounts and sources".
 7. Track what each source adds. In the run record, note how many new postings each
    source found that no other source had. If a run takes too long, check the busiest
    sources every run and rotate the rest. Suggest dropping a source that brings nothing
@@ -81,10 +83,15 @@ Trial sources in the target country first. Several examples below primarily serv
    weren't, so the user never thinks it searched everywhere.
 
 Search in market priority order. Split large requests into batches and state which markets remain.
-Use both grouped OR searches and short single-title searches. Review up to ~3 result
-pages per search. Report only counts you actually observed: sources checked or
-unavailable, cards seen, distinct postings, already applied, previously recommended,
-postings read, shortlisted, pending, skipped by main reason.
+Use grouped OR searches, single-title queries and task phrases. Rotate through
+each requested direction and its title variants. Continue while there are relevant
+new results in scope and access permits. No fixed total or page limit applies to
+discovery itself. Respect source safety limits, tool availability and user bounds.
+If interrupted or presenting an initial page, log the remaining sources and next
+query or page. Reaching a display target does not establish complete coverage.
+Report observed counts only, separating checked and unavailable sources, distinct
+postings, already applied, previously recommended, reviewed, verified unseen,
+shown, pending and skipped by main reason.
 
 ## LinkedIn safety limits (NON-NEGOTIABLE: protects the user's account)
 - Only through the user's own signed-in browser, at human pace (a few seconds between
@@ -142,7 +149,7 @@ whose duties match the user's directions even when the title has a word that sou
 (the profile lists such signals).
 
 Record working language evidence and any required proficiency. Distinguish mandatory,
-preferred and unknown. Hold unresolved hard requirements outside the application table.
+preferred and unknown. Hold unresolved hard requirements outside both delivery tables.
 For cross-border searches use the three checks in `references/regional-search.md`. Report
 English sufficiency, acceptance of applications from abroad and employer visa
 support separately in the notes, without adding columns to the application table.
@@ -182,6 +189,7 @@ eligible locations and their respective pay bands. Check distinct requisition ID
 separately even when titles match.
 
 ## 6. Shortlist
-Keep verified roles with matching core duties that passed screening and history checks, best fit first,
-stretches labeled. Then one line each for: skipped (with reasons), authorization skips,
-needs verification (with links).
+Keep verified roles with matching core duties that passed screening and history
+checks, best fit first, stretches labeled. Summarize skips with reasons, work
+authorization exclusions and pending cases with links separately. Follow
+`modules/job-search/guide.md` for the first page and subsequent selections.

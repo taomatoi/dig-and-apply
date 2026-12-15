@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.6.0-beta · Broader discovery and user-selected resumes
+
+- Introduce the experience library before the first interview question and offer optional device dictation.
+- Explore 8–15 evidence-backed directions by default, with multiple related job
+  titles per direction. Add industries, companies and roles at any time.
+- Search without a fixed total cap. Show 15–20 verified new roles initially by
+  default, report shortfalls and retain unseen matches separately from prior recommendations.
+- Wait for job selection before tailoring. Default to 5 resumes per batch, adjustable
+  up or down for one request or as a saved preference.
+- Apply the same shortlist rules to scheduled discovery. Keep market screening,
+  account limits, evidence checks and application tracking intact.
+
 ## v0.5.1-beta · Finland
 
 - Expand Finland into a detailed profile. Coverage remains 40 markets.

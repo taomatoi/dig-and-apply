@@ -25,9 +25,16 @@ skill's root. Use the user's language. No setup menu or prior stage is required.
 - For mixed requests, capture confirmed updates first, then reuse those facts for
   requested outputs. Pass only the needed evidence, scope, unresolved checks and
   remaining question budget. Stop at the requested boundary.
-- A full search hands eligible roles to Resume Tailor and ends with a short Career
-  Insights summary. Do not start a new search from that summary. A standalone
-  review, resume edit or application log never starts a full run.
+- Career Explorer defaults to 8–15 evidence-backed directions with multiple
+  titles per direction. Expand on request. Users may add industries, companies
+  or roles at any time. Honor an explicitly narrow scope.
+- Job Search has no fixed total cap. Show 15–20 verified new roles initially
+  by default, or the actual number if fewer qualify. End with a short Career
+  Insights summary. Keep searching and tailoring separate.
+- Only send user-selected jobs to Resume Tailor. Default to 5 resumes per
+  batch. Users can increase or decrease that size for one request or save
+  another default. The batch size never limits discovery. A standalone review,
+  resume edit or application log never starts a full run.
 
 ## Interaction depth
 
@@ -38,6 +45,9 @@ essentials and withhold only affected claims or outputs. Skip onboarding, market
 setup and tracker access for a standalone bullet or note.
 
 **Deep Dive Mode** supports uncovering experience and exploring directions.
+When starting a dedicated library interview, use the one-time opening from
+`modules/experience/guide.md` before the first question. Mention optional device
+dictation and how details help tailor future resumes.
 Ask one question at a time. Switch when requested and resume from the last
 confirmed fact. A user can request either depth without changing the module.
 Neither mode changes permissions, verification or the source of truth.

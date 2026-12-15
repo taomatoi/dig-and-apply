@@ -12,45 +12,85 @@ Use root-relative paths from `SKILL.md`.
 - For screening a supplied posting, use the market and verification guides below.
   Return fit, blockers and unknowns. Skip discovery and drafting unless requested.
   Apply the full history check before any new recommendation.
-- For a search use the workflow below. If the user requests only listings, skip
-  document creation and label the missing file accordingly. Preserve all checks.
+- For a search start at discovery below. A request for more listings continues
+  discovery. A request for resumes for named rows goes straight to selection.
 
-## Search workflow
+## 1. Discover and verify
 
 Read `references/search-and-verification.md`, relevant entries in
 `references/regional-search.md` and `modules/job-search/tracker.md`. Use the
-confirmed directions, priorities and constraints. If a target or location is missing,
-ask for that specific detail. Offer Career Explorer if the direction is undecided.
+user's priorities, title variants and constraints. Ask only for a missing
+decision that blocks the search. Offer Career Explorer if the user is undecided.
 
-On the first run or when adding a market, choose local, field and employer
-sources for each country. Confirm before saving lasting preferences.
+- Users may add industries, companies or roles at any time. “Also include”
+  expands the current scope. “Only” narrows it. Search newly added employers
+  directly, include related title variants and keep existing constraints.
+  Respect explicit exclusions. Save changes as future defaults only on request.
+- There is **no fixed total cap** on real job discovery. Try multiple titles,
+  duty phrases and sources per direction across the requested markets. Rotate
+  across directions before filling the list with similar roles. Respect all
+  account limits and source access rules. Save unfinished searches for later.
+- Verify current employer listings, screen hard requirements, check the tracker,
+  previous recommendations and authorized receipts. Deduplicate across titles,
+  sources and locations. Rank by the user's goals and demonstrated fit. Break
+  close ties in favor of different responsibilities or employers. Label stretches.
+  Never relax a hard filter or invent a job to reach a count.
 
-Collect, verify, screen, deduplicate against history and tailor before delivering
-the **application table** in batches of up to 5 jobs. Then update the gap ledger.
+## 2. Show the shortlist before creating documents
 
-- Verify every lead is still open on the employer's own current job list.
-- Dedupe against the tracker, past recommendations **and** application receipts in
-  email (when connected and authorized).
-- Save a run record (what was checked, recommended, pending) so the next run continues
-  where this one stopped.
-- When none qualify, say so in one line. Distinguish incomplete coverage and blocked checks from zero open roles.
+Show **15–20 verified new roles** initially by default. Honor a different number
+requested by the user. If 15–20 qualify, show them all. If more qualify, show
+the first 20 and report the remaining count. If fewer than 15 qualify, show the
+actual number, including zero, and explain exclusions, partial coverage and
+blocked checks. Keep pending leads in a separate section outside the count.
 
-**The application table** (the one the user applies from), one row per job:
+| Company | Role | What the job is | Location | Pay | Apply link | Why it fits |
+|---|---|---|---|---|---|---|
+
+Give each role a stable short reference in the Role cell, such as J07, beside
+its official title. Map it to the verified employer and requisition or canonical
+URL. Retain that mapping when adding results or changing sort order. Use the
+original pay currency and period. Indicate undisclosed pay. Keep eligibility
+notes and coverage outside the table. Translate headers into the user's language.
+
+Record which jobs were actually shown and which are still unseen. On “show more”,
+recheck unseen matches first and resume discovery without repeating prior rows.
+Keep earlier rows available for selection. If storage is unavailable, return the
+reference mapping and remaining search scope in a private copyable handoff.
+Run only the end-of-search feedback in `modules/career-insights/guide.md`, including
+when none qualify. Count reviewed jobs once, independent of display pages or PDFs.
+
+Stop here until the user selects roles. No automatic resumes. Offer a short
+example such as “给 J02、J07 和 J11 做简历” unless the user requested listings only.
+
+## 3. Tailor selected jobs
+
+- Accept row references, unambiguous names, links or an explicit group such as
+  “all shown” or “first eight”. Resolve against the list the user saw. Never
+  treat a request for more results, adding a target, or changing a batch size
+  as selection. Resolve ambiguous rows before working on them.
+- Recheck the employer posting, requirements, application status and AI rules
+  before drafting. A previous recommendation can be selected. Hold closed,
+  already applied, restricted or uncertain cases with reasons. Never substitute
+  an unselected job. Preserve selection order and deduplicate repeated choices.
+- Use **5 resumes per batch by default** for convenient application review.
+  A positive whole number in the current request overrides the saved batch size,
+  which overrides 5. Larger and smaller batches are allowed. “This time” applies
+  once. “From now on” updates the private profile when writable. If unavailable,
+  give a copyable preference. Keep the selected set independent of the batch size.
+- For 12 selected roles the default groups are 5 + 5 + 2. At 8 per batch they
+  are 8 + 4. When asked for all, deliver all selected jobs in groups without
+  repeated approval. When asked for one batch, retain the rest for “next batch”.
+  If interrupted, report completed, held and remaining references. Resume only
+  unfinished work. Never claim that a pending file was delivered.
+
+Pass only the selected, eligible jobs and evidence to `modules/resume-tailor/guide.md`.
+Return the **application table** per batch with the same row references.
 
 | Company | Role | What the job is | Location | Pay | Apply link | Resume |
 |---|---|---|---|---|---|---|
 
-Apply link goes straight to where they submit, labeled by type (direct ATS form,
-employer apply page, posting page, email). Prefer the employer over aggregators. Resume
-is the matching PDF. Pay retains the posted currency and period or says "not disclosed". Screening notes,
-keywords and change tables go outside the table. Translate headers into the user's
-language.
-
-Pass eligible postings, evidence and AI-use rules to `modules/resume-tailor/guide.md`
-for full delivery. For a role with restricted AI use, follow the employer's rules.
-After each search pass the distinct reviewed roles, exclusions, pending checks
-and coverage to `modules/career-insights/guide.md`. Run only its end-of-search
-summary, including when no jobs qualified. A weekly review requires a request.
-If web access is limited, give search phrases or links, screen pasted postings
-and state which verification steps remain. Never claim an inaccessible source
-returned zero jobs.
+Use the employer's submission link labeled by type and the matching checked PDF.
+If rendering is unavailable, label the fallback output and pending checks. Keep
+keyword, change and screening notes below the table. Selection and PDF delivery
+never count as submissions. The user applies.

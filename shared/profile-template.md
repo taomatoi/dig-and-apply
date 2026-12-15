@@ -45,6 +45,19 @@ Leave unknowns open. Keep one-off requests separate from durable preferences.
 |---|---|---|
 |  |  |  |
 
+Use multiple job titles per direction. Store confirmed preferences only.
+- Industries to add or prioritize:
+- Companies to include directly:
+- Extra roles or job titles to include:
+- Preferred exploration breadth (default 8–15 directions, expandable):
+- Preferred initial shortlist size (default 15–20 verified new jobs):
+- Resumes per batch (default 5, change to any positive whole number):
+
+A request for a one-time change overrides these values only for that request.
+For existing profiles, keep saved values and use defaults for missing fields.
+Keep the per-run selection queue, shown references and pending batches in the
+private run record, separate from durable preferences.
+
 Search phrases:
 - Grouped: "title A" OR "title B" OR "title C"
 - Short single titles:

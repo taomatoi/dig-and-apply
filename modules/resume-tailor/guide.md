@@ -7,8 +7,12 @@ section of `references/search-and-verification.md`. Check the employer posting,
 AI restrictions and application requirements. A supplied job needs no new search,
 inbox access or tracker check for editing. Do not count it as a recommendation.
 If verification is blocked, give supported edits only and label what remains
-unverified. Hold the application-ready PDF. For recommended roles, use the verified
-handoff from Job Search and deliver a one-page PDF for each eligible role.
+unverified. Hold the application-ready PDF. For search results, tailor only
+user-selected jobs that still pass the checks in `modules/job-search/guide.md`.
+A direct request to tailor a supplied job already selects it. Group selected
+jobs in batches of 5 by default. The user can increase or decrease this number
+for this request or set a different future default. Keep each resume one page
+and apply the complete checks to each job regardless of batch size.
 
 ## Quick Mode scope
 

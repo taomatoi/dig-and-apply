@@ -19,9 +19,12 @@ A skill describes a workflow. The host must supply a scheduler. Manual is the de
 
 > Read the current private profile, material library, tracker and latest run. Use
 > `modules/job-search/guide.md` for the full run, including Career Insights. Check only
-> authorized markets and sources using `references/regional-search.md`. Return up to five verified new jobs with eligible PDFs in
-> the private workspace. Record coverage, pending checks and errors. Never submit,
-> contact anyone or change external accounts. Leave decisions for the user.
+> authorized markets and sources using `references/regional-search.md`. Return
+> the initial shortlist of 15–20 verified new roles by default, or the actual
+> smaller count and coverage limits. Honor the user's explicit display preference.
+> Save unseen results and unfinished queries for continuation. Never auto-select
+> new roles or generate resumes from an unattended discovery run. Record coverage,
+> pending checks and errors. Never submit, contact anyone or change external accounts.
 
 - If another run is active, skip this occurrence. If state is unavailable, leave
   a pending note without distributing recommendations. Pause for missing facts
