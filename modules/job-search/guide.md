@@ -26,6 +26,11 @@ decision that blocks the search. Offer Career Explorer if the user is undecided.
   expands the current scope. “Only” narrows it. Search newly added employers
   directly, include related title variants and keep existing constraints.
   Respect explicit exclusions. Save changes as future defaults only on request.
+- Follow “Search breadth and fallback” in the verification guide. Aim for
+  at least 5 independent sources per run and 5–10 relevant titles per
+  requested direction. Search target employers directly. When coverage is
+  thin, change terms and sources before reporting a shortfall. Keep the
+  user's narrower scope. Disclose unmet targets and inaccessible sources.
 - There is **no fixed total cap** on real job discovery. Try multiple titles,
   duty phrases and sources per direction across the requested markets. Rotate
   across directions before filling the list with similar roles. Respect all
@@ -52,6 +57,11 @@ its official title. Map it to the verified employer and requisition or canonical
 URL. Retain that mapping when adding results or changing sort order. Use the
 original pay currency and period. Indicate undisclosed pay. Keep eligibility
 notes and coverage outside the table. Translate headers into the user's language.
+
+Include the coverage report from `references/search-and-verification.md`
+after the table, including for incomplete runs or no matches. Give the
+actual checked sources, title counts, exclusions, duplicates, pending checks,
+new roles shown and remaining. Keep unknowns explicit.
 
 Record which jobs were actually shown and which are still unseen. On “show more”,
 recheck unseen matches first and resume discovery without repeating prior rows.

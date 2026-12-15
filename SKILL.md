@@ -28,7 +28,9 @@ skill's root. Use the user's language. No setup menu or prior stage is required.
 - Career Explorer defaults to 8–15 evidence-backed directions with multiple
   titles per direction. Expand on request. Users may add industries, companies
   or roles at any time. Honor an explicitly narrow scope.
-- Job Search has no fixed total cap. Show 15–20 verified new roles initially
+- Job Search has no fixed total cap. Aim for 5 independent sources or more,
+  5–10 titles per direction and direct employer searches. Change queries and
+  sources when results are thin. Report coverage. Show 15–20 verified new roles initially
   by default, or the actual number if fewer qualify. End with a short Career
   Insights summary. Keep searching and tailoring separate.
 - Only send user-selected jobs to Resume Tailor. Default to 5 resumes per
@@ -48,6 +50,8 @@ setup and tracker access for a standalone bullet or note.
 When starting a dedicated library interview, use the one-time opening from
 `modules/experience/guide.md` before the first question. Mention optional device
 dictation and how details help tailor future resumes.
+After a dedicated interview, deliver the private library, supported bullets
+and open questions. Generate STAR interview answers only on request.
 Ask one question at a time. Switch when requested and resume from the last
 confirmed fact. A user can request either depth without changing the module.
 Neither mode changes permissions, verification or the source of truth.
@@ -93,4 +97,5 @@ Neither mode changes permissions, verification or the source of truth.
 | `modules/job-search/outreach.md` | Drafting requested outreach |
 | `assets/resume-template.html` | Layout previews or PDF rendering |
 | `scripts/check_claims.py` | Local claim checks before rendering and after PDF extraction |
+| `scripts/search_coverage.py` | Optional count of observed searches, duplicates and outcomes |
 | `scripts/gap_summary.py` | Optional local count of distinct postings and confirmed gaps |

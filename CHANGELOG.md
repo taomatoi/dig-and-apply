@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.8.0-beta · Search coverage and experience library exports
+
+- Aim for at least 5 independent sources per search and 5–10 relevant titles
+  per direction. Search employers directly and switch queries and sources
+  when results are thin. Keep narrower user requests and hard constraints.
+- Report checked and blocked sources, duplicates, exclusions, pending results,
+  recommendations and remaining roles. Add an optional offline counting helper.
+- Introduce the library in Chinese or English, then deliver consolidated
+  Markdown and PDF copies where available. Provide a chat fallback. Generate
+  STAR interview answers only when requested.
+
 ## v0.7.0-beta · Resume fact checks and regional search
 
 - Flag possible changes in personal responsibility, counted subjects and frequency.

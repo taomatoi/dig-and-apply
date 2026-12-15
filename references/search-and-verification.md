@@ -100,6 +100,92 @@ Report observed counts only, separating checked and unavailable sources, distinc
 postings, already applied, previously recommended, reviewed, verified unseen,
 shown, pending and skipped by main reason.
 
+## Search breadth and fallback
+
+For each new discovery run, manual or scheduled, **aim for at least 5 independent
+sources** overall and **5–10 relevant job titles per requested direction**.
+These are working targets. Respect a narrower request, a niche market, the
+user's time budget, available tools and account limits. Single-JD checks,
+history updates, career exploration and paging through saved matches do not
+trigger a fresh search.
+
+1. Group titles by actual duties. Include regional names and local-language
+   terms. For example, try Training Coordinator, Training Officer, Learning
+   Coordinator, L&D Coordinator and 培訓主任 when relevant in Hong Kong.
+   Count only titles actually tried on accessible listings. Group case,
+   punctuation and spelling variants. Track duty phrases separately.
+2. Mix regional boards, specialist boards, public employment services and
+   employers. Search the careers pages of named employers and relevant
+   companies in the user's industries directly, including their public ATS
+   listings. Try more than one source type where available. Rotate across
+   directions and markets before spending the run on one popular query.
+3. Count a board or hiring organization once across queries, country sites
+   and languages. Its ATS and careers site count together. Count a source
+   when actual listings or a genuine empty result were inspected. A search
+   engine, mirror, homepage, blocked page or employer check used only to
+   validate a known lead adds no discovery source.
+4. If results fall below the requested count (default first-page target 15), a source
+   blocks access, or results repeat, change the next query automatically.
+   Try unused local titles, then core duty phrases, then a different source
+   and relevant employers' own vacancy lists. Recheck eligibility, history
+   and duplicates. Respect access limits and keep hard constraints unchanged.
+   Stop when viable alternatives run out or a limit intervenes. Record
+   remaining work and the reason for any shortfall. Never pad counts.
+
+## Coverage report
+
+After each search, even a partial or zero-result run, show a short report
+in the user's language outside the job table. Keep it separate from Career
+Insights. For several markets give a breakdown and a deduplicated total.
+
+- **Where and how** · name sources checked by market, limited or blocked
+  sources and why, unvisited priorities, distinct titles tried by direction
+  and useful duty phrases. Note fallback attempts and the next search.
+- **Results** · count actual candidate listing occurrences inspected, repeat
+  occurrences removed, unique jobs, already applied, previously shown,
+  excluded by main reason, pending checks, verified new, shown and remaining.
+  Ignore advertised board totals. Never extrapolate or fill missing data
+  with zero. Say “unknown” for unavailable figures. Label partial counts.
+- Use one stable employer and requisition key across sources. Count each
+  distinct job once in exactly one final group. Applied takes precedence
+  over prior recommendations. Use pending for uncertain identity, history
+  or eligibility. A verification visit adds no discovery hit. Reconcile
+  observations = duplicates + unique, unique = applied + prior + excluded
+  + pending + shown + unseen, and verified new = shown + unseen.
+
+  | Market | Sources checked / limited | Titles tried | Observed / duplicates | Applied / prior / excluded | Pending | New · shown / left |
+  |---|---|---|---|---|---|---|
+
+- Report newly discovered jobs separately from a previously saved queue.
+  Do not count an older match as newly discovered when paging. Update its
+  display state only after actually showing it. If no listings were
+  accessible, report failed coverage and unknown market yield.
+
+When the observed record is complete, optionally check the arithmetic with
+`python3 -I scripts/search_coverage.py < private-run.json` from the skill root.
+Build the input privately from real observations. Do not ask users to
+prepare JSON. The helper only counts supplied records. It cannot search,
+identify duplicates across different IDs or verify eligibility on its own.
+Use one row per actual source check. Use canonical source names, titles and
+job IDs. Use `partial` when some results could be inspected before a limit,
+`blocked` when none were accessible. Omit unvisited sources. Assign exactly
+one of `applied`, `prior`, `excluded`, `pending`, `shown`, `unseen` per ID.
+
+Fictional small run for checking the calculation only.
+
+```json
+{
+  "searches": [
+    {"market":"HK","source":"Board A","direction":"Training","status":"checked","titles":["Training Officer","培訓主任"],"hits":["A1","B2"]},
+    {"market":"HK","source":"Employer B","direction":"Training","status":"partial","titles":["Training Officer"],"hits":["B2","B3"]},
+    {"market":"HK","source":"Board C","direction":"Training","status":"blocked","titles":[],"hits":[]}
+  ],
+  "decisions":{"A1":"shown","B2":"pending","B3":"prior"}
+}
+```
+
+Example report · 香港查了 2 个来源、2 个职位名称。Board A 可查，Employer B 只查到部分列表，Board C 需要登录。共看了 4 条，去重后 3 个岗位，其中 1 个已推荐、1 个待核实、1 个新岗位已展示，剩余 0 个。下次从未查的行业招聘网站继续。
+
 ## LinkedIn safety limits (NON-NEGOTIABLE: protects the user's account)
 - Only through the user's own signed-in browser, at human pace (a few seconds between
   clicks). No guest/backend endpoints, no direct API requests, no bulk scraping.

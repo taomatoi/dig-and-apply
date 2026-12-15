@@ -1,4 +1,4 @@
-# Dig and Apply · v0.7.0-beta
+# Dig and Apply · v0.8.0-beta
 
 **One skill, five ways to start.** Record a win, explore a career direction,
 tailor a resume, search for jobs or review what is holding you back.
@@ -7,7 +7,7 @@ and submit every application yourself.
 
 **只装一次，直接说你现在想做什么。** 五个模块共用你授权读取的私人素材和求职记录，可以从任一项开始。
 
-**[Download the skill ZIP · 下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.7.0-beta/dig-and-apply.zip)** · [Install](#install) · [Release notes](https://github.com/taomatoi/dig-and-apply/releases/tag/v0.7.0-beta)
+**[Download the skill ZIP · 下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.8.0-beta/dig-and-apply.zip)** · [Install](#install) · [Release notes](https://github.com/taomatoi/dig-and-apply/releases/tag/v0.8.0-beta)
 
 ## 选一句直接试 · Start anywhere
 
@@ -28,7 +28,7 @@ and submit every application yourself.
 | 模式 | 你可以这样说 | 会得到什么 |
 |---|---|---|
 | **Quick Mode · 快速模式** | “帮我记一下今天的项目”“只改这条 bullet”“按这个 JD 改简历” | 已有信息够用就直接做，整次请求最多追问两次。没法写入时会给你可复制的记录。 |
-| **Deep Dive Mode · 深度模式** | “我不知道实习有什么值得写”“我不知道适合什么岗位” | 一次问一个问题。梳理经历时生成素材条目、简历要点和面试故事，探索方向时结合真实岗位。 |
+| **Deep Dive Mode · 深度模式** | “我不知道实习有什么值得写”“我不知道适合什么岗位” | 一次问一个问题。访谈结束后给你素材库、简历要点和待补充清单，按需准备 STAR 面试回答，探索方向时结合真实岗位。 |
 
 按需求自动选择，随时可以说“先记下来”或“继续深挖”。两种模式共用一份私人素材库，并执行相同的事实核查。换对话时请确保助手能读取你的素材库，或贴回上次的记录。
 
@@ -43,6 +43,8 @@ and submit every application yourself.
 
 开始建素材库时，可以打字，也可以用手机或电脑的语音输入。像聊天一样讲一件做过的小事就行，助手会整理出以后改简历能用的细节。第一轮不需要连接邮箱。请先隐去个人联系方式和公司机密。请勿把简历、邮箱截图或投递记录发到公开的 GitHub Issues。
 
+**访谈结束后能带走什么？** 支持文件导出时，你会收到可继续编辑的 `Experience_Library.md` 和方便阅读的 `Experience_Library.pdf`。只能聊天时，会在对话里给你可复制的素材库。有旧素材但本次读不到时，会注明只包含本次访谈。已确认事实、待核实信息和简历草稿会分开标记。
+
 ![Illustrative example showing a vague onboarding line, a focused question and the resulting bullet](docs/demo.gif)
 
 [Follow the fictional example from first question to application table](examples/walkthrough.md) · [Six fictional test cases](docs/simulation-round-1.md) · [Beta test guide](docs/beta-test.md) · [Changes](CHANGELOG.md)
@@ -50,6 +52,10 @@ and submit every application yourself.
 ## 先挑岗位，再做简历 · Choose jobs first
 
 职业方向按实际工作内容区分。同一个岗位的不同叫法放在一起，避免用近义词凑数。你随时可以补充行业、公司和职位。真实岗位搜索不设固定总数上限，首次展示数量和简历批量可以分开设置。符合条件的岗位不够时，会列出实际数量和未查完的范围。
+
+常规搜索每轮尽量查 **至少 5 个独立来源**，每个职业方向尝试 **5–10 个相关职位名称**，并直接查目标公司的招聘页。结果偏少时，继续用当地叫法、职责关键词和其他渠道查找。只想看一家公司的职位时，仍然只查你指定的范围。
+
+每轮附[搜索覆盖报告](references/search-and-verification.md#coverage-report)，列出实际查到的来源、受限网站、去重、排除、待核实和剩余岗位数。只打开首页或遇到登录验证的来源会单独说明。平台显示的估算总数不会算入实际结果。
 
 | 你可以这样说 | 会发生什么 |
 |---|---|
@@ -61,7 +67,9 @@ and submit every application yourself.
 
 Career Explorer starts with 8–15 supported directions and several job titles per
 direction. Expand or narrow the list at any time. Job Search has no fixed total
-cap. The first shortlist defaults to 15–20 verified new roles, or fewer if that
+cap. Aim for 5 or more independent sources and 5–10 relevant titles per
+direction. Check employer sites directly, try alternate queries when results
+are scarce and report actual coverage and gaps. The first shortlist defaults to 15–20 verified new roles, or fewer if that
 is all that qualifies. Source limits and verification still apply. Choose rows
 before tailoring. The default is 5 resumes per batch. Ask for any positive batch
 size once or set a lasting preference. A direct request to tailor a specific JD
@@ -188,8 +196,9 @@ or paste the previous entry.
   With enough evidence, expect zero questions. Otherwise expect at most two across
   the request. A full resume keeps the source checks and change log.
 - **Deep Dive Mode** — “I can't tell which experiences matter.” Explore one
-  story at a time. Turn confirmed stories into a library entry, a resume bullet
-  and an interview answer, or explore possible directions with current postings.
+  story at a time. Get a consolidated library, reusable bullets and open questions.
+  Where supported, download Markdown and PDF copies. Ask for a STAR answer
+  when you want to practice. You can also explore directions with current postings.
 
 If storage is unavailable, copy the unsaved entry somewhere private. The skill
 does not provide a hosted account or guarantee cross-chat memory.
@@ -222,6 +231,7 @@ shared/                           private profile template, library, fact checks
 references/                       onboarding, market profiles and job verification
 assets/resume-template.html       three resume layouts
 scripts/check_claims.py           local checks of source-linked claims and PDF text
+scripts/search_coverage.py        local counts for an observed search run
 scripts/gap_summary.py            optional counts from classified job records
 ```
 

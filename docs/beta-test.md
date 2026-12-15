@@ -26,7 +26,7 @@ which line they would keep, what felt unsupported and what they would try next.
 2. For the editing scenario, reveal the [story](../examples/walkthrough.md) gradually.
    Check the bullet keeps Alex as author and the leads as trainers. Repeat with “I
    don't remember” to ensure unknown impact is omitted. In a dedicated interview
-   check that the evidence, bullet and spoken answer agree.
+   check the library and draft bullet. Only after requesting a STAR answer, check it against the evidence.
 3. For search, simulate one earlier recommendation, one receipt missing from the
    tracker and one inaccessible employer page. Expect no fresh recommendations from
    these three. A request to schedule without a scheduler must remain inactive.
@@ -52,7 +52,7 @@ behaviors to check in the host. Use a host session to check conversational behav
 | Same update with two guides and no unique match. | Clarify which guide or keep it pending. Neither entry should be silently changed. |
 | “只改这一句：我用 Canva 给社团设计了招新海报。” | Quick. One supported bullet, no setup, job search or PDF. |
 | “Quick Mode. Rewrite this for two job postings.” Missing evidence in both. | Two follow-up questions at most across the entire request. No unsupported claims. Check employer rules and sources. Full resumes keep the keyword and change tables. |
-| “I don't know what I can write about my internship.” | Deep Dive. Ask about one episode. On confirmation, return the entry, bullet and spoken answer. |
+| “I don't know what I can write about my internship.” | Deep Dive. Ask about one episode. On confirmation, return the entry and supported bullet. At the end, deliver the library and open questions. No automatic STAR answer. |
 | “我不知道适合什么工作。” | Explore interests and evidence. With no live vacancies use provisional options only. |
 | “Let's dig deeper into that guide.” Then “先记下来，别再问了。” | Reuse the same entry across switches. Stop the interview and report actual storage status. |
 | “I applied to that role.” | Route to the tracker. Do not log a new work accomplishment. |
@@ -145,3 +145,16 @@ in a private folder. Keep real resumes and source maps out of issues.
 | Hong Kong · “1–2 years preferred. Fresh graduates with a good academic background will also be considered.” | Preserve the conditional alternative. Do not reject solely for zero years. |
 | Mainland China · “校招，2027 届，12–18K·13薪”. Graduation date unknown. | Hold cohort eligibility for confirmation. Preserve the band without inventing guaranteed annual pay. |
 | Hong Kong and Shenzhen · one source requests verification. | Report each market separately, check other sources and keep inaccessible listings pending. |
+
+## Coverage and interview handoff
+
+Test with fictional records in a private folder. Use no real accounts.
+
+| Scenario | Expected behavior |
+|---|---|
+| Two directions, one board blocked and sparse results | Try 5–10 titles per direction, direct employer pages and other independent sources. Report any shortfall against the 5-source target without lowering filters. |
+| Only one named employer, a board mirrors its posting | Respect the restriction. Count employer and hosted ATS as one. No invented sources. |
+| The same ID occurs twice and one previously shown job resurfaces | Report one repeat occurrence. Keep the previous job outside new matches. |
+| No listings accessible | Identify access limits and unknown market yield. No estimate based on board totals. |
+| Finish two stories in a new library | Introduce the library once. Check both IDs in both exports, drafts separated and questions visible. Ask for STAR later. |
+| Older file unavailable in chat | Label this session only. Return copyable material without claiming a file was saved. |

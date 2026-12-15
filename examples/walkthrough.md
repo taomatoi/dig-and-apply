@@ -39,7 +39,7 @@ trainers. Is that accurate?
 
 **Alex** — Yes.
 
-## Three outputs from that exchange
+## What Alex takes away
 
 **Library entry · E1**
 Source: Alex's confirmed account above. New hires had trouble locating the returns
@@ -50,6 +50,12 @@ Two shift leads used it to train new hires. Training time and learner count are 
 
 > Created a one-page checklist with screenshots of the returns process that two
 > shift leads used to train new hires.
+
+**Interview handoff** · One confirmed entry, E1. The open questions are
+training time and learner count. Provide the private Markdown and PDF
+snapshots when possible, with the bullet labeled as a draft.
+
+**Optional practice** · Alex later asks “How would I tell this story in an interview?”
 
 **Interview answer**
 

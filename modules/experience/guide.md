@@ -64,18 +64,31 @@ Honor a request for text only or no questions.
 
 **中文示例**
 
-> 我们先一起建一个简历素材库。你可以用手机或电脑的语音输入，像跟朋友聊天一样，想到哪儿说到哪儿，打字也可以。讲的时候常常能想起简历里没写的小细节。我会帮你整理好，以后针对不同岗位改简历时，就能从里面挑出最相关的例子。
+> 我们先一起建立一个属于你的简历素材库（Experience Library）。
 >
-> 先从最近的一件小事开始吧。上一次有同事来找你帮忙，是遇到了什么问题？
+> 你不用提前准备一份完整的简历。很多值得写进简历的事，可能就是你平时习以为常的小事。
+>
+> 我会像采访一样，每次问你一个问题，帮你回忆和整理这些经历。
+>
+> 🎙️ **推荐使用语音输入。** 可以用手机或电脑，像跟朋友聊天一样想到哪儿说到哪儿，打字也可以。细节越丰富，以后针对不同岗位改简历时，我们能用的真实例子就越多。
+>
+> 我会把没把握的内容标出来跟你核对，不会擅自补充经历或编造数据。
+>
+> 先聊聊你最近的一段工作、实习或项目经历吧。当时你主要在做什么？
 
 **English example**
 
-> Let's build your experience library. You can type or use voice dictation on
-> your phone or computer. Talk me through it in your own words. Small details
-> often come back as you tell the story. I'll organize them so we can pick the
-> most relevant examples when tailoring your resume to different jobs.
+> Let's build your experience library. You can start without a finished resume.
+> Everyday things you take for granted can make good examples.
 >
-> Think of the last time a teammate asked you for help. What were they stuck on?
+> I'll ask one question at a time and organize your answers. Try voice dictation
+> on your phone or computer if you like, or type. Talk as you would to a friend.
+> The more detail you remember, the more real examples we can draw on for
+> different jobs. I'll flag anything uncertain for you to check and won't
+> invent details or numbers.
+>
+> Think about a recent job, internship or project. What did you spend most of
+> your time doing?
 
 - Read supplied notes, resumes, reviews and deliverables first. Welcome existing
   materials without making uploads a prerequisite. If the user has already named
@@ -158,23 +171,29 @@ Come back when new material appears.
 - Reflect back: "So you actually did X, Y and Z. Did I get that right?"
 - Affirm specifics, not generically ("that guide being reused after you left is a strong result").
 - Ask: "Anything else from that time?" Users often add one more thing here.
-- Save the summary to the material library before starting the next experience.
+- Update the confirmed entry before the next story. In chat-only sessions
+  retain it for the consolidated handoff and disclose the storage limit.
 
-## Turn one story into three useful outputs
+## Close a dedicated interview
 
-At the close of a dedicated interview, show the following together for correction.
+For each story, show the sourced entry for correction and one reusable resume
+bullet when supported. Preserve personal responsibility, confirmed adoption
+and the distinction between purpose and outcome. Keep drafts separate from
+evidence. When the user wants only notes, skip the bullet.
 
-1. **Library entry** with source, exact quantities, ownership and unknowns.
-2. **One reusable resume bullet** starting with the person's action. Preserve what
-   the deliverable did and any confirmed adoption. Label an intended outcome as purpose.
-3. **A short interview answer** in first person. Use situation, task, action and result
-   in natural spoken language. Distinguish team decisions from the person's role.
-   If the result is unknown, end at what was delivered. Put open questions outside
-   the answer. Never turn a draft into new evidence.
+At the end of the interview, follow the **Interview handoff** in
+`shared/material-library.md` once. Give the user the consolidated library,
+reusable bullets and a short list of unresolved details. Say what was saved
+and where to resume. Do not force another interview to finish the handoff.
 
-Save confirmed facts separately from drafts. For a quick edit, include only the
-requested output and offer the story later. With no new facts, avoid generating
-three copies of the original line.
+**STAR interview answers are opt-in.** Never generate one by default.
+After delivery, optionally ask once in the user’s language. For example,
+“需要我再用这些经历帮你准备 STAR 面试回答吗？”
+Skip the offer after a refusal, a request for no questions or a request for
+files only. If already requested, deliver without asking again. Use first
+person in the requested language, distinguish team decisions from personal
+actions and finish with the deliverable if the result is unknown. Keep
+unconfirmed facts outside the answer. Never treat a draft as new evidence.
 
 ## Never (The Mom Test + honesty)
 - Never ask the user to evaluate themselves: "What are you good at?", "Are you a leader?"
@@ -187,4 +206,5 @@ three copies of the original line.
   appear in a pasted document.
 
 ## Deep Dive pacing
-- About 3 experiences per session, then save and stop. Tell the user where you'll pick up next time.
+- About 3 experiences per session by default. Finish with the handoff even
+  for a shorter interview. Respect requests to stop or skip further output.

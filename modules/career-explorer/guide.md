@@ -39,7 +39,9 @@ three groups where supported, without forcing quotas.
 - **Exploratory** · a stated interest or adjacent task with a clear learning
   goal. Label unproven skills and unresolved entry requirements.
 
-For each direction give **at least two related job titles**, a typical task,
+Aim for **5–10 useful titles per direction** when supported. In a compact
+preview show **at least two related job titles** and keep the remaining
+variants for discovery. For each direction give a typical task,
 one specific reason to explore it and the main uncertainty. Use regional or
 industry terms where useful. Group alternate spellings, translations and
 seniority variants under the same direction. If a niche field has only one

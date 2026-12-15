@@ -20,6 +20,9 @@ A skill describes a workflow. The host must supply a scheduler. Manual is the de
 > Read the current private profile, material library, tracker and latest run. Use
 > `modules/job-search/guide.md` for the full run, including Career Insights. Check only
 > authorized markets and sources using `references/regional-search.md`. Return
+> the same coverage report as a manual search. Aim for at least 5 independent
+> sources and 5–10 titles per direction. Try alternative terms and direct
+> employer listings within the authorized scope when results are scarce. Show
 > the initial shortlist of 15–20 verified new roles by default, or the actual
 > smaller count and coverage limits. Honor the user's explicit display preference.
 > Save unseen results and unfinished queries for continuation. Never auto-select
