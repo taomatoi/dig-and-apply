@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.9.0-beta · Optional interviews and broader matching
+
+- Explain the faster route and time commitment upfront. Users can skip
+  one question, get results now, pause or cancel in their own words.
+- Search straight from a CV. Choose broad exploration by default, precise
+  matching or career change. Include transferable and cross-industry work.
+- Separate verified matches from pending leads. Use role-specific feedback
+  for later searches and offer practical queries when access is limited.
+
 ## v0.8.0-beta · Search coverage and experience library exports
 
 - Aim for at least 5 independent sources per search and 5–10 relevant titles

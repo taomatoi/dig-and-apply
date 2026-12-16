@@ -102,6 +102,11 @@ shown, pending and skipped by main reason.
 
 ## Search breadth and fallback
 
+Apply the search preference and task-based expansion in
+`references/matching.md`. If access or qualified results remain limited,
+provide its search aid with local titles and tested search links when
+available. Keep job verification and history checks intact.
+
 For each new discovery run, manual or scheduled, **aim for at least 5 independent
 sources** overall and **5–10 relevant job titles per requested direction**.
 These are working targets. Respect a narrower request, a niche market, the

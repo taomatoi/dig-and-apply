@@ -54,41 +54,38 @@ unlinked update. On “dig deeper”, start from this entry without retelling it
 
 ## Deep Dive Mode · introduce the library once
 
-When starting a dedicated experience interview, introduce the library **once,
-before the first question**, in the user's language. In the same message ask one
-concrete question grounded in what they already shared. Never spend a turn asking
-which input method to use. Adapt the examples below. For an existing library,
-say you are adding to it. Skip the introduction on follow-ups, resuming an
-interview, moving to the next story, Quick Mode notes and standalone edits.
-Honor a request for text only or no questions.
+Introduce the library once before the first question in the user's language.
+Explain the choice and time commitment in the same message, then ask one
+grounded question if welcome. Do not ask for a mode or input method.
+For an existing library, say you are adding to it. Skip the introduction
+on follow-ups, resuming an interview, moving to the next story, Quick Mode
+notes and standalone edits. Follow `references/onboarding.md` on every skip
+or stop. Honor text only, no questions or a request for immediate output.
 
 **中文示例**
 
-> 我们先一起建立一个属于你的简历素材库（Experience Library）。
+> 我们先一起建个简历素材库。你不用准备完整的简历，日常工作里的小事也值得聊。
 >
-> 你不用提前准备一份完整的简历。很多值得写进简历的事，可能就是你平时习以为常的小事。
+> 你可以先用现有材料快速整理，也可以跟我慢慢聊。深聊可能会花点时间，随时说「跳过」或「不想说了」，我就不再追问，直接整理已有内容。只想略过一个问题，说「跳过这题」就好。
 >
-> 我会像采访一样，每次问你一个问题，帮你回忆和整理这些经历。
+> 我会一次问一个问题。推荐用手机或电脑的语音输入，像聊天一样说就行，打字也可以。细节越多，以后针对不同岗位改简历时，能用的例子就越多。没确认的内容我会单独标出来。
 >
-> 🎙️ **推荐使用语音输入。** 可以用手机或电脑，像跟朋友聊天一样想到哪儿说到哪儿，打字也可以。细节越丰富，以后针对不同岗位改简历时，我们能用的真实例子就越多。
->
-> 我会把没把握的内容标出来跟你核对，不会擅自补充经历或编造数据。
->
-> 先聊聊你最近的一段工作、实习或项目经历吧。当时你主要在做什么？
+> 先从最近的一份工作、实习或项目聊起吧。当时你主要在做什么？
 
 **English example**
 
 > Let's build your experience library. You can start without a finished resume.
-> Everyday things you take for granted can make good examples.
 >
-> I'll ask one question at a time and organize your answers. Try voice dictation
-> on your phone or computer if you like, or type. Talk as you would to a friend.
-> The more detail you remember, the more real examples we can draw on for
-> different jobs. I'll flag anything uncertain for you to check and won't
-> invent details or numbers.
+> I can work from what you have or we can talk it through. A deeper interview
+> can take a while. Say “skip” or “that's enough” anytime and I'll stop asking
+> and organize what we have. Say “skip this question” to move past one topic.
 >
-> Think about a recent job, internship or project. What did you spend most of
-> your time doing?
+> I'll ask one question at a time. Try voice dictation on your phone or
+> computer, or type. Everyday details help me choose real examples for
+> different jobs. I'll keep anything uncertain separate.
+>
+> Think about a recent job, internship or project. What did you spend most
+> of your time doing?
 
 - Read supplied notes, resumes, reviews and deliverables first. Welcome existing
   materials without making uploads a prerequisite. If the user has already named
@@ -159,7 +156,9 @@ Ask only ONE of these per turn, like a conversation:
 When useful, ask for a known proxy such as frequency or scope. Accept a qualitative outcome or completed deliverable.
 
 ## 4. When they can't remember (Cognitive Interview, change the angle)
-Do not ask the same question again. Instead:
+Only change the angle if they want help remembering. A skip or refusal
+takes precedence over all prompts below, including the closing questions.
+Do not repeat the same question. Try one of these approaches.
 - Change perspective: "How would your manager or a teammate describe what you did?"
 - Change order: "Start from the last week of that job and go backwards."
 - Point at a material: "Your old resume says X. What's the story behind that line?"
@@ -168,6 +167,7 @@ If still nothing, mark the item **TO FILL** (in the user's language) and move on
 Come back when new material appears.
 
 ## 5. Close each experience (OARS)
+- Skip all prompts when the user has finished or declined further questions.
 - Reflect back: "So you actually did X, Y and Z. Did I get that right?"
 - Affirm specifics, not generically ("that guide being reused after you left is a strong result").
 - Ask: "Anything else from that time?" Users often add one more thing here.
@@ -189,7 +189,7 @@ and where to resume. Do not force another interview to finish the handoff.
 **STAR interview answers are opt-in.** Never generate one by default.
 After delivery, optionally ask once in the user’s language. For example,
 “需要我再用这些经历帮你准备 STAR 面试回答吗？”
-Skip the offer after a refusal, a request for no questions or a request for
+Skip the offer after ending the interview early, a refusal, a request for no questions or a request for
 files only. If already requested, deliver without asking again. Use first
 person in the requested language, distinguish team decisions from personal
 actions and finish with the deliverable if the result is unknown. Keep
@@ -206,5 +206,5 @@ unconfirmed facts outside the answer. Never treat a draft as new evidence.
   appear in a pasted document.
 
 ## Deep Dive pacing
-- About 3 experiences per session by default. Finish with the handoff even
+- About 3 experiences per session by default, with no minimum. Finish with the handoff even
   for a shorter interview. Respect requests to stop or skip further output.

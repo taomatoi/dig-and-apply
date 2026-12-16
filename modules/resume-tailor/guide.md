@@ -23,7 +23,9 @@ For a supplied job, continue to respect its AI rules. A full tailored resume sti
 requires posting verification, source checks, keyword and change tables and final
 format checks. Never put an unverified role on the application table.
 
-Use the remaining Quick Mode question budget across the whole task. Prioritize
+Use the remaining Quick Mode question budget across the whole task. After a
+request to end questions, use confirmed evidence and state any limitations
+without asking for more, including layout files. Prioritize
 missing source material or a disputed claim over preferences. If facts are
 sufficient, draft immediately. With no saved layout or usable original file,
 use the classic single-column serif layout for this run unless the user requests

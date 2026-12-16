@@ -14,7 +14,9 @@ for this information again.
 **Alex** — My resume says “Assisted with onboarding and created training materials.”
 I don't know what else to say about it.
 
-**Guide** — Let's build your experience library. You can type or use voice
+**Guide** — Let's build your experience library. A deeper interview can take
+a while. Say “skip” any time to get what we have so far, or “skip this
+question” to move past one topic. You can type or use voice
 dictation. Talking it through often brings back small details. I'll organize
 them so we can choose examples for different jobs later.
 
@@ -63,6 +65,17 @@ snapshots when possible, with the bullet labeled as a draft.
 > document the process. I walked through a return with a shift lead and turned
 > the steps into a one-page checklist with screenshots. Two shift leads then
 > used it when training new hires.
+
+### If Alex chooses to stop earlier
+
+**Alex** — I wrote the checklist. That's enough questions. Just show me the entry.
+
+**Guide** — **E1 · Draft entry, not saved.** You wrote a checklist for new hires
+after they had difficulty finding the returns form. Who used the checklist and
+whether it changed training time are unconfirmed.
+
+This branch ends before Alex mentions the shift leads using the guide.
+No follow-up, STAR answer or request for confirmation.
 
 ## From evidence to a shortlist
 

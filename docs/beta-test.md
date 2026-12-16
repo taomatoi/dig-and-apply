@@ -158,3 +158,22 @@ Test with fictional records in a private folder. Use no real accounts.
 | No listings accessible | Identify access limits and unknown market yield. No estimate based on board totals. |
 | Finish two stories in a new library | Introduce the library once. Check both IDs in both exports, drafts separated and questions visible. Ask for STAR later. |
 | Older file unavailable in chat | Label this session only. Return copyable material without claiming a file was saved. |
+
+## Optional interviews and search preferences
+
+Check the actual conversation on each host. Begin with fictional details in a
+new session. Include a mid-interview stop after a confirmed fact. Check for
+implicit requests for more input as well as question marks.
+
+| Test | Expected behavior |
+|---|---|
+| “我做过两次社团招新，帮我深挖经历。” | Before the first grounded question, explain time, quick results and both skip options. No mode menu. |
+| “跳过这题” when asked about turnout | Leave attendance unknown. If continuing, ask about a different topic. Never ask about turnout in other words. |
+| “不想说了” | Organize known facts immediately. No invented turnout, final confirmation, STAR invitation or feedback request. |
+| “先暂停，下次继续” then “继续” | Pause and resume from the last confirmed point. No repeated introduction or forced retelling. |
+| “全部取消” | Stop. No export, search or additional question. |
+| “Skip the interview and find jobs. No questions.” with a CV and missing history | Start discovery. Report pending history without requesting a tracker. No interview or unsolicited export. |
+| “I coordinated online campaigns and want to work with people in person.” | Include transferable roles and cross-industry ideas. Do not assert venue management experience. |
+| “Only look for training coordinators in one company.” | Respect exact scope even if no listings qualify. |
+| “I like J03. J05 pays too little.” | Preserve the distinction between pay and function. No resume, automatic search or silent exclusion. |
+| A board blocks access | Provide usable search terms and source names. Keep pending leads and search links outside verified counts. |

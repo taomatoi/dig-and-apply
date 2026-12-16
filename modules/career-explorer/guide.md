@@ -16,7 +16,25 @@ and distinguish one-run interests from confirmed profile changes. If a new targe
 conflicts with a hard constraint, flag it instead of silently dropping either.
 Stop after exploration unless the user also requested a search.
 
-### 1. Interests first (with options)
+### 1. Give a first result before optional questions
+
+Use `references/matching.md` to turn evidence into an initial career map
+right away. If someone wants help narrowing it down, introduce the optional
+conversation once before the first question. Apply `references/onboarding.md`
+to skips and stops. Never restart a library interview for this.
+
+> 可以先看初步方向，也可以多聊几句，帮你筛选。深聊可能会花点时间，随时说「跳过」或「不想说了」就直接看结果，说「跳过这题」就换个问题。过去哪件事让你愿意多花一点时间去做？
+
+> You can see initial ideas now or talk them through. A deeper conversation
+> can take a while. Say “skip” for results now or “skip this question” to move
+> on. Which task did you find yourself wanting to spend more time on?
+
+Adapt the question to known facts. Skip it for an immediate answer. When
+nothing is known and questions are welcome, start with one useful question.
+When questions are declined, distinguish illustrative options from personal
+matches. Never present generic roles as verified fits.
+
+### Optional prompts
 Use the following prompts as needed, one at a time in the user's language. Skip known answers.
 - What kind of work did you enjoy most in your past experience? (pick from what you
   already know, e.g. "explaining things to people", "building tools", "organizing
@@ -29,15 +47,10 @@ Use the following prompts as needed, one at a time in the user's language. Skip 
 
 ### 2. Compare different kinds of work
 
-Build the list from tasks the user enjoyed, problems solved, audiences served
-and transferable methods. Group by the main work and deliverable. Cover these
-three groups where supported, without forcing quotas.
-
-- **Direct** · similar work with confirmed evidence.
-- **Transferable** · a demonstrated method in another setting. Explain the link
-  and preserve the original audience and scope.
-- **Exploratory** · a stated interest or adjacent task with a clear learning
-  goal. Label unproven skills and unresolved entry requirements.
+Use the four perspectives in `references/matching.md`. Group by main work
+and deliverable, show what supports each direction and name one thing to
+verify. Compare actual work, including adjacent tasks the user wants to try.
+Respect their preferred breadth. Never require an equal number in each group.
 
 Aim for **5–10 useful titles per direction** when supported. In a compact
 preview show **at least two related job titles** and keep the remaining
@@ -65,7 +78,7 @@ language, link and check date. Label examples “not fully verified”. Examples
 illustrate duties. They do not count as recommendations or limit the search.
 
 Where live examples are unavailable, label the relevant directions provisional.
-Never invent postings. Invite the user to choose tasks they like or suggest
+Never invent postings. When welcome, invite the user to choose tasks they like or suggest
 other titles. Save only confirmed choices. For a combined request, pass the
 requested directions, title variants, constraints and user additions to
 `modules/job-search/guide.md` without forcing a second interview. Do not

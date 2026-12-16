@@ -17,6 +17,14 @@ relevant data. Do not start discovery, an interview, resume generation or outrea
   available gaps. Report missing evidence before interpreting results. Skip the
   pipeline analysis for a simple learning question.
 
+## Preferences after a shortlist
+
+For comments on recommended roles use `references/matching.md`. Keep a
+dislike, an employer preference or a pay constraint outside skill gaps.
+Never interpret a skipped question or an unselected role as a deficit.
+Return a brief explanation of what changes in the next search. Start no
+new search unless requested.
+
 ## Classify before counting
 
 Read the posting's exact wording and verified personal facts. Check accepted

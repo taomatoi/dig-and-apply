@@ -18,9 +18,12 @@ Use root-relative paths from `SKILL.md`.
 ## 1. Discover and verify
 
 Read `references/search-and-verification.md`, relevant entries in
-`references/regional-search.md` and `modules/job-search/tracker.md`. Use the
-user's priorities, title variants and constraints. Ask only for a missing
-decision that blocks the search. Offer Career Explorer if the user is undecided.
+`references/regional-search.md` and `modules/job-search/tracker.md`. Use
+`references/matching.md` for matching breadth and preference changes. Use a
+supplied resume directly. Do not require an interview, library, career map
+or mode selection. Ask at most one blocking question before first results,
+only when welcome. If the user has skipped questions, do the supported
+portion and report unavailable checks without asking again.
 
 - Users may add industries, companies or roles at any time. “Also include”
   expands the current scope. “Only” narrows it. Search newly added employers
@@ -52,6 +55,12 @@ blocked checks. Keep pending leads in a separate section outside the count.
 | Company | Role | What the job is | Location | Pay | Apply link | Why it fits |
 |---|---|---|---|---|---|---|
 
+In “Why it fits” label each verified role **direct**, **transferable** or
+**stretch** with the specific evidence and any material gap. Display a role
+once. Put **pending leads** in a separate section with the missing check
+and original link when available. Follow `references/matching.md` for the
+search fallback and optional feedback. Do not imply all groups must appear.
+
 Give each role a stable short reference in the Role cell, such as J07, beside
 its official title. Map it to the verified employer and requisition or canonical
 URL. Retain that mapping when adding results or changing sort order. Use the
@@ -71,7 +80,8 @@ Run only the end-of-search feedback in `modules/career-insights/guide.md`, inclu
 when none qualify. Count reviewed jobs once, independent of display pages or PDFs.
 
 Stop here until the user selects roles. No automatic resumes. Offer a short
-example such as “给 J02、J07 和 J11 做简历” unless the user requested listings only.
+example such as “给 J02、J07 和 J11 做简历” only when welcome. Omit
+optional prompts for a user who has stopped questions or wants listings only.
 
 ## 3. Tailor selected jobs
 

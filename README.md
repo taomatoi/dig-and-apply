@@ -1,4 +1,4 @@
-# Dig and Apply · v0.8.0-beta
+# Dig and Apply · v0.9.0-beta
 
 **One skill, five ways to start.** Record a win, explore a career direction,
 tailor a resume, search for jobs or review what is holding you back.
@@ -7,7 +7,7 @@ and submit every application yourself.
 
 **只装一次，直接说你现在想做什么。** 五个模块共用你授权读取的私人素材和求职记录，可以从任一项开始。
 
-**[Download the skill ZIP · 下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.8.0-beta/dig-and-apply.zip)** · [Install](#install) · [Release notes](https://github.com/taomatoi/dig-and-apply/releases/tag/v0.8.0-beta)
+**[Download the skill ZIP · 下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.9.0-beta/dig-and-apply.zip)** · [Install](#install) · [Release notes](https://github.com/taomatoi/dig-and-apply/releases/tag/v0.9.0-beta)
 
 ## 选一句直接试 · Start anywhere
 
@@ -32,6 +32,8 @@ and submit every application yourself.
 
 按需求自动选择，随时可以说“先记下来”或“继续深挖”。两种模式共用一份私人素材库，并执行相同的事实核查。换对话时请确保助手能读取你的素材库，或贴回上次的记录。
 
+**想快一点？** 可以直接发简历找工作，不用先接受采访。深聊可能会花点时间，开始前助手会说明选择。说「跳过这题」可以换个话题，说「跳过」或「不想说了」随时结束提问，直接用已有信息整理结果。「先暂停」留到下次继续，「全部取消」会停止整个任务。
+
 ## 中文快速上手
 
 1. 下载上方的 `dig-and-apply.zip`。安装前可在本仓库查看技能说明和脚本。
@@ -50,6 +52,10 @@ and submit every application yourself.
 [Follow the fictional example from first question to application table](examples/walkthrough.md) · [Six fictional test cases](docs/simulation-round-1.md) · [Beta test guide](docs/beta-test.md) · [Changes](CHANGELOG.md)
 
 ## 先挑岗位，再做简历 · Choose jobs first
+
+默认用**广泛探索**，也可以说「精准匹配」或「转行探索」。助手会结合做过的事、可迁移技能、跨行业机会和兴趣来找方向。比如做过线上活动排期、对接合作伙伴，也可以探索线下活动协调。没有确认的现场执行经验不会写进简历。
+
+你可以说「J03 我喜欢跟客户沟通的部分，J05 只是工资低」。下一轮会参考具体原因。只表示喜欢不会触发简历制作。网站访问受限时，助手会提供可复制的关键词和搜索渠道。[查看匹配规则](references/matching.md)
 
 职业方向按实际工作内容区分。同一个岗位的不同叫法放在一起，避免用近义词凑数。你随时可以补充行业、公司和职位。真实岗位搜索不设固定总数上限，首次展示数量和简历批量可以分开设置。符合条件的岗位不够时，会列出实际数量和未查完的范围。
 
@@ -114,6 +120,12 @@ immigration eligibility or guarantee access to a job board.
 Choose any task in plain language. The skill loads the relevant guide. Quick Mode
 and Deep Dive Mode control how many questions you want, across all five modules.
 A full search can use several modules. A single edit stops after the edit.
+
+Interviews are optional and can take a while. Say “skip this question”
+to move on or “skip” to get results from what you have shared so far.
+Search directly with a resume. Broad exploration is the default. You can
+ask for precise matching or a career change. Explain what you liked about
+a role to guide the next search without selecting it for a resume.
 
 ### Resume Tailor · 简历事实核查
 

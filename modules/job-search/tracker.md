@@ -4,7 +4,9 @@ Read this when setting up the tracker, before recommending jobs, when the user s
 applied or got news, and for the weekly review in `modules/career-insights/guide.md`.
 
 ## Setting up the tracker
-1. Ask what they already use (spreadsheet, Notion, an app, a doc). If they have one,
+Tracker setup is optional. Never require setup to begin discovery.
+1. Reuse known details. Ask about an existing tracker only when welcome
+   and within budget. If they have one,
    **use theirs** and map its columns; don't move them.
 2. If they have none: Google Sheet if Google Drive/Sheets is connected; otherwise a CSV
    in the user's job-search folder (Codex or Claude Code), or a table in chat that goes into the
@@ -46,7 +48,8 @@ stays out of the new list without increasing the application count. Recheck pend
 cases once evidence arrives. On a rerun, count a submission only once.
 
 If history is missing, label results **"not deduped yet"**, keep them in a separate pending list and
-ask for the missing history. Exclude pending items from the application table and PDF batch. Never treat missing history as empty. If email shows no
+request history only when questions are welcome and budget remains. Otherwise
+state the missing check without a follow-up. Exclude pending items from the application table and PDF batch. Never treat missing history as empty. If email shows no
 receipt and the tracker is incomplete, say "no record found in email / needs confirming".
 
 ## Returning to a list

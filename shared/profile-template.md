@@ -49,6 +49,10 @@ Use multiple job titles per direction. Store confirmed preferences only.
 - Industries to add or prioritize:
 - Companies to include directly:
 - Extra roles or job titles to include:
+- Matching preference (broad by default / precise / career change):
+- Tasks to do more or less of, and confirmed reasons:
+- Industries or work settings to explore, and hard exclusions separately:
+- Confirmed lasting changes from feedback (date, scope, reason):
 - Preferred exploration breadth (default 8–15 directions, expandable):
 - Preferred initial shortlist size (default 15–20 verified new jobs):
 - Resumes per batch (default 5, change to any positive whole number):

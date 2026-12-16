@@ -19,12 +19,18 @@ skill's root. Use the user's language. No setup menu or prior stage is required.
 | `modules/job-search/guide.md` | **Job Search** · “搜日本的英语岗”, “筛这条 JD”, “我投了这份”. Run only the requested search, screening, status, scheduling or outreach operation. |
 | `modules/career-insights/guide.md` | **Career Insights** · “我还缺什么？”, “复盘这周的投递”. Analyze supplied or saved evidence. No new job search by default. |
 
-- A direct answer to an interview question continues that story. For ambiguous
-  goals ask one short clarification. “I applied” belongs in the tracker. “I built
+- Check for a request to skip or stop before treating a reply as an answer.
+  A direct answer to an interview question continues that story. For ambiguous
+  goals ask one short clarification only when welcome. “I applied” belongs in the tracker. “I built
   a training course” belongs in the material library. Never infer one from the other.
 - For mixed requests, capture confirmed updates first, then reuse those facts for
   requested outputs. Pass only the needed evidence, scope, unresolved checks and
   remaining question budget. Stop at the requested boundary.
+- A resume and a search request can go straight to discovery. No intake
+  interview, profile setup or mode choice is required. Use
+  `references/matching.md` for direction and search preferences. Default to
+  broad exploration within the requested scope. Honor precise or career-change
+  requests. Feedback on a role is separate from choosing it for a resume.
 - Career Explorer defaults to 8–15 evidence-backed directions with multiple
   titles per direction. Expand on request. Users may add industries, companies
   or roles at any time. Honor an explicitly narrow scope.
@@ -46,7 +52,13 @@ all modules and jobs. Honor “no questions”. After the limit, state unresolve
 essentials and withhold only affected claims or outputs. Skip onboarding, market
 setup and tracker access for a standalone bullet or note.
 
-**Deep Dive Mode** supports uncovering experience and exploring directions.
+**Deep Dive Mode** is optional for both experiences and career exploration.
+Before its first question, say it may take a while, offer a faster route
+and explain that they can skip a question or stop at any time. Never wait
+for a mode selection. “跳过这题” skips one topic. “跳过”, “不想说了” or
+“show results now” ends the interview immediately. Use confirmed facts for
+the requested output, with no more questions or optional prompts. If asked
+to stop everything, stop. Follow `references/onboarding.md` for transitions.
 When starting a dedicated library interview, use the one-time opening from
 `modules/experience/guide.md` before the first question. Mention optional device
 dictation and how details help tailor future resumes.
@@ -57,6 +69,11 @@ confirmed fact. A user can request either depth without changing the module.
 Neither mode changes permissions, verification or the source of truth.
 
 ## Rules in every module
+
+- Treat a request to end questions as zero remaining questions for the
+  entire current request. This takes precedence over prompts in every
+  guide, including tracker setup and optional offers. Describe uncertainties
+  as statements. A new request to continue can reopen the interview.
 
 - Use current explicit preferences before saved choices and defaults. Read relevant
   learned rules from the available private profile. Reuse known answers.
@@ -89,7 +106,8 @@ Neither mode changes permissions, verification or the source of truth.
 | `shared/material-library.md` | Matching a note, merging evidence, closing a gap |
 | `shared/fact-checking.md` | Checking personal claims, edits and final resumes |
 | `shared/privacy.md` | Accessing accounts, saving records or handling corrections |
-| `references/onboarding.md` | Ambiguous intent, a change of goal or missing prerequisites |
+| `references/onboarding.md` | Starting, skipping, stopping or changing an interview, or missing prerequisites |
+| `references/matching.md` | Choosing directions, broadening search, sorting results and applying feedback |
 | `references/regional-search.md` | Market selection, job-specific work and local requirements |
 | `references/search-and-verification.md` | Discovery, verification, screening and LinkedIn limits |
 | `modules/job-search/tracker.md` | Checking history, logging applications and follow-ups |
