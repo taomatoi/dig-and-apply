@@ -1,27 +1,39 @@
-# Dig and Apply · v0.9.0-beta
+# Dig and Apply · v0.10.0-beta
 
 **One skill, five ways to start.** Record a win, explore a career direction,
-tailor a resume, search for jobs or review what is holding you back.
+search for jobs, tailor a resume or review what is holding you back.
 Use plain language in Codex, Claude Code or Claude. You review the facts
 and submit every application yourself.
 
 **只装一次，直接说你现在想做什么。** 五个模块共用你授权读取的私人素材和求职记录，可以从任一项开始。
 
-**[Download the skill ZIP · 下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.9.0-beta/dig-and-apply.zip)** · [Install](#install) · [Release notes](https://github.com/taomatoi/dig-and-apply/releases/tag/v0.9.0-beta)
+**[Download the skill ZIP · 下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.10.0-beta/dig-and-apply.zip)** · [Install](#install) · [Release notes](https://github.com/taomatoi/dig-and-apply/releases/tag/v0.10.0-beta)
+
+## 第一次用 · Start here
+
+**复制这句发给 AI**
+
+> 请使用 https://github.com/taomatoi/dig-and-apply 里的求职技能，先读取 SKILL.md 和相关指南。请展示五个功能，让我选从哪一步开始。每完成一个阶段，结合我的情况推荐下一步。
+
+想先看效果，回复 **「体验一下」**，不用上传简历或连接账号。也可以直接[查看虚构演示](references/demo.md)。
+
+- **带我走一遍**　从你最需要的地方开始。完成一个阶段后，助手会说明已完成的内容、保存状态和建议的下一步。
+- **只做一件事**　直接说「帮我找香港的运营工作」或「只改这一条简历」。随时可以跳过采访。
+- **菜单** 显示全部功能。**查看进度** 回顾已有成果。**下一步** 只给建议。**继续** 从能读取的上次记录恢复。换对话后如果没有记录，可以贴回上次的内容。
+
+Say **menu** for all five options, **demo** for a fictional walkthrough or **guide me** for personalized guidance. Use **progress**, **next step** or **resume where we left off** when needed. You can also go straight to any task.
 
 ## 选一句直接试 · Start anywhere
 
 | 模块 | 你可以这样说 | 会得到什么 |
 |---|---|---|
-| [Dig My Experience](modules/experience/guide.md) | 我今天做了一份入职指南，先帮我记下来。 | 一条有来源的素材和保存状态 |
-| [Career Explorer](modules/career-explorer/guide.md) | 我喜欢写教程，有哪些岗位适合我？ | 默认探索 8–15 个有依据的方向，每个方向提供多个相关职位名称，可以继续扩展 |
-| [Resume Tailor](modules/resume-tailor/guide.md) | 只改这条 bullet，保留我实际负责的范围。 | 单条修改，或按要求为已核实的职位定制整份简历 |
-| [Job Search](modules/job-search/guide.md) | 帮我搜日本和韩国的英语岗位。 | 初步推荐默认展示 15–20 个核实去重后的岗位，选定后再做简历 |
-| [Career Insights](modules/career-insights/guide.md) | 看这几份 JD 和我的简历，最值得先补什么？ | 按证据归类的问题、影响范围和一个优先行动 |
+| 1 [Dig My Experience](modules/experience/guide.md) | 我今天做了一份入职指南，先帮我记下来。 | 一条有来源的素材和保存状态 |
+| 2 [Career Explorer](modules/career-explorer/guide.md) | 我喜欢写教程，有哪些岗位适合我？ | 默认探索 8–15 个有依据的方向，每个方向提供多个相关职位名称，可以继续扩展 |
+| 3 [Job Search](modules/job-search/guide.md) | 帮我搜日本和韩国的英语岗位。 | 初步推荐默认展示 15–20 个核实去重后的岗位，选定后再做简历 |
+| 4 [Resume Tailor](modules/resume-tailor/guide.md) | 只改这条 bullet，保留我实际负责的范围。 | 单条修改，或按要求为已核实的职位定制整份简历 |
+| 5 [Career Insights](modules/career-insights/guide.md) | 看这几份 JD 和我的简历，最值得先补什么？ | 按证据归类的问题、影响范围和一个优先行动 |
 
-**一条可复制的试用指令**
-
-> 请使用 https://github.com/taomatoi/dig-and-apply 里的技能。先读取 SKILL.md 和相关参考文件。请用 Quick Mode 帮我记录今天完成的一件事。先问我做了什么。如果不能保存，给我一条可以复制的记录。
+**已整理完素材库？** 可以直接说「用这份素材帮我找工作」或「这是 JD，帮我定制简历」。菜单里的数字只在显示对应选项后用于选择功能。选具体岗位时说「给 J02 做简历」。
 
 支持读取仓库的助手可以先在当前对话里试用。若无法读取文件或想持续使用，请按下方步骤安装。
 
@@ -193,7 +205,7 @@ new ZIP. Keep private records outside the skill. Continue using
 the existing profile, library, tracker and gap ledger. No migration is required.
 旧版用户请整体更新技能包，原有私人素材、投递表和缺口记录继续使用。历史统计缺少岗位明细时会单独标注。
 
-Try “Use dig-and-apply to interview me about a project. Ask one question at a time.”
+Try “Use dig-and-apply. Show the five things I can do and how to see a demo.”
 Keep personal files outside the skill and any shared repository.
 
 ## Usage
@@ -224,7 +236,7 @@ Start with any of these:
 - "What should I learn next?" → reads your gap ledger
 - "Weekly review." → weekly events, up to 3 actions and one growth task
 
-When the task is unclear, the skill asks one clarifying question. It reuses preferences from your available private profile.
+An open-ended start shows the menu. For an ambiguous task the skill may ask one clarifying question when welcome. It reuses preferences from your available private profile.
 
 Search runs are manual by default. Recurring runs require an explicit request,
 a host scheduler, access to private state and confirmation that the task is active.
@@ -236,11 +248,11 @@ The skill itself has no background process.
 SKILL.md                          single entry point, task selection and hard rules
 modules/experience/               work notes and interviews
 modules/career-explorer/          evidence, directions and example jobs
-modules/resume-tailor/            bullet edits and application documents
 modules/job-search/               search, tracking, scheduling and outreach drafts
+modules/resume-tailor/            bullet edits and application documents
 modules/career-insights/          gap analysis and weekly reviews
 shared/                           private profile template, library, fact checks and privacy
-references/                       onboarding, market profiles and job verification
+references/                       navigation, demo, matching, markets and job verification
 assets/resume-template.html       three resume layouts
 scripts/check_claims.py           local checks of source-linked claims and PDF text
 scripts/search_coverage.py        local counts for an observed search run

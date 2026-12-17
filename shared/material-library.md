@@ -64,3 +64,6 @@ story. Respect a narrower request, including chat only or no files.
    Distinguish downloadable copies from persistent storage. State whether the
    private record was actually saved, how to reuse it next time and what
    remains to confirm. Never publish personal records or promise future access.
+6. At normal completion include the five choices in `references/navigation.md`
+   once in the chat after delivery. Keep navigation outside the exports.
+   Suppress it if the user has ended questions or wants the files alone.

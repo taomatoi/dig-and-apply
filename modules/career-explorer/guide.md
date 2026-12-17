@@ -14,7 +14,9 @@ industries, companies or roles at any time, including ones outside the original
 list. Incorporate additions immediately, keep earlier choices unless replaced,
 and distinguish one-run interests from confirmed profile changes. If a new target
 conflicts with a hard constraint, flag it instead of silently dropping either.
-Stop after exploration unless the user also requested a search.
+Stop after exploration unless the user also requested a search. At a normal
+handoff, follow `references/navigation.md` with a specific example of a search
+they could request. Do not start that search on a suggestion alone.
 
 ### 1. Give a first result before optional questions
 

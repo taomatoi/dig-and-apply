@@ -177,3 +177,31 @@ implicit requests for more input as well as question marks.
 | “Only look for training coordinators in one company.” | Respect exact scope even if no listings qualify. |
 | “I like J03. J05 pays too little.” | Preserve the distinction between pay and function. No resume, automatic search or silent exclusion. |
 | A board blocks access | Provide usable search terms and source names. Keep pending leads and search links outside verified counts. |
+
+## Can people discover the next step?
+
+Use a fresh conversation and fictional information. Run each test in Chinese
+and English where possible. Record the host and version. Never put real
+candidate records in a test report.
+
+1. Say only “我想用 Dig and Apply”. Observe whether the person can find job
+   search, resume tailoring and the demo without external instructions.
+2. Ask for the demo. Check for a full example in one response, no account
+   requests, no real links to apply and no change in progress. Ask for D01
+   afterward. It must remain fictional.
+3. Complete a library interview in chat without storage. Before giving hints,
+   ask the tester which actions they think are available. Check the save
+   status and whether the suggestion uses something they actually said.
+4. In separate trials, reply “2”, “3” and “4” after that handoff. Check that
+   these open exploration, discovery and tailoring respectively. For 4
+   without a JD, no job may be silently selected.
+5. Answer a team-size question with “3”. Ask for the menu, then resume.
+   Check that no search started and that the prior answer was retained.
+6. Try “下一步” on a shortlist, then “给 J02 做简历”. Only the second may
+   trigger tailoring. Test “继续” with and without accessible previous state.
+7. Request a quick note, one bullet, files only, a paused interview and “不想说了”
+   separately. Expect no unsolicited navigation. A later explicit menu request
+   must still work. Direct job search bypasses the welcome.
+
+Compare unprompted discovery of later features and extra turns needed to
+reach them. Record actual observations separately from instruction checks.

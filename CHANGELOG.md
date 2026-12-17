@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.10.0-beta · Guided next steps and a fictional demo
+
+- Show the five entry points at an open-ended start and on demand. Handle
+  specific tasks directly, with stable menu numbers across languages.
+- After a normal interview, explain how to use the library, what was saved
+  and what to try next. Add short, contextual guidance across all modules.
+- Support progress and continuation from available records. Respect early
+  exits, narrow requests and the user's choice of roles.
+- Add a self-contained fictional demo that needs no CV or account access.
+
 ## v0.9.0-beta · Optional interviews and broader matching
 
 - Explain the faster route and time commitment upfront. Users can skip

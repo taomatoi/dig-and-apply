@@ -79,9 +79,11 @@ reference mapping and remaining search scope in a private copyable handoff.
 Run only the end-of-search feedback in `modules/career-insights/guide.md`, including
 when none qualify. Count reviewed jobs once, independent of display pages or PDFs.
 
-Stop here until the user selects roles. No automatic resumes. Offer a short
-example such as “给 J02、J07 和 J11 做简历” only when welcome. Omit
-optional prompts for a user who has stopped questions or wants listings only.
+Stop here until the user selects roles. No automatic resumes. Follow
+`references/navigation.md` once after the shortlist and coverage summary.
+Show how to select a real displayed job using its ID, or suggest a useful
+fallback if none qualified. Do not stack a separate feedback prompt.
+Omit optional prompts after a stop, for listings only or unattended runs.
 
 ## 3. Tailor selected jobs
 
@@ -113,4 +115,5 @@ Return the **application table** per batch with the same row references.
 Use the employer's submission link labeled by type and the matching checked PDF.
 If rendering is unavailable, label the fallback output and pending checks. Keep
 keyword, change and screening notes below the table. Selection and PDF delivery
-never count as submissions. The user applies.
+never count as submissions. The user applies. If the batch closes the
+request, use the handoff in `references/navigation.md` only once.

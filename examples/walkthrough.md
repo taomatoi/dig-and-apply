@@ -57,6 +57,25 @@ Two shift leads used it to train new hires. Training time and learner count are 
 training time and learner count. Provide the private Markdown and PDF
 snapshots when possible, with the bullet labeled as a draft.
 
+**What Alex sees in a chat without storage**
+
+> E1 is organized here. No file has been saved. Your checklist was used by two
+> shift leads to train new hires. Try 2 to compare training support with
+> documentation roles.
+>
+> **1** Add experience · **2** Explore paths · **3** Find jobs · **4** Tailor a resume · **5** Review gaps
+>
+> Reply with a number or tell me your goal.
+
+**Alex** — 2
+
+**Guide** — Both roles use your ability to explain a process. Training support
+often includes coordinating sessions. Documentation work focuses on keeping
+instructions accurate as a process changes. Your example supports writing
+instructions. It does not establish that you delivered the training yourself.
+
+*Excerpt from a career map. Alex can now ask to find jobs or go back to the menu.*
+
 **Optional practice** · Alex later asks “How would I tell this story in an interview?”
 
 **Interview answer**

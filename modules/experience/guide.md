@@ -186,11 +186,13 @@ At the end of the interview, follow the **Interview handoff** in
 reusable bullets and a short list of unresolved details. Say what was saved
 and where to resume. Do not force another interview to finish the handoff.
 
+After a normal handoff, use `references/navigation.md` to show verified
+progress, one personalized suggestion and all five short choices. If the
+user stops questions, requests only files or exits early, omit navigation
+and optional offers. Do not present a saved file unless verified.
+
 **STAR interview answers are opt-in.** Never generate one by default.
-After delivery, optionally ask once in the user’s language. For example,
-“需要我再用这些经历帮你准备 STAR 面试回答吗？”
-Skip the offer after ending the interview early, a refusal, a request for no questions or a request for
-files only. If already requested, deliver without asking again. Use first
+Only when requested, deliver without asking again. Use first
 person in the requested language, distinguish team decisions from personal
 actions and finish with the deliverable if the result is unknown. Keep
 unconfirmed facts outside the answer. Never treat a draft as new evidence.

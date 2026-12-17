@@ -178,3 +178,7 @@ without marking it recommended or applied. For a search batch also include item 
 2. Under it, per job, in the user's language: gates line, keyword table, change table
    (section | original | new | why | source, one row per changed line, marking moves,
    additions, deletions), and one line on fit and the biggest gap.
+
+For a completed full resume, follow `references/navigation.md` once after
+the requested deliverables. If Job Search is delivering the batch, let it
+provide the handoff. Omit it for an isolated edit or files only.

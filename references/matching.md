@@ -66,7 +66,8 @@ aid outside the shortlist, unless the user asked for results only.
 
 ## Learn from preferences
 
-After a shortlist, optionally ask one brief question when welcome and within
+Use one handoff from `references/navigation.md`. If feedback is the useful
+next step, it may replace the usual suggestion. Ask only when welcome and within
 budget, such as “哪几个岗位值得多找，最吸引你的是哪部分？” Skip this for
 no questions, early interview exits, results only or unattended runs.
 

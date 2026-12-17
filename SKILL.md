@@ -1,6 +1,6 @@
 ---
 name: dig-and-apply
-description: "One job-search skill with five independent starting points. Use Dig My Experience to record a work win or interview the user, Career Explorer to compare directions, Resume Tailor to edit a bullet or adapt a resume to a job, Job Search to find and verify roles across markets or track applications, and Career Insights to analyze skill gaps, market constraints and weekly outcomes. Supports manual and optional host-scheduled searches. 记录工作成果、更新素材库、挖经历、定方向、改简历、筛岗位、跟进投递、分析能力缺口、求职复盘。"
+description: "One job-search skill with five independent starting points. Use Dig My Experience to record a work win or interview the user, Career Explorer to compare directions, Resume Tailor to edit a bullet or adapt a resume to a job, Job Search to find and verify roles across markets or track applications, and Career Insights to analyze skill gaps, market constraints and weekly outcomes. Show the menu, guide a journey, resume progress or run a fictional demo. 菜单、带我走一遍、下一步、查看进度、体验一下。 Supports manual and optional host-scheduled searches. 记录工作成果、更新素材库、挖经历、定方向、改简历、筛岗位、跟进投递、分析能力缺口、求职复盘。"
 ---
 
 # Dig and Apply
@@ -9,14 +9,30 @@ Select the module for the user's current goal. Read its guide and only the
 support files required for the requested operation. Paths are relative to this
 skill's root. Use the user's language. No setup menu or prior stage is required.
 
+## First use and next steps
+
+- On a general first start or “菜单 / menu”, show all five options from
+  `references/navigation.md` and offer “体验一下 / demo”. Keep fixed numbers
+  **1** experience · **2** directions · **3** search · **4** resume · **5** insights.
+  A clear request goes directly to its task. No mandatory menu or interview.
+- Read `references/navigation.md` for guidance, progress, numeric choices,
+  “下一步”, “继续” and major handoffs. A number answers an active interview
+  question before it can select a menu item. Never confuse it with a job ID.
+- For a demo use only `references/demo.md`. Never access accounts or private
+  records during the preview. Keep this fictional example separate from every real record.
+- At normal completion show actual progress and one grounded next step.
+  After a full library handoff show all five short choices. Never auto-start a new task.
+  Suppress suggestions after skip, stop or no questions, for outputs only,
+  quick edits, work notes and unattended runs. Respect explicit limits first.
+
 ## Choose one starting point
 
 | Guide | Intent and stopping point |
 |---|---|
 | `modules/experience/guide.md` | **Dig My Experience** · “记一下今天的项目” or “帮我深挖实习经历”. Save a note or interview one story at a time. |
 | `modules/career-explorer/guide.md` | **Career Explorer** · “我适合什么工作？” Compare directions and real examples. Stop before recommendations or applications. |
-| `modules/resume-tailor/guide.md` | **Resume Tailor** · “改这条 bullet” or “按这个 JD 改简历”. Return the edit or a verified tailored resume. |
 | `modules/job-search/guide.md` | **Job Search** · “搜日本的英语岗”, “筛这条 JD”, “我投了这份”. Run only the requested search, screening, status, scheduling or outreach operation. |
+| `modules/resume-tailor/guide.md` | **Resume Tailor** · “改这条 bullet” or “按这个 JD 改简历”. Return the edit or a verified tailored resume. |
 | `modules/career-insights/guide.md` | **Career Insights** · “我还缺什么？”, “复盘这周的投递”. Analyze supplied or saved evidence. No new job search by default. |
 
 - Check for a request to skip or stop before treating a reply as an answer.
@@ -75,7 +91,8 @@ Neither mode changes permissions, verification or the source of truth.
   guide, including tracker setup and optional offers. Describe uncertainties
   as statements. A new request to continue can reopen the interview.
 
-- Use current explicit preferences before saved choices and defaults. Read relevant
+- For menu and demo requests skip personal setup. For real tasks use
+  current explicit preferences before saved choices and defaults. Read relevant
   learned rules from the available private profile. Reuse known answers.
 - Never invent tools, dates, results, fluency, ownership, scope or numbers. Respect
   the user's do-not-claim list. Keep TO FILL outside application text. Examples,
@@ -106,6 +123,8 @@ Neither mode changes permissions, verification or the source of truth.
 | `shared/material-library.md` | Matching a note, merging evidence, closing a gap |
 | `shared/fact-checking.md` | Checking personal claims, edits and final resumes |
 | `shared/privacy.md` | Accessing accounts, saving records or handling corrections |
+| `references/navigation.md` | Welcome, menu choices, guided journeys, progress, resuming and next steps |
+| `references/demo.md` | A fictional one-turn preview, without private data or external actions |
 | `references/onboarding.md` | Starting, skipping, stopping or changing an interview, or missing prerequisites |
 | `references/matching.md` | Choosing directions, broadening search, sorting results and applying feedback |
 | `references/regional-search.md` | Market selection, job-specific work and local requirements |

@@ -17,6 +17,10 @@ relevant data. Do not start discovery, an interview, resume generation or outrea
   available gaps. Report missing evidence before interpreting results. Skip the
   pipeline analysis for a simple learning question.
 
+For a standalone review, use the one practical action from that review in
+`references/navigation.md`. When embedded in a search, let Job Search alone
+provide the handoff. Never duplicate suggestions or begin the next stage.
+
 ## Preferences after a shortlist
 
 For comments on recommended roles use `references/matching.md`. Keep a
