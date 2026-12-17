@@ -1,4 +1,4 @@
-# Dig and Apply · v0.10.0-beta
+# Dig and Apply · v0.11.0-beta
 
 **One skill, five ways to start.** Record a win, explore a career direction,
 search for jobs, tailor a resume or review what is holding you back.
@@ -7,7 +7,7 @@ and submit every application yourself.
 
 **只装一次，直接说你现在想做什么。** 五个模块共用你授权读取的私人素材和求职记录，可以从任一项开始。
 
-**[Download the skill ZIP · 下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.10.0-beta/dig-and-apply.zip)** · [Install](#install) · [Release notes](https://github.com/taomatoi/dig-and-apply/releases/tag/v0.10.0-beta)
+**[Download the skill ZIP · 下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.11.0-beta/dig-and-apply.zip)** · [Install](#install) · [Release notes](https://github.com/taomatoi/dig-and-apply/releases/tag/v0.11.0-beta)
 
 ## 第一次用 · Start here
 
@@ -139,15 +139,29 @@ Search directly with a resume. Broad exploration is the default. You can
 ask for precise matching or a career change. Explain what you liked about
 a role to guide the next search without selecting it for a resume.
 
+### 中文简历 · Chinese resumes
+
+支持简体和繁体中文。可用中文聊经历，按雇主要求输出中文或英文简历。新建中文简历时提供 A4 单栏模板。校招突出教育、实习和项目，社招优先展示工作成果。用户或雇主有指定格式时优先沿用。
+
+> 用简体中文帮我申请这份校招岗位，突出实习和课程项目。保留「协助」和「约」等限定词。
+
+> 請用香港繁體中文改這份履歷，把相關工作經驗放在教育背景之前。
+
+[中文写作指南](references/resume-zh.md) · [HTML 模板](assets/resume-zh.html) · [简体校招示例 PDF](https://github.com/taomatoi/dig-and-apply/releases/download/v0.11.0-beta/example-zh-CN.pdf) · [香港繁体社招示例 PDF](https://github.com/taomatoi/dig-and-apply/releases/download/v0.11.0-beta/example-zh-HK.pdf)
+
+示例为虚构资料。PDF 导出取决于平台的文件生成能力及可用中文字体。没有可用的 PDF 工具时，助手会提供可编辑文本并说明待检查事项。
+
 ### Resume Tailor · 简历事实核查
 
 助手会把每条简历内容和你确认过的原始素材逐条对照。有 Python 和私有文件权限时，助手会自动运行[本地核查脚本](scripts/check_claims.py)，再比对导出的 PDF 文字。你不需要自己准备核查文件。
 
 例如，素材写“定期协助 12 位区域负责人”，简历误写“每周主管 12 个区域”。助手会分别检查职责、数字指向的对象和频率，修正或删去缺乏依据的表述。未确认的内容不会写进投递文件。
 
+中文核查覆盖部分常见的职责、范围、频率、单位、工具、成果和发布状态变化。例如「录制了视频，尚未发布」改成「发布视频」，或把「80 人次」写成「80 人」。脚本只能提示风险，翻译、主语和因果关系仍需逐条核对。
+
 The [claim review guide](shared/fact-checking.md) includes a runnable example,
 the source map format and exit codes. The helper checks common English patterns
-and some Chinese wording. It can miss subtle changes or flag supported wording.
+and Simplified and Traditional Chinese wording. It can miss subtle changes or flag supported wording.
 The assistant still reviews each claim. Without local execution, it checks the
 evidence directly and identifies which automated checks were unavailable.
 
@@ -253,7 +267,8 @@ modules/resume-tailor/            bullet edits and application documents
 modules/career-insights/          gap analysis and weekly reviews
 shared/                           private profile template, library, fact checks and privacy
 references/                       navigation, demo, matching, markets and job verification
-assets/resume-template.html       three resume layouts
+assets/resume-template.html       three general resume layouts
+assets/resume-zh.html             Chinese resume layout for campus and experienced hires
 scripts/check_claims.py           local checks of source-linked claims and PDF text
 scripts/search_coverage.py        local counts for an observed search run
 scripts/gap_summary.py            optional counts from classified job records

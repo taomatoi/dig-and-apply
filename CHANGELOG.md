@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.11.0-beta · Chinese resume writing and claim checks
+
+- Add a single-column A4 template and local writing guidance for Simplified
+  and Traditional Chinese resumes. Support campus and experienced applicants.
+- Check Chinese release status, ownership, scope, cadence, measured outcomes,
+  named tools, number qualifiers and units against cited evidence.
+- Add bilingual regression examples and checks for CJK text wrapping in PDFs.
+  These rules flag possible mismatches and still need source review.
+
 ## v0.10.0-beta · Guided next steps and a fictional demo
 
 - Show the five entry points at an open-ended start and on demand. Handle

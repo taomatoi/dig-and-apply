@@ -62,7 +62,7 @@ for per-line decisions.
 ## 3. Independently reread the evidence before delivery
 
 Review **every** claim, including lines that raised no flags. The helper uses
-English and some Chinese patterns. It can miss paraphrases, negation, subtle
+English and Chinese patterns for common changes. It can miss paraphrases, negation, subtle
 role changes or mixed languages and can flag legitimate translations.
 
 - Check actor and responsibility. Supporting, co-leading and leading differ.
@@ -79,6 +79,13 @@ detail or ask within budget. Rerun after corrections. Never silently ignore a
 flag. If the evidence supports a flagged phrase, document the exact reason in
 the private table. Do not block accurate text solely on a pattern match.
 Withhold unresolved claims. Keep unrelated supported lines.
+
+### 中文逐条复核
+
+- 先拆开不同项目、不同人和不同结果。每条只引用对应的原始材料。核查脚本会提示一些简繁中文风险，包括协助变独立、录制变发布、计划变成果、试点变全量、频率变化和计数单位变化。
+- 例如，原文「协助组织培训，约 30 人次参加」只能支持协助组织和估算的参与人次。「独立组织培训，30 人参加」改变了职责、精度和计数口径。应恢复原意。
+- 脚本依赖有限词表，不能理解所有否定关系、主语、因果、简繁转换或中英翻译。尤其要复核同一句里的多项成果，检查「发布」指的是哪份材料。数字转写如「三」和「3」可能触发提示。逐项回查原文，保留真实限定词。
+- 用用户的语言解释提示和修正。必要时列出「原文、拟写、风险、修正」。禁止将编号、未确认项或核查结果混入投递简历。
 
 ## 4. Compare the final document
 

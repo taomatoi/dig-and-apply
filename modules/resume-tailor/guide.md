@@ -28,8 +28,8 @@ request to end questions, use confirmed evidence and state any limitations
 without asking for more, including layout files. Prioritize
 missing source material or a disputed claim over preferences. If facts are
 sufficient, draft immediately. With no saved layout or usable original file,
-use the classic single-column serif layout for this run unless the user requests
-previews. Respect explicit layout and tone preferences. Never save a default
+use the Chinese template for Chinese documents and the classic single-column
+serif layout otherwise, unless the user requests previews. Respect explicit layout and tone preferences. Never save a default
 as a personal choice. In scheduled runs defer unresolved items without questions.
 
 ## Writing sources and responsibilities
@@ -48,6 +48,10 @@ The writing approach draws on Columbia University Center for Career Education (C
   design choices. CCE is a reference source and does not endorse this skill.
 
 ## Language
+For Chinese input or output, including a single edit or bilingual request,
+apply `references/resume-zh.md`. Separate the language of the conversation
+from the requested document. A user can supply Chinese notes for an English
+application. Keep the official title and the real setting in translation.
 For a full application, check `references/regional-search.md`. Use the requested or saved
 language and flag conflicts with employer document requirements before delivery.
 Absent a preference, follow the employer's instructions, then the posting language.
@@ -61,14 +65,19 @@ Follow the user’s explicit layout preference first. Otherwise use these defaul
 - **User has an old resume file:** keep its layout exactly (fonts, order, spacing,
   header style). Change only content. Pasted text has lost its layout: ask for the file,
   or treat it as no layout.
-- **No old resume:** follow the Quick Mode default above when applicable. Otherwise render the three previews in `assets/resume-template.html` with the
+- **Chinese without a required or existing layout:** use `assets/resume-zh.html`
+  and the campus or experienced section order in `references/resume-zh.md`.
+  Localize headings and all content. If an existing font lacks CJK glyphs,
+  use a compatible substitute and disclose it. Preserve explicit page sizes.
+- **Other languages without an old resume:** follow the Quick Mode default above when applicable. Otherwise render the three previews in `assets/resume-template.html` with the
   user's real header and one real entry, and let them pick:
   1. **Classic serif, centered:** centered name, serif font, thin rules under section heads.
   2. **Modern sans-serif:** left-aligned name, sans-serif, light accent color for heads.
   3. **Compact single column:** smaller margins and spacing, for users with a lot of
      relevant content.
   Without PDF rendering, describe the three and show a plain-text mock of each.
-- Save the chosen layout to the profile. Default section order: Summary, Education,
+- Save a chosen layout only on request. Chinese section order follows the
+  localized guide. For other languages the default section order is Summary, Education,
   Experience, Projects, Skills. Move Projects ahead of Experience when projects are the
   strongest evidence for this job; move a short Skills line up when the job has explicit
   tool requirements the user meets.
@@ -84,8 +93,10 @@ Follow the user’s explicit layout preference first. Otherwise use these defaul
 3. **Keywords:** rank the top 10 phrases from the posting (fewer if the posting has fewer distinct phrases), keep them intact. For each:
    *usable* / *partly* (state the exact safe claim) / *no evidence* (leave out), with the
    evidence.
-4. **Rewrite** headline/tagline, Summary (2–3 lines connecting their background to this
-   role with one concrete strength), Experience, Projects and Skills for this job.
+4. **Rewrite** the relevant sections for this job. For Chinese, follow the
+   localized structure and omit redundant summaries. Otherwise adapt the
+   headline, summary (2–3 lines with a concrete strength), experience,
+   projects and skills.
    Reverse chronological within sections unless using a clearly named "Relevant
    Experience" section (dates stay visible).
 5. **Each experience:** one or two sentences of scope under the title line (what the

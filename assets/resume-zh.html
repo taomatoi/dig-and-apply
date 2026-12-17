@@ -1,0 +1,101 @@
+<!doctype html>
+<!-- Work on a private copy. Follow references/resume-zh.md. Replace every
+     {{token}} with escaped confirmed text. Delete unused fields and sections.
+     Move whole sections in the DOM for experienced applicants. For Hong Kong
+     use lang="zh-HK" and localize ALL visible text, including headings. -->
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<title>{{姓名}} · {{目标职位}}</title>
+<style>
+  @page { size: A4; margin: 16mm 17mm; }
+  /* Embed local regular and bold CJK faces here as ResumeCJK when rendering. */
+  :root {
+    --ink: #172b37;
+    --accent: #006660;
+    --muted: #435663;
+    --rule: #b8cecc;
+    --cjk: "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", "PingFang SC";
+  }
+  :lang(zh-HK), :lang(zh-Hant) {
+    --cjk: "Noto Sans CJK HK", "Noto Sans CJK TC", "PingFang HK", "Microsoft JhengHei";
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--ink);
+    font: 11pt/1.60 "ResumeCJK", var(--cjk), sans-serif;
+    font-synthesis: none; line-break: strict; overflow-wrap: anywhere;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  @media screen {
+    body { max-width: 210mm; margin: auto; padding: 16mm 17mm; }
+  }
+  header { border-top: 3pt solid var(--accent); padding-top: 8pt; }
+  .row { display: flex; gap: 10pt; align-items: baseline; flex-wrap: wrap; row-gap: 0; }
+  h1, h2, h3, p, ul { margin: 0; }
+  h1 { font-size: 21pt; line-height: 1.35; }
+  .target { font-size: 13pt; color: var(--accent); font-weight: 700; text-align: right; }
+  .contact { color: var(--muted); margin-top: 7pt; }
+  a { color: inherit; text-decoration: underline; text-underline-offset: 2pt; }
+  h2 { color: var(--accent); font-size: 12pt; line-height: 1.45;
+       border-bottom: .75pt solid var(--rule); margin: 13pt 0 6pt; padding-bottom: 2pt; }
+  h2, .row { break-after: avoid; }
+  article, li { break-inside: avoid; }
+  article + article { margin-top: 7pt; }
+  h3 { font-size: 11.5pt; line-height: 1.55; }
+  .dates { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  .scope { color: var(--muted); margin: 1.5pt 0; }
+  ul { padding-left: 1.2em; }
+  li { margin-top: 3pt; }
+  li::marker { color: var(--accent); }
+  #skills p + p { margin-top: 3pt; }
+</style>
+</head>
+<body>
+<header>
+  <div class="row"><h1>{{姓名}}</h1><p class="target">{{目标职位}}</p></div>
+  <p class="contact">{{城市及联系方式}}</p>
+</header>
+<main>
+  <section id="profile">
+    <h2>个人简介</h2>
+    <p>{{岗位相关证据摘要}}</p>
+  </section>
+  <section id="education">
+    <h2>教育背景</h2>
+    <article>
+      <div class="row"><h3>{{院校专业学位}}</h3><p class="dates">{{在读或毕业时间}}</p></div>
+      <p>{{相关课程或成果}}</p>
+    </article>
+  </section>
+  <section id="experience">
+    <h2>实习经历</h2>
+    <!-- Duplicate article blocks for additional entries. Use 工作经历 for employment. -->
+    <article>
+      <div class="row"><h3>{{单位与职位}}</h3><p class="dates">{{任职时间}}</p></div>
+      <p class="scope">{{职责范围}}</p>
+      <ul>
+        <li>{{个人行动与交付物}}</li>
+        <li>{{方法与已确认结果}}</li>
+      </ul>
+    </article>
+  </section>
+  <section id="projects">
+    <h2>项目经历</h2>
+    <article>
+      <div class="row"><h3>{{项目名称与角色}}</h3><p class="dates">{{项目时间}}</p></div>
+      <ul>
+        <li>{{项目背景与本人贡献}}</li>
+        <li>{{实际交付或采用情况}}</li>
+      </ul>
+    </article>
+  </section>
+  <section id="skills">
+    <h2>技能与证书</h2>
+    <p>{{工具及使用场景}}</p>
+    <p>{{语言或证书}}</p>
+  </section>
+</main>
+</body>
+</html>

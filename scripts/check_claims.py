@@ -18,18 +18,30 @@ UNIT = (r"years?|months?|weeks?|days?|hours?|minutes?|seconds?|hrs?|mins?|"
         r"tickets?|issues?|videos?|reports?|instructors?|teachers?|customers?|"
         r"(?:help|training|support|corporate)[ \t]+(?:articles?|videos?|tickets?|workshops?)|"
         r"percent(?:age points?)?|million|billion|[kKmM]")
-ZH_UNIT = (r"(?:名|位|个|個|家|份|场|場|所|次|篇)?(?:区域负责人|區域負責人|地区负责人|地區負責人|"
-           r"负责人|負責人|区域|區域|地区|地區|团队|團隊|员工|員工|学生|學生|学员|學員|客户|客戶|"
-           r"项目|項目|文档|文件|指南|课程|課程|培训|培訓|用户|用戶|学校|學校|国家|國家|部门|部門)")
+HAN = r"[\u3400-\u9fff]"
+ZH_UNIT = (
+    r"(?:名|位|个|個|家|份|场|場|所|次|篇|门|門|条|條|套|部|节|節|间|間|项|項|支|批|座)?"
+    r"(?:区域负责人|區域負責人|地区负责人|地區負責人|负责人|負責人|区域|區域|地区|地區|"
+    r"团队|團隊|员工|員工|学生|學生|学员|學員|客户|客戶|项目|項目|文档|文件|指南|课程|課程|"
+    r"培训|培訓|用户|用戶|学校|學校|国家|國家|部门|部門|门店|門店|分店|城市|社群|工作坊|"
+    r"讲座|講座|活动|活動|报告|報告|订单|訂單|工单|工單|视频|視頻|影片|教程|教材|"
+    r"百分点|百分點|人次|人|次|小时|小時|分钟|分鐘|天|周|週|个月|個月|年|月|日|元|企业|企業)"
+    r"|人次|人|次|场|場|份|家|篇|条|條|倍|[万萬亿億](?:人次|人|元|名?用户|名?用戶|次|份)?")
+ZH_APPROX = r"(?:大约|大約|约|約|近|超过|超過|超|逾|至少|至多|最多|不足|不到|将近|將近|不超过|不超過|累计约|累計約)"
 QUANTITY = re.compile(
     rf"(?<![\d.])(?:(?:about|nearly|around|approximately|up to|at least|over|"
-    rf"more than|less than|under)\s+|[~<>≤≥]\s*)?{VALUE}"
-    rf"(?:\s*%|[ \t-]*(?:{UNIT})\b|[ \t]*{ZH_UNIT})?", re.IGNORECASE)
+    rf"more than|less than|under)\s+|[~<>≤≥]\s*|{ZH_APPROX}[ \t]*)?{VALUE}"
+    rf"(?:[ \t]*%|[ \t-]*(?:{UNIT})\b|[ \t]*(?:[多余餘]?[ \t]*(?:{ZH_UNIT})|[多余餘]))?"
+    rf"(?:以上|以下|左右)?", re.IGNORECASE)
+# Keep written counts as written. Equating 二十 with 20 is a human review decision.
+ZH_COUNT = re.compile(
+    rf"(?:{ZH_APPROX})?[零〇一二两兩三四五六七八九十百千万萬亿億]{{1,16}}[多余餘]?"
+    rf"(?:{ZH_UNIT})(?:以上|以下|左右)?")
 MONTH = (r"(?:Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|"
          r"Jul(?:y)?|Aug(?:ust)?|Sep(?:t(?:ember)?)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)")
 DATE = rf"{MONTH}\.?\s+\d{{4}}"
 PERIOD = re.compile(rf"\b{DATE}(?:\s*(?:[-–—]|to)\s*(?:{DATE}|present))?\b", re.I)
-TERM = re.compile(r"(?<!\w)[A-Z][a-zA-Z0-9]*(?:[+#]+|\.[a-zA-Z0-9]+)*\b[+#]*")
+TERM = re.compile(r"(?<![a-zA-Z0-9_])[A-Z][a-zA-Z0-9]*(?:\.[a-zA-Z0-9]+)*[+#]*(?![a-zA-Z0-9_+#])")
 # Title-case nouns at the start of a line can be tools as well as verbs.
 TOOLS = {"tableau", "excel", "python", "salesforce", "workday", "slack", "figma",
          "notion", "moodle", "canva", "zendesk", "jira", "asana", "hubspot"}
@@ -43,21 +55,25 @@ UNCERTAIN_RELEASE = re.compile(
     r"\b(?:unknown|unsure|unclear|don't know|do not know|not sure)\b[^.\n]{0,80}"
     + RELEASE.pattern, re.I)
 HEADINGS = {"education", "summary", "skills", "experience", "work experience",
-            "projects", "professional experience", "selected projects", "languages"}
+            "projects", "professional experience", "selected projects", "languages",
+            "求职意向", "求職意向", "个人简介", "個人簡介", "教育背景", "教育经历", "教育經歷",
+            "工作经历", "工作經歷", "工作經驗", "实习经历", "實習經歷", "實習經驗", "项目经历",
+            "实习与志愿经历", "實習與義工經驗", "項目經歷", "專案經驗", "校园经历", "校園經歷", "技能与证书", "技能與證書",
+            "专业技能", "專業技能", "技能", "技能與資格", "语言能力", "語言能力"}
 
 
 # Each pattern describes a claim that needs explicit evidence. Keep the
 # original wording for review. Common English and Chinese patterns only.
 OWNERSHIP = {
-    "lead": r"\b(?:led(?!\s+to\b)|spearheaded|headed|directed|oversaw|lead(?=\s+(?:\d|the\b|a\b|an\b)))\b|主导|主導|带领|帶領|牵头|牽頭",
+    "lead": r"\b(?:led(?!\s+to\b)|spearheaded|headed|directed|oversaw|lead(?=\s+(?:\d|the\b|a\b|an\b)))\b|主导|主導|带领|帶領|牵头|牽頭|统筹|統籌",
     "manage": r"\b(?:managed|supervised)\b|管理了|主管了",
     "own": r"\b(?:owned|took ownership of|was responsible for)\b|负责(?!人)|負責(?!人)",
-    "independent": r"\b(?:independently|single[- ]handedly|solely)\b|独立完成|獨立完成",
+    "independent": r"\b(?:independently|single[- ]handedly|solely)\b|独立(?!站|学院)|獨立(?!站|學院)",
 }
 CADENCE = {
     "daily": r"\b(?:daily|every day|each day|once a day)\b|每天|每日",
-    "weekly": r"\b(?:weekly|every week|each week|once (?:a|per) week)\b|每周|每週",
-    "biweekly": r"\b(?:bi[- ]?weekly|every (?:two|other) weeks?)\b|每两周|每兩週",
+    "weekly": r"\b(?:weekly|every week|each week|once (?:a|per) week)\b|每周|每週|每星期|每[个個]星期|按[周週]",
+    "biweekly": r"\b(?:bi[- ]?weekly|every (?:two|other) weeks?)\b|每[两兩二2][周週]|隔[周週]",
     "monthly": r"\b(?:monthly|every month|each month|once a month)\b|每月",
     "quarterly": r"\b(?:quarterly|every quarter|each quarter)\b|每季度?",
     "yearly": r"\b(?:yearly|annually|every year|each year)\b|每年",
@@ -65,7 +81,7 @@ CADENCE = {
 WEAK_PREFIX = re.compile(
     r"(?:\b(?:never|not|wasn't|weren't|co|helped|assisted|supported|team|manager|"
     r"supervisor|we|they|she|he|jointly|together|planned to|expected to)[ -]+|"
-    r"(?:没有|沒有|并未|並未|未|不|协助|協助|参与|參與|共同|团队|團隊|经理|經理|主管|计划|計劃))$",
+    r"(?:没有|沒有|并未|並未|未|不|协助|協助|参与|參與|共同|团队|團隊|经理|經理|主管|计划|計劃|協同|协同|配合|上司|同事|组长|組長|非))\s*$",
     re.I)
 WEAK_SUFFIX = re.compile(r"\s+by\b|\s*(?:未确认|未確認|待确认|待確認)", re.I)
 STRONG_PATTERNS = {k: re.compile(v, re.I) for k, v in OWNERSHIP.items()}
@@ -83,6 +99,10 @@ def claim_terms(text, patterns, *, ownership=False):
             if ownership:
                 if WEAK_PREFIX.search(before) or WEAK_SUFFIX.match(after):
                     continue
+                if re.search(HAN, m.group()) and (ZH_UNCERTAIN.search(before) or ZH_OTHER.search(before)):
+                    continue
+            elif re.search(HAN, m.group()) and ZH_UNCERTAIN.search(before):
+                continue
             elif NEGATIVE_FREQUENCY.search(before) or re.search(r"\bbi-$", before, re.I):
                 continue
             yield key, m.group()
@@ -92,13 +112,95 @@ def normalize(s):
     s = unicodedata.normalize("NFKC", s).casefold().replace("–", "-").replace("—", "-")
     s = re.sub(r"(?<=\d),(?=\d{3}\b)", "", s)
     s = re.sub(r"\s*-\s*", "-", s)
+    s = re.sub(rf"(?<={HAN})[ \t]+(?=\d)|(?<=[\d+])[ \t]+(?={HAN})", "", s)
     return " ".join(s.split()).replace(" %", "%")
 
 
 def quantities(s):
-    for pattern in (QUANTITY, PERIOD):
+    for pattern in (QUANTITY, ZH_COUNT, PERIOD):
         for match in pattern.finditer(s):
             yield match.group()
+
+
+# Review cues for Chinese clauses. The keys distinguish different kinds of
+# assertions even when one line cites several excerpts about the same event.
+ZH_CUES = {
+    "check release status against this specific source": {
+        "published": r"发[布佈]|發[布佈]|发[表行]|發[表行]|刊登",
+        "live": r"上线|上線|上架|投产|投產|正式启用|正式啟用",
+        "adopted": r"采[用纳]|採[用納]|落地|投入使用|投入運作",
+        "approval": r"获批|獲批|通过审核|通過審核",
+    },
+    "check scope": {
+        "country": r"全国|全國",
+        "hong-kong": r"全港",
+        "global": r"全球|世界各地",
+        "organization": r"全公司|全集团|全集團|全校|全院|全员|全員|全体员工|全體員工",
+        "all": r"所有|全部|全数|全數|全量",
+        "end-to-end": r"全流程|全链路|全鏈路|端到端|从零到一|從零到一|全程",
+    },
+    "check measured outcome": {
+        "increase": r"提升|提高|增长|增長|上升|增加|改善",
+        "double": r"翻倍",
+        "decrease": r"降低|下降|减少|減少|缩短|縮短|节省|節省|节约|節約|下跌",
+    },
+    "check tool": {tool: re.escape(tool) for tool in (
+        "飞书", "飛書", "企业微信", "企業微信", "钉钉", "釘釘", "剪映", "腾讯会议", "騰訊會議")},
+}
+ZH_PATTERNS = [(kind, key, re.compile(pattern)) for kind, cues in ZH_CUES.items()
+               for key, pattern in cues.items()]
+ZH_UNCERTAIN = re.compile(
+    r"(?:尚未|未曾|未能|未|并非|並非|不曾|没有|沒有|不确定|不確定|尚无|尚無|是否|"
+    r"拟|擬|准备|準備|预计|預計|计划|計劃|打算|待|可能|即将|即將|将于|將於|目标|目標|希望|"
+    r"預期|预期|有助于|有助於|"
+    r"旨在|以便|用于|用於|为了|為了|意在|有望|力求|可望|预定|預定)[^，。！？；,;\n]{0,9}$")
+ZH_UNCERTAIN_AFTER = re.compile(
+    r"^(?:前|准备|準備|計劃|计划|草案|排期|流程|测试|測試|中|申请|申請|目标|目標|与否|與否|"
+    r"后续计划|待确认|待確認|尚未确认|尚未確認|尚不确定|尚不確定|情况未知|情況未知)")
+ZH_OTHER = re.compile(r"(?:协助|協助|参与|參與|配合|团队|團隊|同事|导师|導師|主管|经理|經理|"
+                      r"组长|組長|共同|协同|協同|支持|我们|我們)[^，。！？；,;\n]{0,16}$")
+ZH_TASK = re.compile(r"组织|組織|策划|策劃|设计|設計|开发|開發|主持|制作|製作|搭建|撰写|撰寫|"
+                     r"编写|編寫|运营|營運|授课|授課|讲授|講授|协调|協調|执行|執行")
+ZH_RATE = re.compile(r"每(?:天|日|周|週|星期|月|季度?|年)[ \t]*[零一二两兩三四五六七八九十\d]+[ \t]*次")
+ZH_METRIC = re.compile(r"效率|准确率|準確率|满意度|滿意度|转化率|轉化率|完成率|使用率|"
+                       r"成本|时间|時間|时长|時長|工時|工时|错误率|錯誤率|收入|销量|銷量")
+
+
+def zh_markers(text, *, evidence=False):
+    """Return supported assertion types and the original text to display."""
+    found = {}
+    if not re.search(HAN, text):
+        return found
+    for clause in re.split(r"[，。！？；,;\n]", text):
+        for kind, cue, pattern in ZH_PATTERNS:
+            for m in pattern.finditer(clause):
+                key = cue
+                before, after = clause[max(0, m.start()-28):m.start()], clause[m.end():m.end()+18]
+                if kind.startswith(("check release", "check measured")):
+                    if (ZH_UNCERTAIN.search(before) or ZH_UNCERTAIN_AFTER.match(after)
+                            or before.endswith(("以", "将", "將"))):
+                        continue
+                if kind == "check measured outcome":
+                    metric = ZH_METRIC.search(after[:10]) or ZH_METRIC.search(before[-10:])
+                    if metric:
+                        key = (key, metric.group())
+                if kind.startswith(("check release", "check measured")) and ZH_OTHER.search(before):
+                    key = ("shared", key)
+                found[kind, key] = m.group()
+        for m in ZH_TASK.finditer(clause):
+            before = clause[:m.start()].strip()
+            if ZH_OTHER.search(before) or ZH_UNCERTAIN.search(before):
+                continue
+            # Avoid treating a role title such as “课程设计实习生” as a direct assertion.
+            # Allow evidence like “我用 Excel 制作…”, but flag dropped assistance
+            # only for a direct assertion or a tool-led verb in the draft.
+            if evidence or re.fullmatch(
+                    r"(?:我|本人|并|並|负责|負責|独立|獨立|亲自|親自)*(?:(?:使用|用|通过|透過|利用).{1,16})?", before):
+                found["check personal action", m.group()] = m.group()
+        for m in ZH_RATE.finditer(clause):
+            if not ZH_UNCERTAIN.search(clause[:m.start()]):
+                found["check frequency", normalize(m.group())] = m.group()
+    return found
 
 
 def review(resume, facts):
@@ -107,6 +209,7 @@ def review(resume, facts):
     roles = {key for key, _ in claim_terms(facts, STRONG_PATTERNS, ownership=True)}
     frequencies = {key for key, _ in claim_terms(facts, FREQUENCY_PATTERNS)}
     known_numbers = {m.group() for value in known for m in re.finditer(VALUE, value)}
+    zh_evidence = set(zh_markers(facts, evidence=True))
     check_release = (bool(NEGATED_RELEASE.search(facts) or UNCERTAIN_RELEASE.search(facts)) or
                      (bool(DRAFT.search(facts)) and not RELEASE.search(facts)))
     for i, line in enumerate(resume.splitlines(), 1):
@@ -119,6 +222,12 @@ def review(resume, facts):
         for key, wording in claim_terms(line, FREQUENCY_PATTERNS):
             if key not in frequencies:
                 yield i, "check frequency", wording
+        for marker, wording in zh_markers(line).items():
+            kind, key = marker
+            if isinstance(key, tuple) and key[0] == "shared" and (kind, key[1]) in zh_evidence:
+                continue
+            if marker not in zh_evidence:
+                yield i, marker[0], wording
         if check_release:
             for verb in RELEASE.finditer(NEGATED_RELEASE.sub("", line)):
                 yield i, "check release status against this specific source", verb.group()
@@ -135,7 +244,7 @@ def review(resume, facts):
             if (m.start() == 0 and term.istitle() and term.isalpha()
                     and term.casefold() not in TOOLS):
                 continue
-            if not re.search(r"(?<![\w+#])" + re.escape(normalize(term)) + r"(?![\w+#])", library):
+            if not re.search(r"(?<![a-z0-9_+#])" + re.escape(normalize(term)) + r"(?![a-z0-9_+#])", library):
                 yield i, "possible name or tool", term
 
 
@@ -169,6 +278,8 @@ def rendered_content(text):
     # Only layout whitespace and leading bullet markers may change at export.
     text = unicodedata.normalize("NFC", text)
     text = re.sub(r"(?m)^[ \t]*(?:[•*]|-[ \t])", "", text)
+    # PDF extraction inserts spaces at CJK line wraps. Keep Latin word boundaries.
+    text = re.sub(rf"(?<={HAN})\s+(?={HAN})", "", text)
     return " ".join(text.split())
 
 
