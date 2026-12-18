@@ -21,7 +21,8 @@ class DiscoveryGuides(unittest.TestCase):
 
     def test_shortlist_defaults(self):
         for path in ("SKILL.md", "modules/job-search/guide.md",
-                     "modules/job-search/scheduling.md", "shared/profile-template.md", "README.md"):
+                     "modules/job-search/scheduling.md", "shared/profile-template.md",
+                     "README.md", "README.zh-CN.md"):
             with self.subTest(path=path):
                 text = content(path)
                 self.assertIn("15–20", text)
