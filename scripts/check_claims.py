@@ -248,11 +248,59 @@ def review(resume, facts):
                 yield i, "possible name or tool", term
 
 
-def mapped_review(resume, mapping):
-    """Check each logical line against only the source excerpts cited for it."""
+def original_sources(baseline):
+    """Validate a separate pre-draft inventory grouped by role or project."""
+    if not isinstance(baseline, dict) or not baseline:
+        raise ValueError("empty original inventory")
+    entries = {}
+    for group, items in baseline.items():
+        if not isinstance(group, str) or not group.strip() or not isinstance(items, dict) or not items:
+            raise ValueError("invalid original group")
+        for key, excerpt in items.items():
+            if (not isinstance(key, str) or not key.strip() or key in entries
+                    or not isinstance(excerpt, str) or not excerpt.strip()):
+                raise ValueError("invalid or duplicate original source")
+            entries[key] = excerpt
+    return entries
+
+
+def coverage_review(baseline, lines, citations):
+    """Review reverse coverage. A citation alone cannot establish semantic retention."""
+    for group, items in baseline.items():
+        used = sorted({n for key in items for n in citations.get(key, ())})
+        if not used:
+            yield "-", "check omitted role or project", group
+            continue
+        for key, source in items.items():
+            if key not in citations:
+                yield "-", "check omitted contribution", f"{group} / {key}"
+                continue
+            # A figure from an unrelated job cannot stand in for this one.
+            values = {normalize(v) for i in citations[key] for v in quantities(lines[i-1])}
+            for value in dict.fromkeys(quantities(source)):
+                if normalize(value) not in values:
+                    yield citations[key][0], "check lost quantity or date", f"{group} / {key}: {value}"
+
+        # Count a merged line once. A large cut warrants a second look, never padding.
+        original = "".join("".join(items.values()).split())
+        draft = "".join("".join(lines[i-1] for i in used).split())
+        # Raw character ratios are especially misleading across Chinese and English.
+        if bool(re.search(HAN, original)) == bool(re.search(HAN, draft)):
+            if len(draft) * 10 < len(original) * 7:
+                yield used[0], "check substantial shortening", f"{group}: {len(original)} -> {len(draft)}"
+
+
+def mapped_review(resume, mapping, baseline=None):
+    """Check each line against cited excerpts, then check the original for losses."""
     sources, refs = mapping["sources"], mapping["lines"]
     if not isinstance(sources, dict) or not isinstance(refs, dict):
         raise ValueError("expected sources and lines objects")
+    if baseline is not None:
+        original = original_sources(baseline)
+        if any(sources[k] != original[k] for k in sources.keys() & original.keys()):
+            raise ValueError("conflicting source IDs")
+        sources = {**original, **sources}
+    citations = {}
     lines = resume.splitlines()
     if not any(line.strip() for line in lines):
         raise ValueError("empty resume")
@@ -270,8 +318,12 @@ def mapped_review(resume, mapping):
                    and sources[k].strip() for k in cited):
             yield i, "missing evidence", "unknown or empty source"
             continue
+        for key in set(cited):
+            citations.setdefault(key, []).append(i)
         for _, kind, detail in review(line, "\n".join(sources[k] for k in cited)):
             yield i, kind, detail
+    if baseline is not None:
+        yield from coverage_review(baseline, lines, citations)
 
 
 def rendered_content(text):
@@ -290,10 +342,14 @@ def main():
                         help="Confirmed facts only. Exclude pending and disallowed claims.")
     parser.add_argument("--map", dest="evidence", type=Path,
                         help="JSON with sources and line references. Use instead of pooled files.")
+    parser.add_argument("--baseline", type=Path,
+                        help="Original CV inventory JSON grouped by role. Use with --map for full CV edits.")
     parser.add_argument("--rendered-text", type=Path,
                         help="Compare the checked draft with text extracted from the final PDF.")
     parser.add_argument("--strict", action="store_true", help="Exit 1 if any flags need review.")
     args = parser.parse_args()
+    if args.baseline and not args.evidence:
+        parser.error("--baseline requires --map")
     if bool(args.evidence) == bool(args.confirmed_sources):
         parser.error("provide either --map or one or more confirmed source files")
     try:
@@ -302,7 +358,12 @@ def main():
             raise ValueError("empty input")
         if args.evidence:
             mapping = json.loads(args.evidence.read_text(encoding="utf-8-sig"))
-            flags = list(mapped_review(text, mapping))
+            baseline = None
+            if args.baseline:
+                baseline = json.loads(args.baseline.read_text(encoding="utf-8-sig"))
+                if baseline is None:
+                    raise ValueError("null inventory")
+            flags = list(mapped_review(text, mapping, baseline))
         else:
             facts = "\n".join(p.read_text(encoding="utf-8-sig") for p in args.confirmed_sources)
             if not facts.strip():
@@ -313,7 +374,9 @@ def main():
             if not rendered.strip() or rendered_content(text) != rendered_content(rendered):
                 flags.append(("-", "PDF text mismatch", "compare extracted text with the checked draft"))
     except (OSError, ValueError, TypeError, KeyError):
-        parser.error("check input files, UTF-8 text, source IDs and line numbers")
+        parser.error("check input files, UTF-8 text, original inventory, source IDs and line numbers")
+    if not args.baseline:
+        print("Original CV coverage not checked. Use --map with --baseline for a full CV edit.")
     for number, kind, value in flags:
         print(f"Line {number} | {kind} | {value}")
     print(f"{len(flags)} flags. Manually verify every claim against its specific source.")

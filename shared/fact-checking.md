@@ -19,7 +19,61 @@ Split mixed claims before checking. Keep source IDs, audit notes and placeholder
 out of the submitted document. A missing fact is a reason to omit that detail
 or clarify it within the remaining question budget.
 
-## 2. Run the local checks automatically when Python and private files are available
+## 2. Check existing CVs in both directions
+
+For full edits, including repeated requests to expand, compare the original CV
+to each draft as well as each draft to its evidence. Do this manually when
+tools or private storage are unavailable. Skip the whole-CV comparison for
+a new resume, a standalone line or an isolated section.
+
+1. **Before selecting content**, read every original page. Verify the inventory
+   against the user's original, including less prominent roles, projects, dates
+   and distinct contributions. Use brief IDs. Exclude private identifiers,
+   superseded claims and anything the user has ruled out. Keep only confirmed
+   original excerpts in the baseline, one entry per distinct fact or bullet.
+   Keep unrelated library facts separate.
+2. For every new posting, use that same baseline and a fresh line map. Never
+   build the inventory from the draft or drop a source to clear a warning.
+   Cite a source only if a specific detail from it survives. A merged line can
+   cite multiple IDs. Check each one for lost methods, context and outcomes.
+3. Compare each role to the original even if the layout looks full. Restore
+   accidental losses. Record justified cuts, merges and translation differences
+   in the change table. Resolve alerts against the original and rerun after
+   edits. Document remaining intentional reductions as reviewed exceptions.
+   Leave out unsupported statements. Never pad to reach a ratio.
+
+### Private files for a full CV edit
+
+Prepare these files yourself. Keep one private `original.json` per source CV
+with stable, globally unique item IDs grouped by role, project or section.
+Example with fictional data in one group:
+
+```json
+{"R1":{"A":"協助籌辦 12 場網上工作坊，負責確認報名及會後跟進。","B":"整理課後意見，交予導師調整下一期教材。"}}
+```
+
+For a draft with B on line 1 and A on line 2, use this `evidence.json`.
+The checker loads the original sources automatically. Put any additional
+confirmed evidence under new IDs in `sources`.
+
+```json
+{"sources":{},"lines":{"1":["B"],"2":["A"]}}
+```
+
+```sh
+python3 -I scripts/check_claims.py draft.txt --map evidence.json --baseline original.json --strict
+```
+
+Repeat with `--rendered-text extracted.txt` for PDF delivery. The checker flags
+uncited groups or items, lost recognized quantities or dates and groups losing
+over 30% of non-whitespace characters. This last threshold only triggers review.
+The length check skips pairs where only one side contains Han characters.
+Review translations by meaning, including mixed-language text. False positives
+are possible with legitimate shortening or changed number formats. The script
+cannot catch missing input pages, incorrect citations or every lost detail.
+Without a usable original, disclose that the comparison was unavailable.
+
+## 3. Run the local checks automatically when Python and private files are available
 
 Prepare a UTF-8 draft with one complete claim per line in reading order, including
 headings. Build the evidence map from the table. Never require the user to write
@@ -27,6 +81,7 @@ JSON. Use private working files only with permission. For chat-only sessions or
 without local tools, perform the checks below directly and say if automation
 was unavailable. Do not upload content to another service.
 
+For a single claim or a new resume without a baseline, use the regular map below.
 Fictional example for the input file `draft.txt`:
 
 ```text
@@ -59,7 +114,7 @@ claiming a successful run. A silent checker cannot establish that a claim is tru
 The older positional file interface pools all sources. Use the mapped command
 for per-line decisions.
 
-## 3. Independently reread the evidence before delivery
+## 4. Independently reread the evidence before delivery
 
 Review **every** claim, including lines that raised no flags. The helper uses
 English and Chinese patterns for common changes. It can miss paraphrases, negation, subtle
@@ -87,10 +142,11 @@ Withhold unresolved claims. Keep unrelated supported lines.
 - 脚本依赖有限词表，不能理解所有否定关系、主语、因果、简繁转换或中英翻译。尤其要复核同一句里的多项成果，检查「发布」指的是哪份材料。数字转写如「三」和「3」可能触发提示。逐项回查原文，保留真实限定词。
 - 用用户的语言解释提示和修正。必要时列出「原文、拟写、风险、修正」。禁止将编号、未确认项或核查结果混入投递简历。
 
-## 4. Compare the final document
+## 5. Compare the final document
 
 For a PDF, use `pdftotext` to extract final text. Compare it to the reviewed
-draft without reusing line numbers from a wrapped PDF.
+draft without reusing line numbers from a wrapped PDF. For existing CVs
+include the same `--baseline original.json` from step 2. For new resumes:
 
 ```sh
 pdftotext resume.pdf extracted.txt
@@ -98,6 +154,8 @@ python3 -I scripts/check_claims.py draft.txt --map evidence.json --rendered-text
 ```
 
 Inspect any text or reading-order differences, including extraction artifacts.
+When aligned dates move during extraction, also compare `pdftotext -layout`
+output and inspect visual order. Report unresolved reading-order differences.
 Check names, dates and links visually. Resolve material differences and repeat
 after a new export. Without extraction, disclose the limitation. Keep the table
 private. Show changed lines with their sources in the existing change table,

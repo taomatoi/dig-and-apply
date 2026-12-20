@@ -96,7 +96,8 @@ and saved resume choices. Flag conflicts. Otherwise use the requested applicatio
 language, then the employer’s document language, then the posting language.
 Default to A4 for the listed European and Asia-Pacific markets, Letter for the US and Canada.
 Treat a requested local form or statement as a separate document. Keep its required
-fields and limits. Flag missing facts. Keep the one-page default for the resume.
+fields and limits. Flag missing facts. Use the length rules in `modules/resume-tailor/guide.md`.
+Preserve an existing CV's length unless a request or application rule overrides it.
 Avoid adding photos, birth dates, nationality or immigration details by convention.
 Check fonts and extracted text for non-Latin scripts.
 

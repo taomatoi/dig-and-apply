@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.12.0-beta · Preserve detail when tailoring existing CVs
+
+- Reuse the original for every role, keep its length by default and handle
+  requests to restore detail. Follow explicit page limits and explain cuts.
+- Check original contributions against each draft with a private baseline.
+  Flag omissions, lost quantities and substantial shortening for review.
+  Older claim-only commands still work.
+- Support variable-length lists and multi-page entries. Use black text and
+  right-aligned dates in the Chinese template. Include a fictional
+  two-page Traditional Chinese example in the release.
+
 ## v0.11.0-beta · Chinese resume writing and claim checks
 
 - Add a single-column A4 template and local writing guidance for Simplified

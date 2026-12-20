@@ -1,6 +1,6 @@
 # Dig and Apply 中文使用指南
 
-[English](README.md) · **简体中文**　|　[先看示例](#看看效果) · [安装方法](#安装和更新) · [下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.11.0-beta/dig-and-apply.zip)
+[English](README.md) · **简体中文**　|　[先看示例](#看看效果) · [安装方法](#安装和更新) · [下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.12.0-beta/dig-and-apply.zip)
 
 Dig and Apply 是一款适用于 Codex、Claude Code 和 Claude 的 AI 求职助手。你可以从一句工作记录开始，也可以直接拿现有简历找岗位，或贴一份招聘要求改简历。
 
@@ -42,7 +42,7 @@ Dig and Apply 是一款适用于 Codex、Claude Code 和 Claude 的 AI 求职助
 
 ## 安装和更新
 
-下载 **[dig-and-apply.zip](https://github.com/taomatoi/dig-and-apply/releases/download/v0.11.0-beta/dig-and-apply.zip)**，任选一种平台。请使用发布页里同名的安装包，GitHub 自动生成的 Source code 压缩包目录结构不同。安装前可以查看[技能说明](SKILL.md)和[核查脚本](scripts/check_claims.py)。
+下载 **[dig-and-apply.zip](https://github.com/taomatoi/dig-and-apply/releases/download/v0.12.0-beta/dig-and-apply.zip)**，任选一种平台。请使用发布页里同名的安装包，GitHub 自动生成的 Source code 压缩包目录结构不同。安装前可以查看[技能说明](SKILL.md)和[核查脚本](scripts/check_claims.py)。
 
 | 平台 | 怎么用 |
 |---|---|
@@ -62,6 +62,14 @@ Dig and Apply 是一款适用于 Codex、Claude Code 和 Claude 的 AI 求职助
 **深度模式**适合想不起经历细节、或还不确定方向的时候。可以打字，也可以用手机或电脑语音输入。访谈可能比较长。说「跳过这题」换个话题，说「跳过」或「不想说了」就结束提问，先拿已有结果。「先暂停」留到下次，「全部取消」停止整个任务。
 
 访谈结束后，助手会把已确认的事实、简历草稿和待核实的细节分开。有导出工具时可以拿到 `Experience_Library.md` 和 `Experience_Library.pdf`，只有聊天功能时会收到可复制的内容。想练面试时再要求生成 STAR 回答。
+
+## 已有 CV，想按不同岗位调整
+
+> 請以我上傳的完整 CV 為準，分別按這兩份招聘要求調整重點。保留原來的篇幅及重要細節，另外告訴我哪些內容有改動。
+
+原稿两页可以继续写两页。每个岗位都从原版开始，快速模式只减少追问。雇主限页或你主动要求精简时，助手会说明重要删减。觉得太短，直接说「太简短了，帮我从原稿补回细节」。若原文件已无法读取，请重新提供完整版本。
+
+助手还会把原稿逐段与成稿对照。有 Python 和私有文件权限时，[核查脚本](scripts/check_claims.py)可根据原稿清单提示遗漏的经历、数字和明显缩短的段落。提示需要结合原文判断，翻译时尤其要核实原意。
 
 ## 从搜岗位到做简历
 
@@ -95,7 +103,7 @@ Dig and Apply 是一款适用于 Codex、Claude Code 和 Claude 的 AI 求职助
 
 > 請用香港繁體中文改這份履歷，把相關工作經驗放在教育背景之前。
 
-[简体校招样张 PDF](https://github.com/taomatoi/dig-and-apply/releases/download/v0.11.0-beta/example-zh-CN.pdf) · [香港繁体社招样张 PDF](https://github.com/taomatoi/dig-and-apply/releases/download/v0.11.0-beta/example-zh-HK.pdf) · [中文写作指南](references/resume-zh.md) · [排版模板](assets/resume-zh.html)
+[简体校招样张 PDF](https://github.com/taomatoi/dig-and-apply/releases/download/v0.12.0-beta/example-zh-CN.pdf) · [香港繁体社招两页样张 PDF](https://github.com/taomatoi/dig-and-apply/releases/download/v0.12.0-beta/example-zh-HK.pdf) · [中文写作指南](references/resume-zh.md) · [排版模板](assets/resume-zh.html)
 
 两份样张均使用虚构信息。导出 PDF 需要平台支持文件生成并提供合适的中文字体。无法导出时，助手会提供可编辑文本和待检查事项。
 

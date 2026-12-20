@@ -83,6 +83,7 @@ Residency limits (where you can legally/practically live):
 ## Resume
 - Layout: keep my old resume's layout / classic serif centered / modern sans-serif / compact single column
 - Preferred section order, text size and spacing (optional):
+- CV length preference (if chosen): preserve original / specific limit ___ / flexible
 - Page size: market default / Letter / A4
 - Never on a resume (e.g. a side business, a project you don't want shown):
 - **Do not claim these tools** (you haven't used them):

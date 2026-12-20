@@ -107,6 +107,8 @@ Omit optional prompts after a stop, for listings only or unattended runs.
   unfinished work. Never claim that a pending file was delivered.
 
 Pass only the selected, eligible jobs and evidence to `modules/resume-tailor/guide.md`.
+For every selected job reuse the same complete original CV and its private
+baseline when available, including across batches. Keep each change log separate.
 Return the **application table** per batch with the same row references.
 
 | Company | Role | What the job is | Location | Pay | Apply link | Resume |

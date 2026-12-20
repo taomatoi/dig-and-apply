@@ -1,6 +1,6 @@
 # Dig and Apply
 
-**English** · [中文使用指南](README.zh-CN.md)　|　[Try it](#try-it) · [Design decisions](#design-decisions-and-testing) · [Install](#install) · [Download the skill ZIP](https://github.com/taomatoi/dig-and-apply/releases/download/v0.11.0-beta/dig-and-apply.zip)
+**English** · [中文使用指南](README.zh-CN.md)　|　[Try it](#try-it) · [Design decisions](#design-decisions-and-testing) · [Install](#install) · [Download the skill ZIP](https://github.com/taomatoi/dig-and-apply/releases/download/v0.12.0-beta/dig-and-apply.zip)
 
 **Turn everyday work into evidence for your next job.** Dig and Apply is an AI skill for Codex, Claude Code and Claude. It helps you explore career paths, find openings, tailor resumes and decide what to learn next.
 
@@ -67,9 +67,15 @@ A broad search aims to check at least five independent sources, try 5–10 title
 
 You can describe your work in one language and request a resume in another. For Chinese resumes, the [writing guide](references/resume-zh.md) covers campus recruiting and experienced hires, with a [single-column A4 template](assets/resume-zh.html). PDF creation requires a compatible host and fonts. Both samples use fictional information.
 
-[Mainland China sample (PDF)](https://github.com/taomatoi/dig-and-apply/releases/download/v0.11.0-beta/example-zh-CN.pdf) · [Hong Kong sample (PDF)](https://github.com/taomatoi/dig-and-apply/releases/download/v0.11.0-beta/example-zh-HK.pdf)
+[Mainland China sample (PDF)](https://github.com/taomatoi/dig-and-apply/releases/download/v0.12.0-beta/example-zh-CN.pdf) · [Two-page Hong Kong sample (PDF)](https://github.com/taomatoi/dig-and-apply/releases/download/v0.12.0-beta/example-zh-HK.pdf)
 
 </details>
+
+## Tailoring an existing CV
+
+> Here is my full CV and two job descriptions. Start both versions from the original. Keep the level of detail and explain any cuts.
+
+A two-page CV can stay two pages. Quick Mode limits questions only. Say “too short” to recover relevant details from the original. A user request or employer limit can change the length. For a full edit the assistant [checks for omissions](shared/fact-checking.md) as well as unsupported claims. Automated checks require Python, private files and a complete inventory. Review the results before submitting.
 
 ## Design decisions and testing
 
@@ -77,6 +83,7 @@ I changed the workflow after early users described where they got stuck.
 
 | User feedback | What I changed |
 |---|---|
+| An existing CV kept coming back too short. | Added a comparison with the original for each job, including lost responsibilities and numbers. |
 | Recommendations stayed too close to the roles on the resume. | [Broadened discovery](references/matching.md) to include transferable skills. Someone who coordinated online events can explore on-site coordination while keeping their actual experience clear. |
 | A full interview took too long for a quick search. | [Added an early exit](https://github.com/taomatoi/dig-and-apply/commit/d1ffebdf002e1d634dbc828dc968062100516788) and a direct route from an existing resume to job search. |
 | A user finished the library and missed the other features. | [Added a five-choice menu and a suggested next step](https://github.com/taomatoi/dig-and-apply/commit/515ac8711b42676ff343d44c96b24586c100aec0) after the interview. |
@@ -89,7 +96,7 @@ Run the offline tests from the repository root with `python3 -IB -m unittest dis
 
 ## Install
 
-Review the [instructions](SKILL.md) and [claim checker](scripts/check_claims.py) before installing. Download **[dig-and-apply.zip](https://github.com/taomatoi/dig-and-apply/releases/download/v0.11.0-beta/dig-and-apply.zip)** from the [v0.11.0-beta release](https://github.com/taomatoi/dig-and-apply/releases/tag/v0.11.0-beta). GitHub's automatic source archives include development files and use a different folder structure.
+Review the [instructions](SKILL.md) and [claim checker](scripts/check_claims.py) before installing. Download **[dig-and-apply.zip](https://github.com/taomatoi/dig-and-apply/releases/download/v0.12.0-beta/dig-and-apply.zip)** from the [v0.12.0-beta release](https://github.com/taomatoi/dig-and-apply/releases/tag/v0.12.0-beta). GitHub's automatic source archives include development files and use a different folder structure.
 
 | Platform | Setup |
 |---|---|

@@ -11,11 +11,46 @@ unverified. Hold the application-ready PDF. For search results, tailor only
 user-selected jobs that still pass the checks in `modules/job-search/guide.md`.
 A direct request to tailor a supplied job already selects it. Group selected
 jobs in batches of 5 by default. The user can increase or decrease this number
-for this request or set a different future default. Keep each resume one page
-and apply the complete checks to each job regardless of batch size.
+for this request or set a different future default. Apply the complete checks
+to each job regardless of batch size.
+
+## Choose the starting document
+
+- **Tailor an existing CV.** For every job, reopen the same complete original
+  and apply the user's confirmed corrections and relevant library facts. Never
+  overwrite it or use a previous job's shorter draft as the next baseline.
+  Check all pages, columns, entries and lists were read. If part is inaccessible,
+  say which part. Offer supported partial edits and request the original only
+  within the question budget. Never present a partial reconstruction as complete.
+- **Create a new resume.** With no prior CV, select evidence from confirmed
+  materials for the role. Choose length according to evidence and market.
+  One page often suits a first job. Preserve substantial experience across
+  multiple pages when useful. Never pad sparse material.
+- **Edit one line or section.** Stay within the requested scope. Never expand a
+  focused request into a full CV review.
+
+For an existing CV, default to its page count and level of detail. For pasted
+text preserve the scope of the content without guessing pages. Follow employer
+limits for submission and explicit user preferences, including a requested
+short version. Flag conflicts and distinguish a longer personal copy from a
+compliant application. Explain material cuts in the change table.
+
+Before rewriting, inventory each role, project and distinct contribution,
+including original numbers, methods, audiences, deliverables and outcomes.
+Keep useful context beyond the top three duties. Reorder and rephrase first.
+Combine redundant wording only when the distinct evidence survives. Document
+what was omitted and why, including relevance, corrections, privacy or a limit.
+Never reinstate disputed or prohibited claims to match the original length.
+
+**“Too short” recovery.** Reopen the full source, identify lost detail by role,
+restore the strongest missing examples and return the complete revised document.
+Recheck all affected versions requested by the user. If all supplied evidence
+is already present, state what is missing and ask a focused question only if
+allowed. Never inflate spacing, invent metrics or repeat duties to fill a page.
 
 ## Quick Mode scope
 
+Quick Mode limits follow-up questions, never the depth of a complete CV.
 For a single bullet, apply the writing and source checks to just that line. Return
 the requested edit, with brief evidence or a caveat when useful. Skip layout,
 PDF generation, the keyword table and the full change log for this limited task.
@@ -58,12 +93,12 @@ Absent a preference, follow the employer's instructions, then the posting langua
 Translating a resume supplies no evidence of the candidate's language proficiency.
 For requested local forms, personal statements or selection criteria, follow the
 posting's format and length for each item. Apply the same source checks. Do not
-substitute the one-page resume for required documents or label a partial set complete.
+substitute the resume for required documents or label a partial set complete.
 
 ## Layout
 Follow the user’s explicit layout preference first. Otherwise use these defaults.
-- **User has an old resume file:** keep its layout exactly (fonts, order, spacing,
-  header style). Change only content. Pasted text has lost its layout: ask for the file,
+- **User has an old resume file:** preserve the layout, section order and heading style
+  where possible. Allow natural reflow and explain any necessary change. Pasted text has lost its layout: ask for the file,
   or treat it as no layout.
 - **Chinese without a required or existing layout:** use `assets/resume-zh.html`
   and the campus or experienced section order in `references/resume-zh.md`.
@@ -100,7 +135,9 @@ Follow the user’s explicit layout preference first. Otherwise use these defaul
    Reverse chronological within sections unless using a clearly named "Relevant
    Experience" section (dates stay visible).
 5. **Each experience:** one or two sentences of scope under the title line (what the
-   role was, who it served, how big), then usually 2–3 bullets: action, method, scope,
+   role was, who it served, how big). Use as many distinct, supported bullets
+   as the work warrants. A core role may have 3–5 or more, a smaller one fewer.
+   These are examples, never quotas or caps. Show action, method, scope and
    verified outcome (STAR). Give a rounded picture of the role, not only what the job
    asks. Completed deliverables and documented adoption count as outcomes.
 6. **Skills:** a substantive section from the library, grouped (e.g. domain skills,
@@ -126,7 +163,7 @@ For a training job, lead with the guide people used. For operations, lead with
 the process the person redesigned if supported. Never invent a result to win a tie.
 
 ## Writing rules
-- Never add tools, numbers, outcomes, duties or titles. Results only if the library has them.
+- Never add tools, numbers, outcomes, duties or titles. Use outcomes only from confirmed evidence.
 - Keep ownership, scale and tense true (current role present tense, past roles past).
 - Never turn one result into a general one (one well-received session is not "all sessions").
 - No repeated idea inside a role. Repeat necessary product names only when they add clarity.
@@ -140,21 +177,29 @@ the process the person redesigned if supported. Never invent a result to win a t
 
 Automatically apply `shared/fact-checking.md` to each job separately. When
 Python and private files are available, build the evidence map from confirmed
-excerpts, run `scripts/check_claims.py` in strict mapped mode and repeat with the
-extracted PDF text. Resolve flags before delivery. Check meaning even if there
+excerpts. For an existing CV, prepare the private baseline before writing
+and include `--baseline original.json` on every full check, even for translations
+and requested reductions. Run `scripts/check_claims.py` in strict mapped mode
+and repeat with the extracted PDF text. Resolve flags before delivery. Check meaning even if there
 are zero flags. Explain any unavailable check. Include each change's source and
-briefly state what was corrected or withheld. Never show private audit files
+briefly state what was corrected or withheld. For existing CVs include a
+short comparison of retained roles, restored details, significant omissions
+and original versus final pages when known. Never show private audit files
 in the employer-facing resume.
 
 ## Self-check (before delivering)
-- One page.
+- Confirm the chosen length and inspect every page. Compare each original
+  contribution with its final placement or an explicit reason for removal.
+  Review lost figures and qualifiers, merged duties and major reductions
+  even when the page count is unchanged. Investigate unplanned page loss.
 - Source check passed. A word diff against the base shows only intended edits.
 - Name, headings, dates and reading order are right in extracted text.
 - Links work.
 - Fonts are the intended ones (e.g. `pdffonts` shows them embedded).
 - No lone-word lines; nothing cramped or clipped.
-- Leftover white space at the bottom is fine. Fill it only with real, relevant detail
-  from the library; never pad. An early-career resume is allowed to be short.
+- For substantial blank space check for missing source text, forced page breaks
+  and omitted relevant details. Restore supported content before adjusting layout.
+  Keep headings with their entries and allow long entries to break between bullets.
 - Every action verb is something the user can explain in an interview.
 
 ## PDF rendering (when a shell is available)
@@ -169,8 +214,8 @@ in the employer-facing resume.
   first `<body` string.
 - **Embed fonts as base64 `@font-face`**; otherwise Chromium silently falls back to
   another font. Choose fonts covering every script, including CJK where needed.
-- Margins at least 0.5in (36pt). Body 10–11pt, never below 10pt. Fit the page by choosing
-  evidence and trimming wording before shrinking type.
+- Margins at least 0.5in (36pt). Body 10–11pt, never below 10pt. Tighten redundant wording
+  before changing type. Preserve evidence and allow agreed page breaks.
 - Don't export from Google Docs to make the PDF; it often adds pages.
 - Visually inspect every final page (render to PNG if possible).
 - Provide DOCX too when the employer asks for Word.

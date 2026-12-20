@@ -42,6 +42,8 @@
   section { margin-top: 7pt; }
   h2 { font-size: 10.5pt; font-weight: 700; text-transform: uppercase; margin: 0 0 3pt; padding-bottom: 1pt; }
   .entry { margin-bottom: 4pt; }
+  h2, .row, .scope { break-after: avoid; }
+  li { break-inside: avoid; }
   .row { display: flex; justify-content: space-between; gap: 12pt; }
   .org { font-weight: 700; }
   .role { font-style: italic; }
@@ -98,7 +100,7 @@
       <div class="row"><span class="role">{{ROLE}}</span><span>{{START}} – {{END}}</span></div>
       <p class="scope">{{ONE_OR_TWO_SENTENCES_OF_SCOPE}}</p>
       <ul>
-        <li>{{BULLET_ACTION_METHOD_RESULT}}</li>
+        <!-- Repeat entries and list items for distinct contributions. No fixed count. -->
         <li>{{BULLET_ACTION_METHOD_RESULT}}</li>
       </ul>
     </div>

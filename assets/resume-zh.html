@@ -11,10 +11,10 @@
   @page { size: A4; margin: 16mm 17mm; }
   /* Embed local regular and bold CJK faces here as ResumeCJK when rendering. */
   :root {
-    --ink: #172b37;
-    --accent: #006660;
-    --muted: #435663;
-    --rule: #b8cecc;
+    --ink: #000;
+    --accent: #000;
+    --muted: #000;
+    --rule: #000;
     --cjk: "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", "PingFang SC";
   }
   :lang(zh-HK), :lang(zh-Hant) {
@@ -39,11 +39,11 @@
   a { color: inherit; text-decoration: underline; text-underline-offset: 2pt; }
   h2 { color: var(--accent); font-size: 12pt; line-height: 1.45;
        border-bottom: .75pt solid var(--rule); margin: 13pt 0 6pt; padding-bottom: 2pt; }
-  h2, .row { break-after: avoid; }
-  article, li { break-inside: avoid; }
+  h2, .row, .scope { break-after: avoid; }
+  li { break-inside: avoid; }
   article + article { margin-top: 7pt; }
   h3 { font-size: 11.5pt; line-height: 1.55; }
-  .dates { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .dates { margin-left: auto; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 
   .scope { color: var(--muted); margin: 1.5pt 0; }
   ul { padding-left: 1.2em; }
@@ -71,13 +71,13 @@
   </section>
   <section id="experience">
     <h2>实习经历</h2>
-    <!-- Duplicate article blocks for additional entries. Use 工作经历 for employment. -->
+    <!-- Repeat article for every entry and li for each distinct contribution. No fixed count. Use 工作经历 for employment. -->
     <article>
       <div class="row"><h3>{{单位与职位}}</h3><p class="dates">{{任职时间}}</p></div>
       <p class="scope">{{职责范围}}</p>
       <ul>
+        <!-- 按原稿逐条复制 li，保留独立贡献、工作方法和有依据的结果。 -->
         <li>{{个人行动与交付物}}</li>
-        <li>{{方法与已确认结果}}</li>
       </ul>
     </article>
   </section>
@@ -86,6 +86,7 @@
     <article>
       <div class="row"><h3>{{项目名称与角色}}</h3><p class="dates">{{项目时间}}</p></div>
       <ul>
+        <!-- 每项独立贡献使用一条 li，按需增减。 -->
         <li>{{项目背景与本人贡献}}</li>
         <li>{{实际交付或采用情况}}</li>
       </ul>
