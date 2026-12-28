@@ -1,10 +1,22 @@
 # Dig and Apply
 
-**English** · [中文使用指南](README.zh-CN.md)　|　[Try it](#try-it) · [Design decisions](#design-decisions-and-testing) · [Install](#install) · [Download the skill ZIP](https://github.com/taomatoi/dig-and-apply/releases/download/v0.12.0-beta/dig-and-apply.zip)
+**English** · [中文使用指南](README.zh-CN.md)　|　[Chat Version · TXT](#chat-version) · [Try it](#try-it) · [Design decisions](#design-decisions-and-testing) · [Install](#install) · [Download the skill ZIP](https://github.com/taomatoi/dig-and-apply/releases/download/v0.12.0-beta/dig-and-apply.zip)
 
-**Turn everyday work into evidence for your next job.** Dig and Apply is an AI skill for Codex, Claude Code and Claude. It helps you explore career paths, find openings, tailor resumes and decide what to learn next.
+**Turn everyday work into evidence for your next job.** Dig and Apply works in chats that read text files and as an installable skill for Codex, Claude Code and Claude. It helps you explore career paths, find openings, tailor resumes and decide what to learn next.
 
 I built this for my own job search. A one-page resume leaves out details that might matter for the next role. Dig and Apply keeps those details in a private **experience library**. Each draft draws on the facts you confirm.
+
+## Chat Version
+
+**[Open Chat Version 1.0 (TXT)](docs/Dig-and-Apply-Chat-v1.0.txt)** and click **Download raw file** (↓). Use this one file in Gemini, ChatGPT or another chat that reads TXT attachments, especially if the assistant can’t open GitHub links. It covers all five tasks. For a persistent skill in a supported app, use the [ZIP installation instructions](#install).
+
+| When | What to do |
+|---|---|
+| First time | Attach the TXT and say “Use Dig and Apply in English. Show the menu.” Or attach your CV and job description and ask for an editable Word resume. |
+| Your records are in an old chat | Attach the TXT **in that chat** and say “Check what you can still read and export both.” Save `Experience_Library.md` and `Job_Preferences.md` privately. To update just one, say “export experience” or “export preferences”. |
+| New chat, different assistant or new version | Attach the latest TXT and either or both private files. Say “Read my records, tell me what’s missing and continue.” If the old chat is inaccessible, bring a saved backup or your original CV. |
+
+The TXT contains instructions only. Keep personal files off GitHub. For application tracking, request a separate `Search_History.md` export. Live search and downloads depend on the chat. If it returns text, save each record separately.
 
 ## What does “assisted with onboarding” mean?
 
@@ -22,7 +34,7 @@ In this fictional example, Alex wrote the checklist and two shift leads taught t
 
 ## Try it
 
-If your assistant can read public GitHub files, paste this into a chat. Otherwise, [install the skill](#install) first.
+If your assistant can read public GitHub files, paste this into a chat. Otherwise, attach the [Chat Version](#chat-version) and ask for the demo.
 
 > Use https://github.com/taomatoi/dig-and-apply. Read SKILL.md and references/demo.md. Show me the five options, then walk me through the fictional demo in English without accessing my accounts or personal files.
 
@@ -96,18 +108,18 @@ Run the offline tests from the repository root with `python3 -IB -m unittest dis
 
 ## Install
 
-Review the [instructions](SKILL.md) and [claim checker](scripts/check_claims.py) before installing. Download **[dig-and-apply.zip](https://github.com/taomatoi/dig-and-apply/releases/download/v0.12.0-beta/dig-and-apply.zip)** from the [v0.12.0-beta release](https://github.com/taomatoi/dig-and-apply/releases/tag/v0.12.0-beta). GitHub's automatic source archives include development files and use a different folder structure.
+For the installable skill, review the [instructions](SKILL.md) and [claim checker](scripts/check_claims.py) before installing. Download **[dig-and-apply.zip](https://github.com/taomatoi/dig-and-apply/releases/download/v0.12.0-beta/dig-and-apply.zip)** from the [v0.12.0-beta release](https://github.com/taomatoi/dig-and-apply/releases/tag/v0.12.0-beta). GitHub's automatic source archives include development files and use a different folder structure.
 
 | Platform | Setup |
 |---|---|
 | [Codex](https://developers.openai.com/codex/skills/) with local skill discovery | Extract the whole folder into `~/.agents/skills/`. Check for `~/.agents/skills/dig-and-apply/SKILL.md`. For a single project, use its `.agents/skills/` directory. Open a new session and type `$dig-and-apply`. |
 | [Claude Code](https://code.claude.com/docs/en/skills) | Extract the whole folder to `~/.claude/skills/dig-and-apply/`. Start a session and type `/dig-and-apply`. |
 | [Claude web or desktop](https://support.claude.com/en/articles/12512180-use-skills-in-claude) | Upload the intact ZIP under **Plugins → Add → Upload plugin**. In the Customize layout, use **Skills → + → Create skill → Upload a skill**. Availability depends on account settings and code execution permissions. |
-| File-based chat, including ChatGPT | Attach the extracted `SKILL.md`, the relevant module guide and its supporting files. Ask the assistant to read them in this chat. Access depends on the host and may end with the conversation. |
+| Gemini, ChatGPT or another chat with TXT support | Follow the [Chat Version steps](#chat-version). Skip the ZIP. |
 
 **Check the setup.** Ask “Use Dig and Apply. Show me the menu.” You should see five choices and an invitation to try the demo.
 
-**Updating?** Replace the entire skill folder or re-upload the new ZIP. Keep your private records separately. In a new session, give the assistant access to them or paste your last saved entry.
+**Updating the installed skill?** Replace the entire skill folder or re-upload the new ZIP. Keep your private records separately. In a new session, give the assistant access to them or paste your last saved entry.
 
 ## Privacy
 
