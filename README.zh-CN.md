@@ -1,10 +1,22 @@
 # Dig and Apply 中文使用指南
 
-[English](README.md) · **简体中文**　|　[先看示例](#看看效果) · [安装方法](#安装和更新) · [下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.12.0-beta/dig-and-apply.zip)
+[English](README.md) · **简体中文**　|　[聊天版 · TXT](#chat-version) · [先看示例](#看看效果) · [安装方法](#安装和更新) · [下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.12.0-beta/dig-and-apply.zip)
 
-Dig and Apply 是一款适用于 Codex、Claude Code 和 Claude 的 AI 求职助手。你可以从一句工作记录开始，也可以直接拿现有简历找岗位，或贴一份招聘要求改简历。
+Dig and Apply 是一款 AI 求职助手，支持聊天版和 Skill 安装版。你可以从一句工作记录开始，也可以直接拿现有简历找岗位，或贴一份招聘要求改简历。
 
 **简历素材库**就是一份你自己保管的工作记录。平时写下做过什么、自己负责哪部分、交付了什么、谁用过。遇到不同岗位时，AI 从你确认过的记录里挑选相关细节。你不用先写好一份完整简历。
+
+## Chat Version
+
+**[打开聊天版 1.0（TXT）](docs/Dig-and-Apply-Chat-v1.0.txt)**，点文件右上角的下载按钮（↓）。用 Gemini、ChatGPT 等能读取 TXT 附件的聊天工具，或 AI 打不开 GitHub 链接时，上传这一个文件就能用全部五个功能。想在支持安装 Skill 的工具里长期使用，可选 [ZIP 安装版](#安装和更新)。
+
+| 什么时候用 | 怎么做 |
+|---|---|
+| 第一次用 | 上传 TXT，发「请按附件使用 Dig and Apply，给我菜单」。手里有简历和 JD，也可以一起上传，直接说「请按这个岗位改简历，给我可编辑的 Word 版」。 |
+| 以前在聊天里建过素材库 | **回到原聊天**上传 TXT，发「请先核对你还能读到的资料，分别导出简历素材库和求职偏好」。把 `Experience_Library.md` 和 `Job_Preferences.md` 存在自己手里。也可以说「只导出素材库」或「只导出求职偏好」。 |
+| 换聊天、换 AI 或更新版本 | 上传新版 TXT 和上次保存的资料，发「读入我的资料，告诉我还缺什么，然后继续」。只带其中一份也能用。旧聊天打不开时，可以用之前的备份或原始简历继续。 |
+
+TXT 只包含使用说明和工作流程。个人资料请私下保存，别传到 GitHub。想保留投递记录，可以说「连投递记录一起备份」。能否联网搜岗、生成下载文件取决于聊天工具。如果只返回文本，把两份资料分别保存即可。
 
 ## 第一次用
 
@@ -12,7 +24,7 @@ Dig and Apply 是一款适用于 Codex、Claude Code 和 Claude 的 AI 求职助
 
 > 请用中文带我使用 https://github.com/taomatoi/dig-and-apply 里的求职技能。先读取 SKILL.md 和相关指南，展示五个功能，让我选从哪一步开始。每完成一个阶段，根据我的情况建议下一步。
 
-想先看效果，回复 **「体验一下」**。这会用虚构案例演示全流程，无需上传简历或连接邮箱。读不到仓库时，可以直接看[中文演示](references/demo.md)，或按下方说明[安装](#安装和更新)。
+想先看效果，回复 **「体验一下」**。这会用虚构案例演示全流程，无需上传简历或连接邮箱。读不到仓库时，可以用[聊天版](#chat-version)，也可以直接看[中文演示](references/demo.md)。
 
 | # | 想做什么 | 直接这样说 |
 |---|---|---|
@@ -42,18 +54,18 @@ Dig and Apply 是一款适用于 Codex、Claude Code 和 Claude 的 AI 求职助
 
 ## 安装和更新
 
-下载 **[dig-and-apply.zip](https://github.com/taomatoi/dig-and-apply/releases/download/v0.12.0-beta/dig-and-apply.zip)**，任选一种平台。请使用发布页里同名的安装包，GitHub 自动生成的 Source code 压缩包目录结构不同。安装前可以查看[技能说明](SKILL.md)和[核查脚本](scripts/check_claims.py)。
+安装 Skill 时下载 **[dig-and-apply.zip](https://github.com/taomatoi/dig-and-apply/releases/download/v0.12.0-beta/dig-and-apply.zip)**，任选一种平台。请使用发布页里同名的安装包，GitHub 自动生成的 Source code 压缩包目录结构不同。安装前可以查看[技能说明](SKILL.md)和[核查脚本](scripts/check_claims.py)。
 
 | 平台 | 怎么用 |
 |---|---|
 | [Codex 本地版](https://developers.openai.com/codex/skills/) | 解压，把整个 `dig-and-apply` 文件夹放进 `~/.agents/skills/`，只在某个项目使用时放进项目的 `.agents/skills/`。新开对话输入 `$dig-and-apply`。 |
 | [Claude Code](https://code.claude.com/docs/en/skills) | 解压，把整个文件夹放进 `~/.claude/skills/`。新开对话输入 `/dig-and-apply`。 |
 | [Claude 网页版或桌面版](https://support.claude.com/en/articles/12512180-use-skills-in-claude) | 保持 ZIP 完整。在 **Plugins → Add → Upload plugin** 上传。旧界面可用 **Customize → Skills → + → Create skill → Upload a skill**。入口是否可用取决于账号、组织和代码执行权限。 |
-| ChatGPT 等支持上传文件的对话工具 | 解压后上传 `SKILL.md`、对应模块的指南和所需参考文件。让 AI 先确认能读取文件，再在当前对话中照着执行。新对话可能需要重新提供文件。 |
+| Gemini、ChatGPT 等支持 TXT 附件的聊天工具 | 按[聊天版步骤](#chat-version)上传 TXT，无需下载 ZIP。 |
 
 **试一下是否生效**　发「用 Dig and Apply 打开菜单」。你应该能看到五个功能和体验入口。
 
-**昨天已经用过？**　先确认私人素材库和投递记录保存在技能目录之外，再整体替换技能文件夹或重新上传新版 ZIP。更新后可发「继续用我之前的素材库和求职偏好，先告诉我能读到哪些记录」。新对话读不到时，重新提供文件或贴回上次记录。
+**更新已安装的 Skill**　先确认私人素材库和投递记录保存在技能目录之外，再整体替换技能文件夹或重新上传新版 ZIP。更新后可发「继续用我之前的素材库和求职偏好，先告诉我能读到哪些记录」。新对话读不到时，重新提供文件或贴回上次记录。
 
 ## 按自己的节奏用
 
@@ -61,7 +73,7 @@ Dig and Apply 是一款适用于 Codex、Claude Code 和 Claude 的 AI 求职助
 
 **深度模式**适合想不起经历细节、或还不确定方向的时候。可以打字，也可以用手机或电脑语音输入。访谈可能比较长。说「跳过这题」换个话题，说「跳过」或「不想说了」就结束提问，先拿已有结果。「先暂停」留到下次，「全部取消」停止整个任务。
 
-访谈结束后，助手会把已确认的事实、简历草稿和待核实的细节分开。有导出工具时可以拿到 `Experience_Library.md` 和 `Experience_Library.pdf`，只有聊天功能时会收到可复制的内容。想练面试时再要求生成 STAR 回答。
+使用安装版时，访谈结束后助手会把已确认的事实、简历草稿和待核实的细节分开。有导出工具时可以拿到 `Experience_Library.md` 和 `Experience_Library.pdf`，只有聊天功能时会收到可复制的内容。想练面试时再要求生成 STAR 回答。
 
 ## 已有 CV，想按不同岗位调整
 
