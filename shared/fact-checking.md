@@ -98,7 +98,7 @@ first. With no tools use the same steps privately in chat. Fictional example:
 ```
 
 ```sh
-python3 -I scripts/check_claims.py draft.txt --map evidence.json --inventory inventory.json --plan plan.json --role role.json --strict
+python3 -I scripts/check_claims.py draft.txt --map evidence.json --inventory inventory.json --plan plan.json --role role.json --edit --strict
 ```
 
 Add `--baseline original.json` for an existing CV. Without additional facts
@@ -213,6 +213,30 @@ claiming a successful run. A silent checker cannot establish that a claim is tru
 The older positional file interface pools all sources. Use the mapped command
 for per-line decisions.
 
+### Review actions and space
+
+For the same story, keep separate excerpts for the applicant's work and
+each collaborator's action or use. Include the other actor and the action
+in the planned wording when the handoff matters. Check these as a pair
+even if the actor appears elsewhere on the line. A candidate who flagged
+duplicates and a supervisor who merged them cannot exchange verbs.
+Resolve pronouns, passive voice and implied subjects against the source.
+When attribution is uncertain, narrow the claim and keep the uncertainty
+outside the resume. Do the same after combining or translating bullets.
+
+For full drafts add `--edit` to the mapped command. Give each bullet a
+single text line with its marker for the editing pass. This checks for
+bullets over 60 non-space Chinese characters or 30 English words. With
+inventory story IDs it can flag three or more bullets for one event.
+With duty selections it can also flag a secondary story split across
+multiple bullets or using more total space than the strongest selected
+story. It compares individual long supporting bullets with direct ones too. These are prompts to review deliberate tradeoffs.
+A second bullet can preserve essential attribution or a separate outcome.
+Do not change the original evidence or selection plan to silence an alert.
+Review meaning and layout manually even without flags. Formatting, similar
+roles, synonyms and passive or translated clauses can cause misses or false
+positives. These checks never modify the resume.
+
 ## 4. Independently reread the evidence before delivery
 
 Review **every** claim, including lines that raised no flags. The helper uses
@@ -251,7 +275,7 @@ Example for a new resume from an interview:
 
 ```sh
 pdftotext resume.pdf extracted.txt
-python3 -I scripts/check_claims.py draft.txt --map evidence.json --plan plan.json --inventory inventory.json --role role.json --rendered-text extracted.txt --strict
+python3 -I scripts/check_claims.py draft.txt --map evidence.json --plan plan.json --inventory inventory.json --role role.json --edit --rendered-text extracted.txt --strict
 ```
 
 Inspect any text or reading-order differences, including extraction artifacts.
