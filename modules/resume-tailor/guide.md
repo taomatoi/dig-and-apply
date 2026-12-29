@@ -21,17 +21,27 @@ confirmed interview answers in this chat and authorized library entries.
 If a previously mentioned source is unavailable, disclose the gap and work
 only with what is visible. Never claim a complete comparison in that case.
 
-1. Identify the main duties. For each, compare the strongest original line
-   with the strongest interview example. Prefer concrete work over generic
-   duties, regardless of where it was recorded. Keep relevant context.
-2. Follow the private plan in `shared/fact-checking.md` before writing.
-   Give each distinct new fact a destination or a specific reason to omit it.
-   Separate the action, method, scale and evidence of use when they could
-   be lost independently. Reuse stable entry IDs with local suffixes.
-3. Compare the actual final words with each planned detail. A citation alone
-   earns no credit. For instance, “supported onboarding” loses who used a
-   guide and how. Restore the supported details, compress weaker wording
-   first and repeat after layout changes. Check translated meaning directly.
+1. Inventory all visible, eligible facts **before** filtering. Read each source
+   in full and check its coverage, including older entries and projects.
+   Keep the same facts across postings. See `shared/material-library.md`.
+2. Identify what this employer needs done, for whom and with which output.
+   Rank the most important responsibilities by required work and repeated
+   emphasis, regardless of listing order. Keep hard gates separate.
+3. For each duty, look across every role, project and interview for examples.
+   Search by task, method, audience, deliverable and synonyms in the source
+   language. Tags are clues only. Compare direct and transferable examples
+   side by side. Choose by relevance, personal contribution, observed use and
+   strength of proof. Keep actual settings clear. Screen out unverified claims.
+4. Reread the complete inventory from the opposite direction. What did the
+   shortlist miss, including work without matching titles or tags? Compare
+   the best omitted example with the weakest selected one. Replace it if
+   stronger. If no evidence fits, record a gap outside the resume. Never
+   borrow a nearby accomplishment to fill it.
+5. Plan the whole document before individual bullets. Put the strongest
+   proof of the primary need early, respecting requested layout and chronology.
+   Give each retained fact a purpose. Reuse the original for the next job,
+   with fresh selections. Under a length limit, trim generic claims and
+   repetition before specific evidence. Explain material tradeoffs.
 
 For “you missed what we discussed” or “挖出来的没写进去”, reopen the
 confirmed sources and repair the affected draft. Never repeat the interview
@@ -119,7 +129,7 @@ posting's format and length for each item. Apply the same source checks. Do not
 substitute the resume for required documents or label a partial set complete.
 
 ## Layout
-Follow the user’s explicit layout preference first. Otherwise use these defaults.
+Respect employer submission limits, then follow the user’s explicit layout preference. Otherwise use these defaults.
 - **User has an old resume file:** preserve the layout, section order and heading style
   where possible. Allow natural reflow and explain any necessary change. Pasted text has lost its layout: ask for the file,
   or treat it as no layout.
@@ -153,11 +163,11 @@ Follow the user’s explicit layout preference first. Otherwise use these defaul
    evidence.
 4. **Rewrite** the relevant sections for this job. For Chinese, follow the
    localized structure and omit redundant summaries. Otherwise adapt the
-   headline, summary (2–3 lines with a concrete strength), experience,
+   headline and summary when useful (up to 2–3 lines), experience,
    projects and skills.
    Reverse chronological within sections unless using a clearly named "Relevant
    Experience" section (dates stay visible).
-5. **Each experience:** one or two sentences of scope under the title line (what the
+5. **Each experience:** when helpful, one or two sentences of scope under the title line (what the
    role was, who it served, how big). Use as many distinct, supported bullets
    as the work warrants. A core role may have 3–5 or more, a smaller one fewer.
    These are examples, never quotas or caps. Show action, method, scope and
@@ -187,7 +197,7 @@ the process the person redesigned if supported. Never invent a result to win a t
 
 ## Writing rules
 - Never add tools, numbers, outcomes, duties or titles. Use outcomes only from confirmed evidence.
-- Keep ownership, scale and tense true (current role present tense, past roles past).
+- Keep ownership, scale and tense true (ongoing tasks present, completed work past).
 - Never turn one result into a general one (one well-received session is not "all sessions").
 - No repeated idea inside a role. Repeat necessary product names only when they add clarity.
 - Keep strong lines as they are; preserve numbers, methods, scope and outcomes when rewriting.
@@ -196,12 +206,41 @@ the process the person redesigned if supported. Never invent a result to win a t
 - Respect the "do not claim" tool list and wording rules in the profile.
 - Grammar check. No line ending with one lone word.
 
+## Review the full draft before delivery
+
+Run these as distinct passes. Keep them internal unless the user requests
+the review. Never send files elsewhere or claim a separate person or model
+reviewed them. For a focused edit check only that edit.
+
+1. **Hiring manager.** Judge the JD and draft alone first. Set aside the
+   source notes and selection rationale. Point to the exact visible evidence
+   for the top duties, up to three reasons to interview, and the strongest
+   unresolved doubt. Do not give credit for facts absent from the page.
+   If the first third could be reused unchanged for a different target,
+   check whether stronger evidence should move up. Reopen the complete
+   inventory only after this pass to address gaps. Never promise an interview.
+2. **Fact checker.** Match each clause to a confirmed action in its own story.
+   Check actor, verb, object, quantity and unit together. Test each connection
+   in a merged sentence. Who made the guide? Who taught? Was it used, or
+   only intended for use? Was the result observed and attributable? Split
+   unsupported links, restore qualifiers and remove claims without proof.
+3. **Editor.** Compare the summary, experience, projects and skills. Remove
+   repeated claims and generic praise. Prefer a concrete verb, object,
+   method or observed use. Drop a summary or scope sentence if it repeats
+   the next bullet or needs filler. A completed action in a current job
+   can be past tense. Preserve the user's voice and natural translations.
+
+Reread changed lines against sources, rerun the checks below, and compare
+the exported file with the reviewed version. Keep genuine gaps visible in
+notes only. Do not ask the candidate to repeat confirmed answers.
+
 ## Verification
 
 Automatically apply `shared/fact-checking.md` to each job separately. When
 Python and private files are available, build the evidence map from confirmed
-excerpts. Include `--plan plan.json` on every full check with additional
-facts, even without an original CV. For an existing CV, prepare the private baseline before writing
+excerpts. Include `--role role.json` for each job-specific full draft.
+Include `--inventory inventory.json` and `--plan plan.json` on every full
+check with additional facts, even without an original CV. For an existing CV, prepare the private baseline before writing
 and include `--baseline original.json` on every full check, even for translations
 and requested reductions. Run `scripts/check_claims.py` in strict mapped mode
 and repeat with the extracted text of each delivered PDF or Word document.
