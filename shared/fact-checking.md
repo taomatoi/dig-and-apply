@@ -221,6 +221,14 @@ in the planned wording when the handoff matters. Check these as a pair
 even if the actor appears elsewhere on the line. A candidate who flagged
 duplicates and a supervisor who merged them cannot exchange verbs.
 Resolve pronouns, passive voice and implied subjects against the source.
+Read edited lines without the notes. If another person could be read as
+doing the applicant's next action, put the applicant's verb first or
+explicitly name the returning subject. Keep each confirmed contribution.
+A comma alone cannot switch the subject. Never infer the timing of two
+people's actions from the order of the notes. Use time connectors only if
+the source confirms the order. For each “review omitted subject”
+flag, compare the proposed reading with the cited evidence. The script only
+recognizes some verbs and roles. A clear same-person sequence is fine.
 When attribution is uncertain, narrow the claim and keep the uncertainty
 outside the resume. Do the same after combining or translating bullets.
 
