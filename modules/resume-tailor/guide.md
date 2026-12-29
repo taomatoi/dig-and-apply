@@ -167,12 +167,9 @@ Respect employer submission limits, then follow the user’s explicit layout pre
    projects and skills.
    Reverse chronological within sections unless using a clearly named "Relevant
    Experience" section (dates stay visible).
-5. **Each experience:** when helpful, one or two sentences of scope under the title line (what the
-   role was, who it served, how big). Use as many distinct, supported bullets
-   as the work warrants. A core role may have 3–5 or more, a smaller one fewer.
-   These are examples, never quotas or caps. Show action, method, scope and
-   verified outcome (STAR). Give a rounded picture of the role, not only what the job
-   asks. Completed deliverables and documented adoption count as outcomes.
+5. **Each experience:** open with the most relevant proof. Add a short
+   scope line only when needed to understand the work. Avoid generic
+   duties that push specific evidence down. Keep dates and real titles.
 6. **Skills:** a substantive section from the library, grouped (e.g. domain skills,
    tools, AI tools and methods, languages). Pair tools with methods. No personality traits.
 7. **Tone:** default to the user’s voice. Offer two versions on request or when
@@ -180,7 +177,7 @@ Respect employer submission limits, then follow the user’s explicit layout pre
 
 ## Rank bullets within each role
 
-Keep the scope line broad enough to represent the job. Rank bullets separately for
+Rank bullets separately for
 each posting. Compare in order and break ties with the next criterion.
 
 1. **Relevance** to a top responsibility or deliverable.
@@ -194,6 +191,35 @@ unless they demonstrate separate, relevant contributions. A narrow exception cas
 does not define the whole role. In the change table explain why a bullet moved.
 For a training job, lead with the guide people used. For operations, lead with
 the process the person redesigned if supported. Never invent a result to win a tie.
+
+## Edit for relevance and length
+
+- Assign each story a job-specific purpose. Spend the most space on direct
+  evidence for the main duties. Start with the most persuasive example.
+  For a secondary story keep one short point showing a transferable skill,
+  or omit it when redundant. A bullet limit is a ceiling. Leave room unused
+  if the next bullet adds no new evidence. Respect explicit detail requests.
+- Combine consecutive steps on the same deliverable. A short draft normally
+  needs one bullet per story, or two for a complex one (method and scale,
+  then validation and use). A third needs a distinct, relevant contribution.
+  Keep separate projects, employers and independent results separate.
+- Aim for 15–25 English words per core bullet and roughly 15 or fewer for
+  secondary points. For Chinese use the localized guide. Review English
+  bullets over 30 words and Chinese bullets over 60 non-space characters.
+  These are editing cues. Never truncate, pad, or drop a material fact to
+  hit a count. Compare the longest point with the primary duty. If it
+  covers incidental work, condense it first. Compare TOTAL space for
+  each project too. Do not split a secondary example to meet a length
+  target. In a short draft, collapse its steps into one brief line.
+  If supporting duties still crowd out the key story, keep only the most
+  relevant supporting point for that role. Retain key tools, numbers,
+  units, constraints, users, outcomes and distinctions between actors.
+- For each verb, identify the doer in the original and again in the draft.
+  An English opening verb or a Chinese clause without a subject normally
+  means the candidate. Name the other actor where control changes. Compare
+  each verb's object and status too. A handoff for approval does not prove
+  approval. Where an actor is unclear, split the clause or keep only the
+  supported contribution. Recheck after compression and translation.
 
 ## Writing rules
 - Never add tools, numbers, outcomes, duties or titles. Use outcomes only from confirmed evidence.
@@ -224,7 +250,11 @@ reviewed them. For a focused edit check only that edit.
    in a merged sentence. Who made the guide? Who taught? Was it used, or
    only intended for use? Was the result observed and attributable? Split
    unsupported links, restore qualifiers and remove claims without proof.
-3. **Editor.** Compare the summary, experience, projects and skills. Remove
+3. **Editor.** Group bullets by deliverable. In concise mode, mark any
+   secondary project still spanning multiple bullets and merge before
+   delivery unless distinct evidence is explicitly required. Apply the
+   length and relevance review above to the finished
+   page, including supporting roles. Compare the summary, experience, projects and skills. Remove
    repeated claims and generic praise. Prefer a concrete verb, object,
    method or observed use. Drop a summary or scope sentence if it repeats
    the next bullet or needs filler. A completed action in a current job
@@ -242,7 +272,7 @@ excerpts. Include `--role role.json` for each job-specific full draft.
 Include `--inventory inventory.json` and `--plan plan.json` on every full
 check with additional facts, even without an original CV. For an existing CV, prepare the private baseline before writing
 and include `--baseline original.json` on every full check, even for translations
-and requested reductions. Run `scripts/check_claims.py` in strict mapped mode
+and requested reductions. Run `scripts/check_claims.py` in strict mapped mode with `--edit` for full drafts
 and repeat with the extracted text of each delivered PDF or Word document.
 Resolve flags before delivery. Check meaning even if there
 are zero flags. Explain any unavailable check. Include each change's source and
