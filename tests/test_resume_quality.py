@@ -146,7 +146,7 @@ class Quality(unittest.TestCase):
             self.assertEqual(run().returncode, 2)
 
     def test_chat_compatibility_and_pass_order(self):
-        chat = (ROOT / "docs/Dig-and-Apply-Chat-v1.2.txt").read_text(encoding="utf-8")
+        chat = (ROOT / "docs/Dig-and-Apply-Chat-v1.3.txt").read_text(encoding="utf-8")
         for word in ["DA/1", "不要求重建", "检索标签（非证据）", "最强的落选事实", "目标",
                      "保留原编号", "他人分工", "不调用外部评审", "重查受影响的事实"]:
             self.assertIn(word, chat)
