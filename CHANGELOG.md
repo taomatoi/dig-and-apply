@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.15.0-beta · Focused resumes · Chat Version 1.3
+
+- Give the strongest evidence room. Combine steps of one task and trim
+  secondary context before cutting methods, numbers or evidence of actual use.
+- Recheck each action against its owner in English, Simplified Chinese and
+  Traditional Chinese. Check again after merging, translating or shortening.
+- The optional local checker flags common changes in who did what. Its editing
+  review can highlight long bullets, repeated stories and misplaced emphasis.
+  All flags require judgment. Existing DA/1 records remain compatible.
+
 ## v0.14.0-beta · Resume Quality · Chat Version 1.2
 
 - Keep personal actions, collaborators, outputs, actual use, goals and verified

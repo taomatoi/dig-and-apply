@@ -5,7 +5,7 @@ description: "One job-search skill with five independent starting points. Use Di
 
 # Dig and Apply
 
-Installable version 0.14.0-beta
+Installable version 0.15.0-beta
 
 Select the module for the user's current goal. Read its guide and only the
 support files required for the requested operation. Paths are relative to this
@@ -104,7 +104,8 @@ Neither mode changes permissions, verification or the source of truth.
   interview and library facts before drafting. Index them independently of
   the job, then select and recheck per duty as described in
   `shared/fact-checking.md`. Run the reader, fact and editing passes in
-  `modules/resume-tailor/guide.md`. Check again after export. Keep all
+  `modules/resume-tailor/guide.md`. Give primary evidence the most space.
+  Merge related steps and verify who did each action after every edit and export. Keep all
   review records private. No external reviewers or extra permissions needed.
 - For a full CV edit, start each job from the same complete original plus
   confirmed updates. Preserve important roles, detail and length by default.

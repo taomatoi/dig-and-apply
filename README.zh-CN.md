@@ -1,6 +1,6 @@
 # Dig and Apply 中文使用指南
 
-[English](README.md) · **简体中文**　|　[聊天版 · TXT](#chat-version) · [先看示例](#看看效果) · [安装方法](#安装和更新) · [下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.14.0-beta/dig-and-apply.zip)
+[English](README.md) · **简体中文**　|　[聊天版 · TXT](#chat-version) · [先看示例](#看看效果) · [安装方法](#安装和更新) · [下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.15.0-beta/dig-and-apply.zip)
 
 Dig and Apply 是一款 AI 求职助手，支持聊天版和 Skill 安装版。你可以从一句工作记录开始，也可以直接拿现有简历找岗位，或贴一份招聘要求改简历。
 
@@ -8,7 +8,7 @@ Dig and Apply 是一款 AI 求职助手，支持聊天版和 Skill 安装版。�
 
 ## Chat Version
 
-**[打开聊天版 1.2（TXT）](docs/Dig-and-Apply-Chat-v1.2.txt)**，点文件右上角的下载按钮（↓）。用 Gemini、ChatGPT 等能读取 TXT 附件的聊天工具，或 AI 打不开 GitHub 链接时，上传这一个文件就能用全部五个功能。想在支持安装 Skill 的工具里长期使用，可选 [ZIP 安装版](#安装和更新)。
+**[打开聊天版 1.3（TXT）](docs/Dig-and-Apply-Chat-v1.3.txt)**，点文件右上角的下载按钮（↓）。用 Gemini、ChatGPT 等能读取 TXT 附件的聊天工具，或 AI 打不开 GitHub 链接时，上传这一个文件就能用全部五个功能。想在支持安装 Skill 的工具里长期使用，可选 [ZIP 安装版](#安装和更新)。
 
 | 什么时候用 | 怎么做 |
 |---|---|
@@ -54,7 +54,7 @@ TXT 只包含使用说明和工作流程。个人资料请私下保存，别传�
 
 ## 安装和更新
 
-安装 Skill 时下载 **[dig-and-apply.zip](https://github.com/taomatoi/dig-and-apply/releases/download/v0.14.0-beta/dig-and-apply.zip)**，任选一种平台。请使用发布页里同名的安装包，GitHub 自动生成的 Source code 压缩包目录结构不同。安装前可以查看[技能说明](SKILL.md)和[核查脚本](scripts/check_claims.py)。
+安装 Skill 时下载 **[dig-and-apply.zip](https://github.com/taomatoi/dig-and-apply/releases/download/v0.15.0-beta/dig-and-apply.zip)**，任选一种平台。请使用发布页里同名的安装包，GitHub 自动生成的 Source code 压缩包目录结构不同。安装前可以查看[技能说明](SKILL.md)和[核查脚本](scripts/check_claims.py)。
 
 | 平台 | 怎么用 |
 |---|---|
@@ -86,6 +86,8 @@ TXT 只包含使用说明和工作流程。个人资料请私下保存，别传�
 > 按这个岗位改简历，告诉我上次聊到的哪些细节写进去了，重要的哪些没用，为什么。
 
 两版都会在动笔前比较原简历、访谈和素材库里的具体经历，写完再逐项核对。比如你做了入职指南，后来两位组长用它培训了新人，助手会分别检查「做了什么」和「谁用过」。没有旧简历也能检查。换了聊天记得带上之前的素材库。
+
+改简历时，最能证明岗位能力的经历优先展开，次要经历简写。同一项工作的连续步骤可以合并，保留方法、数字和实际采用情况。涉及协作时，逐句对照谁做了什么。例如「我核对、主管合并」不能改成「我核对并合并」。不需要重新建库。
 
 聊天版按文字步骤复核。安装版在具备 Python 和私有文件权限时还会检查漏掉的素材、数字和关键措辞。翻译、改写和取舍仍需要核对原意。只想拿到简历，可以说「只给正文」或「只给文件」。
 
