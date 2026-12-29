@@ -290,16 +290,86 @@ def coverage_review(baseline, lines, citations):
                 yield used[0], "check substantial shortening", f"{group}: {len(original)} -> {len(draft)}"
 
 
-def mapped_review(resume, mapping, baseline=None):
-    """Check each line against cited excerpts, then check the original for losses."""
+def read_json(path):
+    """A repeated source ID or line number must never erase an earlier entry."""
+    def unique(pairs):
+        result = dict(pairs)
+        if len(result) != len(pairs):
+            raise ValueError("duplicate key")
+        return result
+    data = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
+    if not isinstance(data, dict):
+        raise ValueError("expected a JSON object")
+    return data
+
+
+def nonempty(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def plan_sources(plan):
+    """Private, per-job decisions made before drafting. Keep them independent of line IDs."""
+    if not isinstance(plan, dict) or not plan:
+        raise ValueError("empty evidence plan")
+    for key, item in plan.items():
+        if not nonempty(key) or not isinstance(item, dict) or not nonempty(item.get("source")):
+            raise ValueError("invalid plan source")
+        if set(item) == {"source", "omit"} and nonempty(item["omit"]):
+            continue
+        if (set(item) != {"source", "keep"} or not isinstance(item["keep"], list)
+                or not item["keep"] or not all(nonempty(x) for x in item["keep"])):
+            raise ValueError("provide details to keep or a reason to omit")
+    return {key: item["source"] for key, item in plan.items()}
+
+
+def contains_detail(line, phrase):
+    # Literal cues in the target language, never a semantic verdict.
+    token = re.escape(normalize(phrase))
+    if re.match("[a-z0-9]", token):
+        token = r"(?<![a-z0-9])" + token
+    if re.search("[a-z0-9]$", token):
+        token += r"(?![a-z0-9])"
+    return re.search(token, normalize(line)) is not None
+
+
+def library_review(extras, plan, lines, citations):
+    """Every additional fact needs a destination or a reason, even without a CV."""
+    for key, source in extras.items():
+        decision = plan.get(key, {})
+        used = citations.get(key, [])
+        if "omit" in decision:
+            if used:
+                yield used[0], "check citation of excluded evidence", key
+            continue
+        if not used:
+            yield "-", "check omitted additional evidence", key
+            continue
+        targets = [lines[i-1] for i in used]
+        for phrase in decision.get("keep", []):
+            if not any(contains_detail(line, phrase) for line in targets):
+                yield used[0], "check lost detail", f"{key}: {phrase}"
+        values = {normalize(v) for line in targets for v in quantities(line)}
+        for value in dict.fromkeys(quantities(source)):
+            if normalize(value) not in values:
+                yield used[0], "check lost quantity or date", f"{key}: {value}"
+
+
+def mapped_review(resume, mapping, baseline=None, plan=None):
+    """Check claims and reverse coverage of the CV and additional facts separately."""
     sources, refs = mapping["sources"], mapping["lines"]
     if not isinstance(sources, dict) or not isinstance(refs, dict):
         raise ValueError("expected sources and lines objects")
-    if baseline is not None:
-        original = original_sources(baseline)
-        if any(sources[k] != original[k] for k in sources.keys() & original.keys()):
-            raise ValueError("conflicting source IDs")
-        sources = {**original, **sources}
+    original = original_sources(baseline) if baseline is not None else {}
+    planned = plan_sources(plan) if plan is not None else {}
+    if original.keys() & planned.keys():
+        raise ValueError("use distinct CV and interview IDs")
+    fixed = {**original, **planned}
+    if any(sources[k] != fixed[k] for k in sources.keys() & fixed.keys()):
+        raise ValueError("conflicting source IDs")
+    sources = {**fixed, **sources}
+    extras = {key: s for key, s in sources.items() if key not in original}
+    if any(not nonempty(k) or not isinstance(v, str) for k, v in extras.items()):
+        raise ValueError("invalid additional source")
     citations = {}
     lines = resume.splitlines()
     if not any(line.strip() for line in lines):
@@ -324,6 +394,7 @@ def mapped_review(resume, mapping, baseline=None):
             yield i, kind, detail
     if baseline is not None:
         yield from coverage_review(baseline, lines, citations)
+    yield from library_review(extras, plan or {}, lines, citations)
 
 
 def rendered_content(text):
@@ -344,12 +415,14 @@ def main():
                         help="JSON with sources and line references. Use instead of pooled files.")
     parser.add_argument("--baseline", type=Path,
                         help="Original CV inventory JSON grouped by role. Use with --map for full CV edits.")
+    parser.add_argument("--plan", type=Path,
+                        help="Per-job interview and library decisions made before drafting. Use with --map.")
     parser.add_argument("--rendered-text", type=Path,
                         help="Compare the checked draft with text extracted from the final PDF.")
     parser.add_argument("--strict", action="store_true", help="Exit 1 if any flags need review.")
     args = parser.parse_args()
-    if args.baseline and not args.evidence:
-        parser.error("--baseline requires --map")
+    if (args.baseline or args.plan) and not args.evidence:
+        parser.error("--baseline and --plan require --map")
     if bool(args.evidence) == bool(args.confirmed_sources):
         parser.error("provide either --map or one or more confirmed source files")
     try:
@@ -357,13 +430,10 @@ def main():
         if not text.strip():
             raise ValueError("empty input")
         if args.evidence:
-            mapping = json.loads(args.evidence.read_text(encoding="utf-8-sig"))
-            baseline = None
-            if args.baseline:
-                baseline = json.loads(args.baseline.read_text(encoding="utf-8-sig"))
-                if baseline is None:
-                    raise ValueError("null inventory")
-            flags = list(mapped_review(text, mapping, baseline))
+            mapping = read_json(args.evidence)
+            baseline = read_json(args.baseline) if args.baseline else None
+            plan = read_json(args.plan) if args.plan else None
+            flags = list(mapped_review(text, mapping, baseline, plan))
         else:
             facts = "\n".join(p.read_text(encoding="utf-8-sig") for p in args.confirmed_sources)
             if not facts.strip():
@@ -374,7 +444,12 @@ def main():
             if not rendered.strip() or rendered_content(text) != rendered_content(rendered):
                 flags.append(("-", "PDF text mismatch", "compare extracted text with the checked draft"))
     except (OSError, ValueError, TypeError, KeyError):
-        parser.error("check input files, UTF-8 text, original inventory, source IDs and line numbers")
+        parser.error("check UTF-8 files, inventory, plan decisions, unique source IDs and line numbers")
+    if not args.plan:
+        if args.evidence:
+            print("No pre-draft plan. Checking only the supplied map and any original inventory.")
+        else:
+            print("Pooled claims only. No omission check.")
     if not args.baseline:
         print("Original CV coverage not checked. Use --map with --baseline for a full CV edit.")
     for number, kind, value in flags:
