@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.15.2-beta · Resume attribution checks · Chat Version 1.3.2
+
+- Shorten repeated instructions while keeping all five workflows and DA/1
+  compatibility. When condensing a resume, preserve the scope of each
+  person's work and distinguish a confirmed outcome from a planned action.
+- The optional local checker recognizes more ways to describe selecting
+  and booking venues in English, Simplified Chinese and Traditional Chinese.
+  It can flag an unclear switch from a colleague to the applicant for review.
+- Add regression tests for omitted subjects, completed work versus handoffs,
+  package contents and release links.
+
 ## v0.15.1-beta · Clear roles in resume bullets · Chat Version 1.3.1
 
 - Check changes of subject after editing and translation in English,

@@ -1,6 +1,6 @@
 # Dig and Apply 中文使用指南
 
-[English](README.md) · **简体中文**　|　[聊天版 · TXT](#chat-version) · [先看示例](#看看效果) · [安装方法](#安装和更新) · [下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.15.1-beta/dig-and-apply.zip)
+[English](README.md) · **简体中文**　|　[聊天版 · TXT](#chat-version) · [先看示例](#看看效果) · [安装方法](#安装和更新) · [下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.15.2-beta/dig-and-apply.zip)
 
 Dig and Apply 是一款 AI 求职助手，支持聊天版和 Skill 安装版。你可以从一句工作记录开始，也可以直接拿现有简历找岗位，或贴一份招聘要求改简历。
 
@@ -8,7 +8,7 @@ Dig and Apply 是一款 AI 求职助手，支持聊天版和 Skill 安装版。�
 
 ## Chat Version
 
-**[打开聊天版 1.3.1（TXT）](docs/Dig-and-Apply-Chat-v1.3.1.txt)**，点文件右上角的下载按钮（↓）。用 Gemini、ChatGPT 等能读取 TXT 附件的聊天工具，或 AI 打不开 GitHub 链接时，上传这一个文件就能用全部五个功能。想在支持安装 Skill 的工具里长期使用，可选 [ZIP 安装版](#安装和更新)。
+**[打开聊天版 1.3.2（TXT）](docs/Dig-and-Apply-Chat-v1.3.2.txt)**，点文件右上角的下载按钮（↓）。用 Gemini、ChatGPT 等能读取 TXT 附件的聊天工具，或 AI 打不开 GitHub 链接时，上传这一个文件就能用全部五个功能。想在支持安装 Skill 的工具里长期使用，可选 [ZIP 安装版](#安装和更新)。
 
 | 什么时候用 | 怎么做 |
 |---|---|
@@ -54,7 +54,7 @@ TXT 只包含使用说明和工作流程。个人资料请私下保存，别传�
 
 ## 安装和更新
 
-安装 Skill 时下载 **[dig-and-apply.zip](https://github.com/taomatoi/dig-and-apply/releases/download/v0.15.1-beta/dig-and-apply.zip)**，任选一种平台。请使用发布页里同名的安装包，GitHub 自动生成的 Source code 压缩包目录结构不同。安装前可以查看[技能说明](SKILL.md)和[核查脚本](scripts/check_claims.py)。
+安装 Skill 时下载 **[dig-and-apply.zip](https://github.com/taomatoi/dig-and-apply/releases/download/v0.15.2-beta/dig-and-apply.zip)**，任选一种平台。请使用发布页里同名的安装包，GitHub 自动生成的 Source code 压缩包目录结构不同。安装前可以查看[技能说明](SKILL.md)和[核查脚本](scripts/check_claims.py)。
 
 | 平台 | 怎么用 |
 |---|---|
