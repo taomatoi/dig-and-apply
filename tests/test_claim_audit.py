@@ -57,10 +57,18 @@ class ClaimAudit(unittest.TestCase):
     def test_other_project_cannot_supply_evidence(self):
         data = {"sources": {"A": BASE, "B": "Led weekly calls in 12 regions."},
                 "lines": {"2": ["A"]}}
-        flags = list(mapped("Experience\nLed weekly calls in 12 regions.", data))
-        self.assertEqual(len(flags), 3)
-        self.assertEqual({number for number, _, _ in flags}, {2})
-        self.assertFalse(list(mapped("Experience\n" + BASE, data)))
+        draft = "Experience\nLed weekly calls in 12 regions."
+        flags = list(mapped(draft, data))
+        self.assertEqual(len(flags), 5)
+        self.assertIn(("-", "check omitted additional evidence", "B"), flags)
+        self.assertIn((2, "check lost quantity or date", "A: 12 regional leads"), flags)
+        self.assertEqual({v for _, k, v in flags if k not in
+                          ("check omitted additional evidence", "check lost quantity or date")},
+                         {"Led", "12 regions", "weekly"})
+        # Only project A is relevant. B still cannot supply the claims on line 2.
+        plan = {"B": {"source": data["sources"]["B"], "omit": "Different project"}}
+        self.assertEqual(len(list(mapped(draft, data, plan=plan))), 4)
+        self.assertFalse(list(mapped("Experience\n" + BASE, data, plan=plan)))
 
     def test_missing_evidence_and_stale_mappings(self):
         for refs in [{}, {"1": []}, {"1": ["X"]}, {"1": ["blank"]}]:

@@ -108,7 +108,8 @@ class ChineseClaimTests(unittest.TestCase):
     def test_source_isolation_and_chinese_headings(self):
         data = {"sources":{"a":"录制入职视频", "b":"发布其他资料"}, "lines":{"2":["a"]}}
         flags = list(helpers["mapped_review"]("实习经历\n发布入职视频", data))
-        self.assertEqual(len(flags), 1)
+        self.assertEqual(len(flags), 2)
+        self.assertIn(("-", "check omitted additional evidence", "b"), flags)
         self.assertEqual(flags[0][0], 2)
         self.assertIn("release status", flags[0][1])
         self.assertTrue(list(helpers["mapped_review"]("工作經驗\n組織活動",
