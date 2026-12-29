@@ -232,13 +232,10 @@ recognizes some verbs and roles. A clear same-person sequence is fine.
 When attribution is uncertain, narrow the claim and keep the uncertainty
 outside the resume. Do the same after combining or translating bullets.
 
-For full drafts add `--edit` to the mapped command. Give each bullet a
-single text line with its marker for the editing pass. This checks for
-bullets over 60 non-space Chinese characters or 30 English words. With
-inventory story IDs it can flag three or more bullets for one event.
-With duty selections it can also flag a secondary story split across
-multiple bullets or using more total space than the strongest selected
-story. It compares individual long supporting bullets with direct ones too. These are prompts to review deliberate tradeoffs.
+For full drafts add `--edit` to the mapped command. Keep a marked bullet on
+one line. With story IDs and selected duties, review length, repetition and
+emphasis across the whole story. Without tools, use the editing criteria
+in `modules/resume-tailor/guide.md`. Review tradeoffs before changing a line.
 A second bullet can preserve essential attribution or a separate outcome.
 Do not change the original evidence or selection plan to silence an alert.
 Review meaning and layout manually even without flags. Formatting, similar
