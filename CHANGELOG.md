@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.15.1-beta · Clear roles in resume bullets · Chat Version 1.3.1
+
+- Check changes of subject after editing and translation in English,
+  Simplified Chinese and Traditional Chinese. Keep single-actor bullets concise.
+- Review ambiguous returns to the applicant in the local claim checker.
+  A prompt to review wording is separate from a conflicting attribution.
+- Existing DA/1 experience libraries remain compatible.
+
 ## v0.15.0-beta · Focused resumes · Chat Version 1.3
 
 - Give the strongest evidence room. Combine steps of one task and trim
