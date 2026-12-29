@@ -46,7 +46,6 @@ TERM = re.compile(r"(?<![a-zA-Z0-9_])[A-Z][a-zA-Z0-9]*(?:\.[a-zA-Z0-9]+)*[+#]*(?
 TOOLS = {"tableau", "excel", "python", "salesforce", "workday", "slack", "figma",
          "notion", "moodle", "canva", "zendesk", "jira", "asana", "hubspot"}
 # Moving from a draft to a public release needs explicit evidence.
-DRAFT = re.compile(r"\b(?:draft(?:ed|s|ing)?|unpublished|in progress|prototype[sd]?)\b", re.I)
 RELEASE = re.compile(r"\b(?:publish(?:ed|es|ing)?|launch(?:ed|es|ing)?|released)\b", re.I)
 NEGATED_RELEASE = re.compile(
     r"\b(?:never|not|yet to|plan(?:ned)? to)\s+(?:yet\s+)?(?:been\s+)?"
@@ -210,8 +209,8 @@ def review(resume, facts):
     frequencies = {key for key, _ in claim_terms(facts, FREQUENCY_PATTERNS)}
     known_numbers = {m.group() for value in known for m in re.finditer(VALUE, value)}
     zh_evidence = set(zh_markers(facts, evidence=True))
-    check_release = (bool(NEGATED_RELEASE.search(facts) or UNCERTAIN_RELEASE.search(facts)) or
-                     (bool(DRAFT.search(facts)) and not RELEASE.search(facts)))
+    check_release = (NEGATED_RELEASE.search(facts) or UNCERTAIN_RELEASE.search(facts)
+                     or not RELEASE.search(facts))
     for i, line in enumerate(resume.splitlines(), 1):
         line = re.sub(r"^(?:[•*]\s*|-\s+)", "", line.strip())
         if not line or normalize(line) in HEADINGS:
@@ -307,6 +306,91 @@ def nonempty(value):
     return isinstance(value, str) and bool(value.strip())
 
 
+# A library is indexed before reading the job. These are factual roles,
+# never search labels or a license to claim a competency.
+KINDS = {"action", "method", "deliverable", "adoption", "outcome", "context",
+         "collaborator", "purpose", "title", "scope"}
+VAGUE = {"", "-", "n/a", "na", "none", "other", "skip", "omit", "not needed",
+         "irrelevant", "not relevant", "unrelated", "无", "略", "其他", "不需要",
+         "不相关", "不適用", "不适用", "暂无", "无关", "不採用", "不采用", "tbd"}
+
+
+def specific(value):
+    return nonempty(value) and normalize(value).strip(" .。!！") not in VAGUE
+
+
+def text_list(value):
+    return isinstance(value, list) and all(nonempty(x) for x in value)
+
+
+def inventory_review(inventory, extras, plan, original):
+    """Compare the frozen, job-independent source list to the per-job plan."""
+    for key, row in inventory.items():
+        if (not nonempty(key) or not isinstance(row, dict)
+                or set(row) - {"source", "story", "kind", "tags"}
+                or not text_list(row.get("tags", []))
+                or not nonempty(row.get("source")) or not nonempty(row.get("story"))
+                or row.get("kind") not in KINDS or key in original):
+            raise ValueError("invalid or colliding inventory record")
+        if key not in plan:
+            yield "-", "missing selection decision", key
+        if key in extras and extras[key] != row["source"]:
+            yield "-", "changed inventory source", key
+    if inventory and plan and all("omit" in item for item in plan.values()):
+        yield "-", "review exclusion of all additional facts", "compare strongest alternatives"
+    for key in sorted(extras.keys() - inventory.keys()):
+        yield "-", "unlisted extra source", key
+
+
+def duty_review(role, mapping, sources, citations, plan, inventory):
+    """Check decisions, never derive suitability from a count of keywords."""
+    duties = role.get("duties")
+    if not nonempty(role.get("job")) or not isinstance(duties, list) or not duties:
+        raise ValueError("expected a job and ordered duties")
+    if mapping.get("job") != role["job"]:
+        yield "-", "wrong or missing job in line map", role["job"]
+    seen, first_lines = set(), []
+    for duty in duties:
+        if not isinstance(duty, dict) or not nonempty(duty.get("task")):
+            raise ValueError("missing duty")
+        task = duty["task"]
+        if normalize(task) in seen:
+            raise ValueError("repeated duty")
+        seen.add(normalize(task))
+        candidates, selected = duty.get("candidates"), duty.get("selected")
+        for ids in (candidates, selected):
+            if not text_list(ids) or len(ids) != len(set(ids)):
+                raise ValueError("invalid duty IDs")
+        if any(k not in sources and k not in inventory for k in candidates) or not set(selected) <= set(candidates):
+            raise ValueError("unknown or unreviewed choice")
+        # Compare hints with all indexed records. An alert invites comparison
+        # only. Never treat tags, keyword overlap or the job as evidence.
+        hints = duty.get("hints", [])
+        if not text_list(hints):
+            raise ValueError("expected a list of search phrases")
+        for key in sorted(sources.keys() | inventory.keys()):
+            source = inventory[key]["source"] if key in inventory else sources[key]
+            tags = inventory.get(key, {}).get("tags", [])
+            if key not in candidates and any(
+                    contains_detail(field, hint) for field in [source, *tags] for hint in hints):
+                yield "-", "review overlooked candidate", f"{task} / {key}"
+        if not selected:
+            if not specific(duty.get("gap")):
+                yield "-", "unexplained duty gap", task
+            elif candidates:
+                yield "-", "review skipped candidates for duty", task
+        locations = []
+        for key in selected:
+            if "omit" in plan.get(key, {}) or key not in citations:
+                yield "-", "selected evidence missing for duty", f"{task} / {key}"
+            else:
+                locations.extend(citations[key])
+        if locations:
+            first_lines.append((min(locations), task))
+    if first_lines and min(n for n, _ in first_lines) < first_lines[0][0]:
+        yield first_lines[0][0], "review visibility of primary duty", first_lines[0][1]
+
+
 def plan_sources(plan):
     """Private, per-job decisions made before drafting. Keep them independent of line IDs."""
     if not isinstance(plan, dict) or not plan:
@@ -317,7 +401,8 @@ def plan_sources(plan):
         if set(item) == {"source", "omit"} and nonempty(item["omit"]):
             continue
         if (set(item) != {"source", "keep"} or not isinstance(item["keep"], list)
-                or not item["keep"] or not all(nonempty(x) for x in item["keep"])):
+                or not item["keep"] or not all(nonempty(x) or (x and text_list(x))
+                                               for x in item["keep"])):
             raise ValueError("provide details to keep or a reason to omit")
     return {key: item["source"] for key, item in plan.items()}
 
@@ -346,15 +431,60 @@ def library_review(extras, plan, lines, citations):
             continue
         targets = [lines[i-1] for i in used]
         for phrase in decision.get("keep", []):
-            if not any(contains_detail(line, phrase) for line in targets):
-                yield used[0], "check lost detail", f"{key}: {phrase}"
+            options = phrase if isinstance(phrase, list) else [phrase]
+            if not any(contains_detail(line, option) for option in options for line in targets):
+                yield used[0], "check lost detail", f"{key}: {' / '.join(options)}"
         values = {normalize(v) for line in targets for v in quantities(line)}
         for value in dict.fromkeys(quantities(source)):
             if normalize(value) not in values:
                 yield used[0], "check lost quantity or date", f"{key}: {value}"
 
 
-def mapped_review(resume, mapping, baseline=None, plan=None):
+# Narrow review cues only. A reviewer still compares the original sentences.
+USES = re.compile(r"\b(?:used|uses|adopted|adopts|relied on|implemented)\b|使用|采用|採用|用来|用來|沿用", re.I)
+TRAINED = re.compile(r"\b(?:trained|instructed|coached|taught)\b|(?:^|并|並|，|、)(?:亲自|親自)?(?:授课|授課|讲授|講授)", re.I)
+IMPACT = re.compile(r"\b(?:reduc(?:ed|ing)|increas(?:ed|ing)|improv(?:ed|ing)|saved|boosted|cut(?:ting)?|shortened)\b", re.I)
+RANK = re.compile(r"\b(?:senior|director|manager|principal|head of|chief)\b|高级|高級|总监|總監|经理|經理", re.I)
+JUNIOR = re.compile(r"\b(?:intern|trainee|assistant|volunteer)\b|实习|實習|志愿者|義工", re.I)
+
+
+def relationship_review(line, cited, sources, inventory, original_groups):
+    records = [inventory[k] for k in cited if k in inventory]
+    stories = {r["story"] for r in records} | {original_groups[k] for k in cited if k in original_groups}
+    if len(stories) > 1:
+        yield "review cross-story merge", ", ".join(sorted(stories))
+    kinds = {r["kind"] for r in records}
+    excerpts = [sources[k] for k in cited]
+    text = " ".join(excerpts)
+    for tag in sorted({tag for row in records for tag in row.get("tags", [])}):
+        if contains_detail(line, tag) and not contains_detail(text, tag):
+            yield "verify search label against the actual facts", tag
+    if ("adoption" in kinds and (not USES.search(line)
+            or re.search(r"\b(?:never|not|didn't) (?:use|adopt)\b|(?:尚未|未|没有|沒有)(?:采用|使用|採用)", line, re.I))):
+        yield "verify actual use versus purpose", "check who used the deliverable"
+    if "purpose" in kinds and "outcome" not in kinds and IMPACT.search(line):
+        yield "check purpose versus result", "verify measured effect"
+    elif IMPACT.search(line) and not IMPACT.search(text):
+        yield "check new effect", "verify outcome and attribution"
+    if TRAINED.search(line) and (not TRAINED.search(text) or
+            (kinds & {"adoption", "collaborator"} and
+             not any(TRAINED.search(r["source"]) and r["kind"] == "action" for r in records)
+             and normalize(line) != normalize(text))):
+        yield "check trainer versus author", "verify who delivered training"
+    if (JUNIOR.search(text) and RANK.search(line) and not RANK.search(text)
+            and not JUNIOR.search(line)):
+        yield "check changed seniority", "preserve the official role"
+    if ("title" in kinds and not any(normalize(r["source"]) in normalize(line)
+                                    for r in records if r["kind"] == "title")):
+        yield "verify official title", "compare with approved wording"
+    # Pooled counts can look correct even when swapped between two activities.
+    numbered = [s for s in excerpts if any(quantities(s))]
+    if len(numbered) > 1 and not all(normalize(s).rstrip(" .。") in normalize(line)
+                                     for s in numbered):
+        yield "verify each number against its action", ", ".join(cited)
+
+
+def mapped_review(resume, mapping, baseline=None, plan=None, inventory=None, role=None):
     """Check claims and reverse coverage of the CV and additional facts separately."""
     sources, refs = mapping["sources"], mapping["lines"]
     if not isinstance(sources, dict) or not isinstance(refs, dict):
@@ -370,7 +500,13 @@ def mapped_review(resume, mapping, baseline=None, plan=None):
     extras = {key: s for key, s in sources.items() if key not in original}
     if any(not nonempty(k) or not isinstance(v, str) for k, v in extras.items()):
         raise ValueError("invalid additional source")
-    citations = {}
+    if inventory is not None:
+        yield from inventory_review(inventory, extras, plan or {}, original)
+    original_groups = {k: group for group, entries in (baseline or {}).items() for k in entries}
+    for key, item in (plan or {}).items():
+        if "omit" in item and not specific(item["omit"]):
+            yield "-", "unexplained omission", key
+    citations, seen = {}, {}
     lines = resume.splitlines()
     if not any(line.strip() for line in lines):
         raise ValueError("empty resume")
@@ -388,13 +524,21 @@ def mapped_review(resume, mapping, baseline=None, plan=None):
                    and sources[k].strip() for k in cited):
             yield i, "missing evidence", "unknown or empty source"
             continue
-        for key in set(cited):
+        clean = normalize(re.sub(r"^\s*(?:[-•*]\s*)?", "", line)).rstrip(" .。")
+        if clean in seen and len(clean) >= 12:
+            yield i, "check repeated claim", f"also line {seen[clean]}"
+        seen[clean] = i
+        for key in dict.fromkeys(cited):
             citations.setdefault(key, []).append(i)
+        for kind, detail in relationship_review(line, cited, sources, inventory or {}, original_groups):
+            yield i, kind, detail
         for _, kind, detail in review(line, "\n".join(sources[k] for k in cited)):
             yield i, kind, detail
     if baseline is not None:
         yield from coverage_review(baseline, lines, citations)
     yield from library_review(extras, plan or {}, lines, citations)
+    if role is not None:
+        yield from duty_review(role, mapping, sources, citations, plan or {}, inventory or {})
 
 
 def rendered_content(text):
@@ -417,12 +561,18 @@ def main():
                         help="Original CV inventory JSON grouped by role. Use with --map for full CV edits.")
     parser.add_argument("--plan", type=Path,
                         help="Per-job interview and library decisions made before drafting. Use with --map.")
+    parser.add_argument("--inventory", type=Path,
+                        help="Job-independent confirmed facts outside the CV. Use with --map and --plan.")
+    parser.add_argument("--role", type=Path,
+                        help="Job ID, ordered duties and matching candidates. Use with --map.")
     parser.add_argument("--rendered-text", type=Path,
                         help="Compare the checked draft with text extracted from the final PDF.")
     parser.add_argument("--strict", action="store_true", help="Exit 1 if any flags need review.")
     args = parser.parse_args()
-    if (args.baseline or args.plan) and not args.evidence:
-        parser.error("--baseline and --plan require --map")
+    if (args.baseline or args.plan or args.role or args.inventory) and not args.evidence:
+        parser.error("structured checks require --map")
+    if args.inventory and not args.plan:
+        parser.error("--inventory requires --plan")
     if bool(args.evidence) == bool(args.confirmed_sources):
         parser.error("provide either --map or one or more confirmed source files")
     try:
@@ -433,7 +583,9 @@ def main():
             mapping = read_json(args.evidence)
             baseline = read_json(args.baseline) if args.baseline else None
             plan = read_json(args.plan) if args.plan else None
-            flags = list(mapped_review(text, mapping, baseline, plan))
+            inventory = read_json(args.inventory) if args.inventory else None
+            role = read_json(args.role) if args.role else None
+            flags = list(mapped_review(text, mapping, baseline, plan, inventory, role))
         else:
             facts = "\n".join(p.read_text(encoding="utf-8-sig") for p in args.confirmed_sources)
             if not facts.strip():
@@ -444,7 +596,11 @@ def main():
             if not rendered.strip() or rendered_content(text) != rendered_content(rendered):
                 flags.append(("-", "PDF text mismatch", "compare extracted text with the checked draft"))
     except (OSError, ValueError, TypeError, KeyError):
-        parser.error("check UTF-8 files, inventory, plan decisions, unique source IDs and line numbers")
+        parser.error("check UTF-8 files, inventory, role, plan decisions, unique source IDs and line numbers")
+    if args.plan and not args.inventory:
+        print("No independent inventory. Facts absent from both the plan and map cannot be detected.")
+    if args.evidence and not args.role:
+        print("No job criteria supplied. Job alignment was not checked.")
     if not args.plan:
         if args.evidence:
             print("No pre-draft plan. Checking only the supplied map and any original inventory.")
