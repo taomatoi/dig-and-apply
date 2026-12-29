@@ -207,12 +207,14 @@ def zh_markers(text, *, evidence=False):
 # Unknown phrasing still requires a person to check the original.
 ACTION_CUES = {
     "flag": r"\b(?:flagged|marked|identified)\b|标记|標記|标出|標出|筛出|篩出",
-    "check": r"\b(?:verified|checked|reviewed|validated)\b|核对|核對|核查|核实|核實|复核|覆核",
+    "check": r"\b(?:verified|checked|reviewed|validated|confirmed)\b|确认|確認|核对|核對|核查|核实|核實|复核|覆核|审阅|審閱",
     "merge": r"\b(?:merged|deduplicated|consolidated)\b|合并|合併|归并|歸併",
     "reproduce": r"\b(?:reproduced|replicated|recreated)\b|复现|復現|重现|重現",
     "repair": r"\b(?:fixed|repaired|resolved|patched)\b|修复|修復|修好|修正|解决|解決",
-    "choose": r"\b(?:chose|chosen|selected|picked|secured)\b|选定|選定|选择|選擇|挑选|挑選|敲定",
-    "notify": r"\b(?:notified|informed|called|contacted)\b|通知|联络|聯絡|联系|聯繫|致电|致電",
+    "choose": r"\b(?:chose|chosen|selected|picked|secured|decided on)\b|选定|選定|选择|選擇|挑选|挑選|敲定",
+    "send": r"\b(?:sent|emailed|distributed)\b|发送|發送|寄给|寄給|发给|發給",
+    "update": r"\b(?:updated|revised)\b|更新|修改",
+    "notify": r"\b(?:notified|informed|called|contacted)\b|通知|联络|聯絡|联系|聯繫|致电|致電|打电话|打電話|用电话|用電話",
     "create": r"\b(?:created|designed|developed|wrote|built|authored)\b|设计|設計|製作|制作|撰写|撰寫|编写|編寫",
     "use": r"\b(?:used|adopted)\b|使用|采用|採用|采纳|採納",
     "teach": r"\b(?:taught|trained|instructed|coached|facilitated)\b|授课|授課|讲授|講授|主讲|主講",
@@ -223,7 +225,7 @@ ACTOR_CUES = {
     "self": r"\bI\b|我(?!们|們|的)|本人",
     "manager": r"\b(?:supervisors?|managers?|directors?|team leads?|team leaders?|boss)\b|主管|经理|經理|组长|組長|上司|馆长|館長",
     "technical_staff": r"\b(?:engineers?|engineering(?: team)?|technical (?:staff|team|support)|technicians?|developers?)\b|工程师|工程師|技术(?:人员|同事|团队)|技術(?:人員|同事|團隊)",
-    "instructor": r"\b(?:instructors?|trainers?|teachers?|facilitators?)\b|老师|老師|讲师|講師|导师|導師",
+    "instructor": r"\b(?:instructors?|trainers?|teachers?|facilitators?)\b|老师|老師|教师|教師|讲师|講師|导师|導師",
     "team": r"\b(?:colleagues?|coworkers?|co-workers?|teammates?|we|our team)\b|同事|团队|團隊|我们|我們",
 }
 ACTION_RE = re.compile("|".join(f"(?P<{k}>{v})" for k, v in ACTION_CUES.items()), re.I)
@@ -234,10 +236,10 @@ NEGATIVE_ACTION = re.compile(
     r"|(?:不曾|未|没|沒有|没有|并非|並非|不是|并未|並未)(?:由我|由本人|我|亲自|親自|负责|負責|独立|獨立|曾|能|经|經)*$", re.I)
 
 
-def action_pairs(text):
-    """Yield likely (action, actor) pairs, including implied resume subjects."""
+def action_mentions(text):
+    """Yield (action, likely actor, possible previous subject) per predicate."""
     for clause in CLAUSE_END.split(text):
-        owner, last = "self", 0
+        owner, last, previous = "self", 0, None
         for verb in ACTION_RE.finditer(clause):
             prefix = clause[last:verb.start()]
             last = verb.end()
@@ -248,6 +250,12 @@ def action_pairs(text):
             # those colleagues the people who made the correction.
             part = re.sub(r"(?:按|根据|根據|依照|依據|依据)[^，,。]{0,30}(?:意见|意見|反馈|反饋|建议|建議|描述)", "", part)
             subjects = list(ACTOR_RE.finditer(part))
+            # A comma can start a new resume clause, but it cannot tell the
+            # reader that the speaker took over from the named collaborator.
+            carry = None
+            if (not subjects and previous and previous != "self"
+                    and re.search(r"[,，]|[后後]|\bthen\b", prefix, re.I)):
+                carry = previous
             if subjects:
                 owner = subjects[-1].lastgroup.replace("_", " ")
             elif re.search(r"[,，]", prefix):
@@ -260,6 +268,12 @@ def action_pairs(text):
                 continue
             if re.match(r"的(?:流程|方法|权限|權限)|前|与否|與否|申请|申請|情况|情況|人员|人員", tail):
                 continue
+            # “收到換場通知” names a notice, not a second act of calling.
+            if verb.group() == "通知" and (
+                    part.endswith(("的", "换场", "換場", "变更", "變更", "邮件", "電郵"))
+                    or re.search(r"(?:收到|接到|发出|發出|发送|發送|寄出)[^，,]{0,15}$",
+                                 clause[:verb.start()])):
+                continue
             # In Chinese “使用 Excel” identifies the method, not an adopter.
             if verb.lastgroup == "use" and re.match(
                     r"\s*(?:Excel|Google|Canva|PowerPoint|SQL|Python|Word|Sheets|Slides|Figma|Tableau)\b", tail, re.I):
@@ -268,18 +282,30 @@ def action_pairs(text):
             if re.search(r"(?:交由|交给|交給|转交|轉交|提交给|提交給|送交)[^，,]{1,12}$", part):
                 continue
             if agent:
-                yield verb.lastgroup, agent.lastgroup.replace("_", " ")
+                previous = agent.lastgroup.replace("_", " ")
+                yield verb.lastgroup, previous, None
             elif not re.search(r"\b(?:was|were|been|is|are)\s*$", part, re.I):
-                yield verb.lastgroup, owner
+                previous = owner
+                yield verb.lastgroup, owner, carry
+
+
+def action_pairs(text):
+    for action, actor, _ in action_mentions(text):
+        yield action, actor
 
 
 def attribution_review(line, evidence):
     expected = {}
     for action, actor in action_pairs(evidence):
         expected.setdefault(action, set()).add(actor)
-    for action, actor in dict.fromkeys(action_pairs(line)):
+    for action, actor, carry in dict.fromkeys(action_mentions(line)):
         owners = expected.get(action, set())
-        if owners and actor not in owners:
+        # A continuation by the same colleague can be correct. Flag a
+        # plausible return to the applicant as ambiguity, not as proof
+        # that the draft has reversed the two people's responsibilities.
+        if carry and ("self" in owners or not owners):
+            yield "review omitted subject", f"{action}: clarify who acted after {carry}"
+        elif owners and actor not in owners and carry not in owners:
             yield "check actor for action", f"{action}: {actor} vs {', '.join(sorted(owners))}"
 
 
