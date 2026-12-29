@@ -202,6 +202,138 @@ def zh_markers(text, *, evidence=False):
     return found
 
 
+# A deliberately small bilingual vocabulary. Match action families across
+# translations, and attribute each predicate separately within the cited line.
+# Unknown phrasing still requires a person to check the original.
+ACTION_CUES = {
+    "flag": r"\b(?:flagged|marked|identified)\b|标记|標記|标出|標出|筛出|篩出",
+    "check": r"\b(?:verified|checked|reviewed|validated)\b|核对|核對|核查|核实|核實|复核|覆核",
+    "merge": r"\b(?:merged|deduplicated|consolidated)\b|合并|合併|归并|歸併",
+    "reproduce": r"\b(?:reproduced|replicated|recreated)\b|复现|復現|重现|重現",
+    "repair": r"\b(?:fixed|repaired|resolved|patched)\b|修复|修復|修好|修正|解决|解決",
+    "choose": r"\b(?:chose|chosen|selected|picked|secured)\b|选定|選定|选择|選擇|挑选|挑選|敲定",
+    "notify": r"\b(?:notified|informed|called|contacted)\b|通知|联络|聯絡|联系|聯繫|致电|致電",
+    "create": r"\b(?:created|designed|developed|wrote|built|authored)\b|设计|設計|製作|制作|撰写|撰寫|编写|編寫",
+    "use": r"\b(?:used|adopted)\b|使用|采用|採用|采纳|採納",
+    "teach": r"\b(?:taught|trained|instructed|coached|facilitated)\b|授课|授課|讲授|講授|主讲|主講",
+    "approve": r"\b(?:approved|authorized|signed off)\b|审批|審批|批准|核准",
+    "release": r"\b(?:released|published|launched)\b|发布|發佈|發布|上线|上線",
+}
+ACTOR_CUES = {
+    "self": r"\bI\b|我(?!们|們|的)|本人",
+    "manager": r"\b(?:supervisors?|managers?|directors?|team leads?|team leaders?|boss)\b|主管|经理|經理|组长|組長|上司|馆长|館長",
+    "technical_staff": r"\b(?:engineers?|engineering(?: team)?|technical (?:staff|team|support)|technicians?|developers?)\b|工程师|工程師|技术(?:人员|同事|团队)|技術(?:人員|同事|團隊)",
+    "instructor": r"\b(?:instructors?|trainers?|teachers?|facilitators?)\b|老师|老師|讲师|講師|导师|導師",
+    "team": r"\b(?:colleagues?|coworkers?|co-workers?|teammates?|we|our team)\b|同事|团队|團隊|我们|我們",
+}
+ACTION_RE = re.compile("|".join(f"(?P<{k}>{v})" for k, v in ACTION_CUES.items()), re.I)
+ACTOR_RE = re.compile("|".join(f"(?P<{k}>{v})" for k, v in ACTOR_CUES.items()), re.I)
+CLAUSE_END = re.compile(r"[。！？；;!?\n]|(?<!\d)\.(?!\d)")
+NEGATIVE_ACTION = re.compile(
+    r"\b(?:not|never|didn't|did not|wasn't|was not|hasn't|hadn't)(?:\s+\w+){0,2}\s*$"
+    r"|(?:不曾|未|没|沒有|没有|并非|並非|不是|并未|並未)(?:由我|由本人|我|亲自|親自|负责|負責|独立|獨立|曾|能|经|經)*$", re.I)
+
+
+def action_pairs(text):
+    """Yield likely (action, actor) pairs, including implied resume subjects."""
+    for clause in CLAUSE_END.split(text):
+        owner, last = "self", 0
+        for verb in ACTION_RE.finditer(clause):
+            prefix = clause[last:verb.start()]
+            last = verb.end()
+            # The subject of a coordinated verb can carry over. A new explicit
+            # subject takes priority. Ignore object nouns before a conjunction.
+            part = re.split(r"[,，]|\band\b|然后|然後|随后|隨後|并且|並且", prefix, flags=re.I)[-1]
+            # “Based on colleagues' feedback, I corrected…” does not make
+            # those colleagues the people who made the correction.
+            part = re.sub(r"(?:按|根据|根據|依照|依據|依据)[^，,。]{0,30}(?:意见|意見|反馈|反饋|建议|建議|描述)", "", part)
+            subjects = list(ACTOR_RE.finditer(part))
+            if subjects:
+                owner = subjects[-1].lastgroup.replace("_", " ")
+            elif re.search(r"[,，]", prefix):
+                owner = "self"
+            tail = clause[verb.end():verb.end()+50]
+            by = re.match(r"\s+by\s+(?:(?:my|the|our|two|\d+|bilingual|project|program)\s+){0,4}", tail, re.I)
+            agent = ACTOR_RE.match(tail, by.end()) if by else None
+            if NEGATIVE_ACTION.search(part) or ZH_UNCERTAIN.search(part) or re.search(
+                    r"(?:协助|協助|配合|参与|參與|帮忙|幫忙|待|拟|擬|计划|計劃|用于|用於|旨在|尚未|预期|預期)[^，,]{0,9}$", part):
+                continue
+            if re.match(r"的(?:流程|方法|权限|權限)|前|与否|與否|申请|申請|情况|情況|人员|人員", tail):
+                continue
+            # In Chinese “使用 Excel” identifies the method, not an adopter.
+            if verb.lastgroup == "use" and re.match(
+                    r"\s*(?:Excel|Google|Canva|PowerPoint|SQL|Python|Word|Sheets|Slides|Figma|Tableau)\b", tail, re.I):
+                continue
+            # “... for the manager to merge” leaves execution open.
+            if re.search(r"(?:交由|交给|交給|转交|轉交|提交给|提交給|送交)[^，,]{1,12}$", part):
+                continue
+            if agent:
+                yield verb.lastgroup, agent.lastgroup.replace("_", " ")
+            elif not re.search(r"\b(?:was|were|been|is|are)\s*$", part, re.I):
+                yield verb.lastgroup, owner
+
+
+def attribution_review(line, evidence):
+    expected = {}
+    for action, actor in action_pairs(evidence):
+        expected.setdefault(action, set()).add(actor)
+    for action, actor in dict.fromkeys(action_pairs(line)):
+        owners = expected.get(action, set())
+        if owners and actor not in owners:
+            yield "check actor for action", f"{action}: {actor} vs {', '.join(sorted(owners))}"
+
+
+# Editing cues are separate from factual errors. Leave the original text and
+# evidence decisions untouched, including legitimate exceptions to length.
+BULLET = re.compile(r"^\s*(?:[-*•●▪‧]|\d+[.)、])\s*(.+)$")
+
+
+def editing_review(resume, mapping, inventory=None, role=None):
+    """Check physical bullet lines. Never estimate rendered page length."""
+    stories, sizes = {}, []
+    chosen = {key for duty in (role or {}).get("duties", []) for key in duty["selected"]}
+    bank = inventory or {}
+    for n, line in enumerate(resume.splitlines(), 1):
+        bullet = BULLET.match(line)
+        if not bullet:
+            continue
+        content = bullet[1]
+        chinese = re.search(HAN, content)
+        size = (len(re.sub(r"\s+", "", content)) if chinese else
+                len(re.findall(r"\b\w+(?:[.,'’@-]\w+)*\b", content)))
+        limit, unit = (60, "characters") if chinese else (30, "words")
+        if size > limit:
+            yield n, "review long bullet", f"{size} {unit}"
+        ids = mapping["lines"].get(str(n), [])
+        for story in sorted({bank[key]["story"] for key in ids if key in bank}):
+            stories.setdefault(story, []).append(n)
+        if ids and chosen:
+            sizes.append((size / limit, n, bool(chosen.intersection(ids))))
+    for story, locations in stories.items():
+        if len(locations) > 2:
+            yield locations[2], "review related steps for merging", f"{story}: lines {locations}"
+    # A long secondary example may hide behind several short bullets.
+    # A story selected for any core duty is relevant as a whole.
+    direct_stories = {bank[key]["story"] for key in chosen if key in bank}
+    if direct_stories:
+        weights = {n: size for size, n, _ in sizes}
+        totals = {story: sum(weights.get(n, 0) for n in locations)
+                  for story, locations in stories.items()}
+        strongest = max((totals.get(story, 0) for story in direct_stories), default=0)
+        for story, locations in stories.items():
+            if story in direct_stories or len(locations) < 2:
+                continue
+            if strongest and totals[story] > strongest:
+                yield locations[0], "review total space for secondary story", story
+            elif len(locations) == 2:
+                yield locations[0], "review split secondary story", story
+    primary = [size for size, _, direct in sizes if direct]
+    if primary:
+        for size, n, direct in sizes:
+            if not direct and size > max(0.5, max(primary)):
+                yield n, "review space for secondary evidence", "longer than every selected duty bullet"
+
+
 def review(resume, facts):
     known = {normalize(value) for value in quantities(facts)}
     library = normalize(facts)
@@ -215,6 +347,8 @@ def review(resume, facts):
         line = re.sub(r"^(?:[•*]\s*|-\s+)", "", line.strip())
         if not line or normalize(line) in HEADINGS:
             continue
+        for kind, detail in attribution_review(line, facts):
+            yield i, kind, detail
         for key, wording in claim_terms(line, STRONG_PATTERNS, ownership=True):
             if key not in roles:
                 yield i, "check personal responsibility", wording
@@ -567,10 +701,14 @@ def main():
                         help="Job ID, ordered duties and matching candidates. Use with --map.")
     parser.add_argument("--rendered-text", type=Path,
                         help="Compare the checked draft with text extracted from the final PDF.")
+    parser.add_argument("--edit", action="store_true",
+                        help="Review compactness and job emphasis in mapped bullet lines.")
     parser.add_argument("--strict", action="store_true", help="Exit 1 if any flags need review.")
     args = parser.parse_args()
     if (args.baseline or args.plan or args.role or args.inventory) and not args.evidence:
         parser.error("structured checks require --map")
+    if args.edit and not args.evidence:
+        parser.error("--edit requires --map")
     if args.inventory and not args.plan:
         parser.error("--inventory requires --plan")
     if bool(args.evidence) == bool(args.confirmed_sources):
@@ -586,6 +724,8 @@ def main():
             inventory = read_json(args.inventory) if args.inventory else None
             role = read_json(args.role) if args.role else None
             flags = list(mapped_review(text, mapping, baseline, plan, inventory, role))
+            if args.edit:
+                flags.extend(editing_review(text, mapping, inventory, role))
         else:
             facts = "\n".join(p.read_text(encoding="utf-8-sig") for p in args.confirmed_sources)
             if not facts.strip():
