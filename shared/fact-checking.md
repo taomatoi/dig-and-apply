@@ -43,29 +43,70 @@ comparison directly in chat. Do not require the user to prepare files.
   Do not change the plan to match a draft. Rebuild it for a different job,
   a correction or a changed constraint. Leave the private library intact.
 
-Fictional plan for onboarding, with separate checks for creation and use:
+### Private files for a full draft
+
+Create these working files yourself when permitted. Read the actual sources
+first. With no tools use the same steps privately in chat. Fictional example:
+
+1. Before filtering for any job, inventory all authorized, confirmed facts
+   beyond the original CV in `inventory.json`. Reconcile every entry ID and
+   its separate facts with the visible source records. Do not derive this
+   file from the shortlist or draft. Reuse it across jobs. Exclude private,
+   superseded and forbidden facts and preserve constraints separately.
+   Use a stable story ID per event, matching a baseline group ID if it is
+   the same event. Reconcile changes before restarting a batch. Valid kinds
+   are `action`, `method`, `deliverable`, `adoption`, `outcome`, `context`,
+   `collaborator`, `purpose`, `title` and `scope`. Tags are optional search aids.
 
 ```json
 {
-  "E1.a": {"source":"Created 16 onboarding guides with annotated screenshots.", "keep":["16","annotated screenshots"]},
-  "E1.b": {"source":"Two team leads used the guides to train new hires.", "keep":["two team leads","train new hires"]},
-  "E2": {"source":"Booked a venue for a staff party.", "omit":"Event logistics are unrelated to the onboarding role."}
+  "E1.a":{"story":"E1","kind":"deliverable","source":"Created 16 onboarding guides with annotated screenshots.","tags":["job aids"]},
+  "E1.b":{"story":"E1","kind":"adoption","source":"Two team leads used the guides to train new hires."},
+  "E2":{"story":"E2","kind":"action","source":"Booked a venue for a staff party."}
 }
 ```
 
-A merged line such as “Created 16 onboarding guides with annotated screenshots
-that two team leads used to train new hires.” cites both IDs in `evidence.json`:
+2. For a target posting use `role.json`. Identify the job and order duties by
+   importance. Give each distinct duty concrete search hints, candidates
+   considered and selected IDs from the original and inventory together.
+   If no evidence supports a duty use an empty selection and a specific
+   `gap`. Hints surface overlooked candidates, never establish a qualification.
 
 ```json
-{"sources":{},"lines":{"1":["E1.a","E1.b"]}}
+{"job":"J7","duties":[{"task":"Develop new-hire resources","hints":["job aids","guides"],"candidates":["E1.a","E1.b"],"selected":["E1.a","E1.b"]}]}
 ```
 
-The checker loads excerpts directly from the plan. Keep this same plan for
-each revision and final format. With an original CV add `--baseline original.json`.
+3. In `plan.json` account for every inventory ID, preserving source text.
+   Multiple phrases in `keep` are all required. A nested list allows equivalent
+   wording for one idea. Never use an alternative that changes meaning.
+   Check exclusions even when the checker accepts the reason.
+
+```json
+{
+  "E1.a":{"source":"Created 16 onboarding guides with annotated screenshots.","keep":["16","annotated screenshots"]},
+  "E1.b":{"source":"Two team leads used the guides to train new hires.","keep":["two team leads",["train new hires","onboard new hires"]]},
+  "E2":{"source":"Booked a venue for a staff party.","omit":"Event logistics do not support the onboarding duty."}
+}
+```
+
+4. The merged line “Created 16 onboarding guides with annotated screenshots
+   that two team leads used to train new hires.” cites both facts in
+   `evidence.json`. Match the job ID. Never cite tags, duties or generated text.
+
+```json
+{"job":"J7","sources":{},"lines":{"1":["E1.a","E1.b"]}}
+```
 
 ```sh
-python3 -I scripts/check_claims.py draft.txt --map evidence.json --plan plan.json --strict
+python3 -I scripts/check_claims.py draft.txt --map evidence.json --inventory inventory.json --plan plan.json --role role.json --strict
 ```
+
+Add `--baseline original.json` for an existing CV. Without additional facts
+omit the inventory and plan together. Without a target JD omit the role
+and make no claims about fit. Reuse these inputs after every change and
+for each final export, updating the line references. Check cross-story
+merges, changed wording and goal/result alerts in context. An inventory
+cannot detect records missing from itself. Describe any source limits.
 
 Review uncited facts, excluded facts cited in error, lost numbers and missing
 phrases on the cited lines. Check each merged or translated detail against
@@ -120,7 +161,8 @@ checked for omissions. Keep only in-scope excerpts for isolated edits.
 python3 -I scripts/check_claims.py draft.txt --map evidence.json --baseline original.json --strict
 ```
 
-Repeat with `--rendered-text extracted.txt` for PDF delivery. The checker flags
+For a targeted edit also pass the role and matching job ID. Add the inventory
+and plan for additional facts. Repeat with `--rendered-text extracted.txt` for PDF delivery. The checker flags
 uncited groups or items, lost recognized quantities or dates and groups losing
 over 30% of non-whitespace characters. This last threshold only triggers review.
 The length check skips pairs where only one side contains Han characters.
@@ -209,7 +251,7 @@ Example for a new resume from an interview:
 
 ```sh
 pdftotext resume.pdf extracted.txt
-python3 -I scripts/check_claims.py draft.txt --map evidence.json --plan plan.json --rendered-text extracted.txt --strict
+python3 -I scripts/check_claims.py draft.txt --map evidence.json --plan plan.json --inventory inventory.json --role role.json --rendered-text extracted.txt --strict
 ```
 
 Inspect any text or reading-order differences, including extraction artifacts.

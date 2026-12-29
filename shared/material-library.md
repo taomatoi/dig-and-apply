@@ -22,15 +22,29 @@ the resume plan. Never remove facts from the library to fit a job.
 ## Material library entry (one per experience)
 
 ```
-## <Organization> — <Role> (<start> – <end>, <location or remote>)
-Scope: <one or two sentences: what the job was, who it served, how big>
-Stories:
-- <Situation/Task> → <what they did, how, tools> → <result or proxy, as they said it>
-Numbers confirmed: <list, with the user's exact wording>
-Tools actually used: <list>
-TO FILL: <open questions to come back to>
-Source: <interview date / material it came from>
+## <stable ID> | <organization or project> | <official role, dates, setting>
+Context: <audience, problem or task>
+Story <ID> (repeat for each distinct event)
+- My action and method: <personal work, tools and scope, exact units>
+- Collaborators: <who did what, use roles instead of private names>
+- Deliverable and status: <draft, delivered, released>
+- Actual use: <who used which output and how>
+- Observed outcome: <evidence and attribution, distinguish team results>
+- Intended outcome: <purpose only>
+- Search tags: <optional transferable tasks or capabilities, retrieval only>
+- Corrections and do not claim: <limits, replaced statements, excluded material>
+- TO FILL: <unresolved questions>
+- Sources: <stable fact IDs and confirmed excerpts or references>
 ```
+
+Use only fields supported by the user's account. Do not require a questionnaire
+or fill unknowns with plausible answers. Keep facts linked to their own story,
+including figures and uses. For legacy notes, old CVs and DA/1 exports, read
+these fields when available and work with the rest as-is. Keep existing IDs,
+record a local suffix for each distinct fact, and do not rewrite the source file.
+Tags such as “customer education” help locate guides. Verify the audience
+and action before claiming customer training. Tags are never source excerpts.
+Transfer restrictions and corrections with their scope on every export.
 
 After a newly confirmed fact, check only matching open gaps if accessible.
 Close a gap only for the requirement and scope actually met. Keep the evidence ID
