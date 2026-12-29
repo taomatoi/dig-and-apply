@@ -1,5 +1,16 @@
 # Changelog
 
+## v0.14.0-beta · Resume Quality · Chat Version 1.2
+
+- Keep personal actions, collaborators, outputs, actual use, goals and verified
+  outcomes distinct. Read existing DA/1 records without forcing a new interview.
+- Review the whole inventory before choosing evidence per job. Compare the
+  strongest unused alternative with the weakest selected example.
+- Read the draft against the posting, verify claims and edit repetitions.
+  The installed checker accepts `--inventory` and `--role` alongside existing
+  inputs. It can flag missing decisions, skipped candidates, wrong job IDs
+  and some changed relationships. It cannot establish semantic fit or certify a CV.
+
 ## v0.13.0-beta and Chat Version 1.1 · Carry interview details into the resume
 
 - Compare confirmed interview and library facts with each job before writing.

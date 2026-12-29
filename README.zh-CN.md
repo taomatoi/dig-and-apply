@@ -1,6 +1,6 @@
 # Dig and Apply 中文使用指南
 
-[English](README.md) · **简体中文**　|　[聊天版 · TXT](#chat-version) · [先看示例](#看看效果) · [安装方法](#安装和更新) · [下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.13.0-beta/dig-and-apply.zip)
+[English](README.md) · **简体中文**　|　[聊天版 · TXT](#chat-version) · [先看示例](#看看效果) · [安装方法](#安装和更新) · [下载安装包](https://github.com/taomatoi/dig-and-apply/releases/download/v0.14.0-beta/dig-and-apply.zip)
 
 Dig and Apply 是一款 AI 求职助手，支持聊天版和 Skill 安装版。你可以从一句工作记录开始，也可以直接拿现有简历找岗位，或贴一份招聘要求改简历。
 
@@ -8,7 +8,7 @@ Dig and Apply 是一款 AI 求职助手，支持聊天版和 Skill 安装版。�
 
 ## Chat Version
 
-**[打开聊天版 1.1（TXT）](docs/Dig-and-Apply-Chat-v1.1.txt)**，点文件右上角的下载按钮（↓）。用 Gemini、ChatGPT 等能读取 TXT 附件的聊天工具，或 AI 打不开 GitHub 链接时，上传这一个文件就能用全部五个功能。想在支持安装 Skill 的工具里长期使用，可选 [ZIP 安装版](#安装和更新)。
+**[打开聊天版 1.2（TXT）](docs/Dig-and-Apply-Chat-v1.2.txt)**，点文件右上角的下载按钮（↓）。用 Gemini、ChatGPT 等能读取 TXT 附件的聊天工具，或 AI 打不开 GitHub 链接时，上传这一个文件就能用全部五个功能。想在支持安装 Skill 的工具里长期使用，可选 [ZIP 安装版](#安装和更新)。
 
 | 什么时候用 | 怎么做 |
 |---|---|
@@ -54,7 +54,7 @@ TXT 只包含使用说明和工作流程。个人资料请私下保存，别传�
 
 ## 安装和更新
 
-安装 Skill 时下载 **[dig-and-apply.zip](https://github.com/taomatoi/dig-and-apply/releases/download/v0.13.0-beta/dig-and-apply.zip)**，任选一种平台。请使用发布页里同名的安装包，GitHub 自动生成的 Source code 压缩包目录结构不同。安装前可以查看[技能说明](SKILL.md)和[核查脚本](scripts/check_claims.py)。
+安装 Skill 时下载 **[dig-and-apply.zip](https://github.com/taomatoi/dig-and-apply/releases/download/v0.14.0-beta/dig-and-apply.zip)**，任选一种平台。请使用发布页里同名的安装包，GitHub 自动生成的 Source code 压缩包目录结构不同。安装前可以查看[技能说明](SKILL.md)和[核查脚本](scripts/check_claims.py)。
 
 | 平台 | 怎么用 |
 |---|---|
@@ -74,6 +74,12 @@ TXT 只包含使用说明和工作流程。个人资料请私下保存，别传�
 **深度模式**适合想不起经历细节、或还不确定方向的时候。可以打字，也可以用手机或电脑语音输入。访谈可能比较长。说「跳过这题」换个话题，说「跳过」或「不想说了」就结束提问，先拿已有结果。「先暂停」留到下次，「全部取消」停止整个任务。
 
 使用安装版时，访谈结束后助手会把已确认的事实、简历草稿和待核实的细节分开。有导出工具时可以拿到 `Experience_Library.md` 和 `Experience_Library.pdf`，只有聊天功能时会收到可复制的内容。想练面试时再要求生成 STAR 回答。
+
+## 同一份素材库，投不同岗位会怎么改？
+
+> 用这份素材库分别为两个岗位写简历。告诉我每份简历最先展示了哪条证据，为什么。
+
+助手先核对可用事实，再按工作内容、服务对象和产出选材，把最强的落选例子拿回来比较。写完先从招聘者角度读 JD 和初稿，再检查分工和成果，删掉重复和空话。这些复查由当前助手完成。能力标签只帮助找例子。旧素材库可以继续用。
 
 ## 采访时挖出来的细节，简历里写了吗？
 
