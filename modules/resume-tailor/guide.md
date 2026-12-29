@@ -215,8 +215,18 @@ the process the person redesigned if supported. Never invent a result to win a t
   relevant supporting point for that role. Retain key tools, numbers,
   units, constraints, users, outcomes and distinctions between actors.
 - For each verb, identify the doer in the original and again in the draft.
-  An English opening verb or a Chinese clause without a subject normally
-  means the candidate. Name the other actor where control changes. Compare
+  Read the final bullet alone. A leading action may imply the candidate and
+  the same person may continue across verbs. A comma, “then”, “after” or
+  「之後」 cannot signal a switch back from a named collaborator. If readers
+  could attach the next action to that collaborator, rewrite it before delivery.
+  Prefer the applicant's verb first, e.g. “Sent the notice to learners after
+  the director approved it.” For chronological Chinese, name the returning
+  subject explicitly, e.g. 「主管批准後，我把通知發給學員」. A separate
+  candidate-led bullet is also fine. Preserve who did what and in what order.
+  Use “after”, “then” or 「後」 only for a verified sequence. The order
+  of the notes alone cannot establish chronology. If timing is unknown,
+  keep the candidate's action and state any essential context separately.
+  Avoid inserting first-person pronouns in every bullet. Never guess. Compare
   each verb's object and status too. A handoff for approval does not prove
   approval. Where an actor is unclear, split the clause or keep only the
   supported contribution. Recheck after compression and translation.
