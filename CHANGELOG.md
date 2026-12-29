@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.13.0-beta and Chat Version 1.1 · Carry interview details into the resume
+
+- Compare confirmed interview and library facts with each job before writing.
+  Check methods and actual use separately, including for first resumes.
+  Recover accidental omissions and explain important cuts outside the resume.
+- The installed checker accepts a private per-job `--plan` with source excerpts,
+  phrases to check and reasons for exclusions. Mapped checks also flag unused
+  additional sources and lost quantities without a plan. Review paraphrases
+  manually. Pooled positional input remains a claims-only check.
+- The standalone TXT uses the same selection and review steps in chat.
+  Existing DA/1 records still work. Reattach them if you move to a new chat.
+
 ## v0.12.0-beta · Preserve detail when tailoring existing CVs
 
 - Reuse the original for every role, keep its length by default and handle

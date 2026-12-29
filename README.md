@@ -1,6 +1,6 @@
 # Dig and Apply
 
-**English** · [中文使用指南](README.zh-CN.md)　|　[Chat Version · TXT](#chat-version) · [Try it](#try-it) · [Design decisions](#design-decisions-and-testing) · [Install](#install) · [Download the skill ZIP](https://github.com/taomatoi/dig-and-apply/releases/download/v0.12.0-beta/dig-and-apply.zip)
+**English** · [中文使用指南](README.zh-CN.md)　|　[Chat Version · TXT](#chat-version) · [Try it](#try-it) · [Design decisions](#design-decisions-and-testing) · [Install](#install) · [Download the skill ZIP](https://github.com/taomatoi/dig-and-apply/releases/download/v0.13.0-beta/dig-and-apply.zip)
 
 **Turn everyday work into evidence for your next job.** Dig and Apply works in chats that read text files and as an installable skill for Codex, Claude Code and Claude. It helps you explore career paths, find openings, tailor resumes and decide what to learn next.
 
@@ -8,7 +8,7 @@ I built this for my own job search. A one-page resume leaves out details that mi
 
 ## Chat Version
 
-**[Open Chat Version 1.0 (TXT)](docs/Dig-and-Apply-Chat-v1.0.txt)** and click **Download raw file** (↓). Use this one file in Gemini, ChatGPT or another chat that reads TXT attachments, especially if the assistant can’t open GitHub links. It covers all five tasks. For a persistent skill in a supported app, use the [ZIP installation instructions](#install).
+**[Open Chat Version 1.1 (TXT)](docs/Dig-and-Apply-Chat-v1.1.txt)** and click **Download raw file** (↓). Use this one file in Gemini, ChatGPT or another chat that reads TXT attachments, especially if the assistant can’t open GitHub links. It covers all five tasks. For a persistent skill in a supported app, use the [ZIP installation instructions](#install).
 
 | When | What to do |
 |---|---|
@@ -83,6 +83,12 @@ You can describe your work in one language and request a resume in another. For 
 
 </details>
 
+## Where did my interview details go?
+
+> Tailor my resume to this job. Show me where you used what we discussed and explain any important cuts.
+
+Both versions now compare the finished resume with the confirmed details from your interview, even if you started without a CV. If you changed chats, bring your saved experience library. The TXT guides the assistant through the comparison. The installable version also [checks for omissions](shared/fact-checking.md) when Python and private files are available. Review the wording, especially after translation.
+
 ## Tailoring an existing CV
 
 > Here is my full CV and two job descriptions. Start both versions from the original. Keep the level of detail and explain any cuts.
@@ -95,6 +101,7 @@ I changed the workflow after early users described where they got stuck.
 
 | User feedback | What I changed |
 |---|---|
+| Details from the interview disappeared in the resume. | Compare each new fact with the final wording and explain important cuts, even without a starting CV. |
 | An existing CV kept coming back too short. | Added a comparison with the original for each job, including lost responsibilities and numbers. |
 | Recommendations stayed too close to the roles on the resume. | [Broadened discovery](references/matching.md) to include transferable skills. Someone who coordinated online events can explore on-site coordination while keeping their actual experience clear. |
 | A full interview took too long for a quick search. | [Added an early exit](https://github.com/taomatoi/dig-and-apply/commit/d1ffebdf002e1d634dbc828dc968062100516788) and a direct route from an existing resume to job search. |
@@ -108,7 +115,7 @@ Run the offline tests from the repository root with `python3 -IB -m unittest dis
 
 ## Install
 
-For the installable skill, review the [instructions](SKILL.md) and [claim checker](scripts/check_claims.py) before installing. Download **[dig-and-apply.zip](https://github.com/taomatoi/dig-and-apply/releases/download/v0.12.0-beta/dig-and-apply.zip)** from the [v0.12.0-beta release](https://github.com/taomatoi/dig-and-apply/releases/tag/v0.12.0-beta). GitHub's automatic source archives include development files and use a different folder structure.
+For the installable skill, review the [instructions](SKILL.md) and [claim checker](scripts/check_claims.py) before installing. Download **[dig-and-apply.zip](https://github.com/taomatoi/dig-and-apply/releases/download/v0.13.0-beta/dig-and-apply.zip)** from the [v0.13.0-beta release](https://github.com/taomatoi/dig-and-apply/releases/tag/v0.13.0-beta). GitHub's automatic source archives include development files and use a different folder structure.
 
 | Platform | Setup |
 |---|---|
