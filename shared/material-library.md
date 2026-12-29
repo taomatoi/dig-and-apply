@@ -12,6 +12,13 @@ when the match is unique. Preserve unrelated evidence and prior sources. Repeati
 the same note makes no change. Hold ambiguous updates separately. Apply corrections
 under `shared/privacy.md`. A short note can be just one sourced fact.
 
+Preserve the user's specific method, deliverable and evidence of use as
+distinct facts within the same story. For instance, making a guide and
+someone using it are separately verifiable. A generic skill label or a draft
+bullet cannot replace these facts. Carry them through export and re-import
+with the original source and corrections. Apply job-specific cuts only in
+the resume plan. Never remove facts from the library to fit a job.
+
 ## Material library entry (one per experience)
 
 ```

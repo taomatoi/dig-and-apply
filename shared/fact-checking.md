@@ -19,6 +19,61 @@ Split mixed claims before checking. Keep source IDs, audit notes and placeholder
 out of the submitted document. A missing fact is a reason to omit that detail
 or clarify it within the remaining question budget.
 
+## Before drafting each full resume, account for the interview
+
+Use this step with or without an original CV. For a focused edit restrict
+the review to that edit. With no tools or permission to write, do this
+comparison directly in chat. Do not require the user to prepare files.
+
+- Reconcile visible interviews, imported records and corrections. Split each
+  story into independently checkable facts. Deduplicate exact repeats, keeping
+  the additional detail when a story overlaps the CV. Exclude pending, disputed,
+  private and forbidden facts entirely. Record missing sources as limitations.
+- Before drafting, compare each new fact to the target duties. Privately
+  note its source ID, the duty it supports, priority and intended placement.
+  For each job freeze the additional confirmed facts in a separate
+  `plan.json` outside the skill. Use distinct IDs from the original CV.
+  Key each fact to a short source excerpt and either specific words or numbers
+  to preserve in the target language (`keep`, all checked), or a concrete
+  `omit` reason. Use only the original excerpt as evidence.
+- Keep important actions, methods and actual adoption. Cut weaker duplication
+  first. A page limit, relevance or user choice can justify an omission.
+  Review the reason against the job. Never invent impact, expose a hidden
+  detail in the explanation, or include facts merely to clear a warning.
+  Do not change the plan to match a draft. Rebuild it for a different job,
+  a correction or a changed constraint. Leave the private library intact.
+
+Fictional plan for onboarding, with separate checks for creation and use:
+
+```json
+{
+  "E1.a": {"source":"Created 16 onboarding guides with annotated screenshots.", "keep":["16","annotated screenshots"]},
+  "E1.b": {"source":"Two team leads used the guides to train new hires.", "keep":["two team leads","train new hires"]},
+  "E2": {"source":"Booked a venue for a staff party.", "omit":"Event logistics are unrelated to the onboarding role."}
+}
+```
+
+A merged line such as “Created 16 onboarding guides with annotated screenshots
+that two team leads used to train new hires.” cites both IDs in `evidence.json`:
+
+```json
+{"sources":{},"lines":{"1":["E1.a","E1.b"]}}
+```
+
+The checker loads excerpts directly from the plan. Keep this same plan for
+each revision and final format. With an original CV add `--baseline original.json`.
+
+```sh
+python3 -I scripts/check_claims.py draft.txt --map evidence.json --plan plan.json --strict
+```
+
+Review uncited facts, excluded facts cited in error, lost numbers and missing
+phrases on the cited lines. Check each merged or translated detail against
+the actual source. Literal matches can miss a good paraphrase or a change
+in meaning. Restore accidental losses, rerun and explain any verified
+exceptions outside the resume. A clean check cannot prove the inventory
+was complete or that an omission was justified.
+
 ## 2. Check existing CVs in both directions
 
 For full edits, including repeated requests to expand, compare the original CV
@@ -53,8 +108,9 @@ Example with fictional data in one group:
 ```
 
 For a draft with B on line 1 and A on line 2, use this `evidence.json`.
-The checker loads the original sources automatically. Put any additional
-confirmed evidence under new IDs in `sources`.
+The checker loads original sources automatically. For additional evidence
+include the plan above. Without a plan, extra entries in `sources` are also
+checked for omissions. Keep only in-scope excerpts for isolated edits.
 
 ```json
 {"sources":{},"lines":{"1":["B"],"2":["A"]}}
@@ -81,7 +137,8 @@ JSON. Use private working files only with permission. For chat-only sessions or
 without local tools, perform the checks below directly and say if automation
 was unavailable. Do not upload content to another service.
 
-For a single claim or a new resume without a baseline, use the regular map below.
+For a single claim use the regular map below. For full drafts with additional
+facts, also pass the pre-draft plan even when there is no baseline.
 Fictional example for the input file `draft.txt`:
 
 ```text
@@ -146,11 +203,13 @@ Withhold unresolved claims. Keep unrelated supported lines.
 
 For a PDF, use `pdftotext` to extract final text. Compare it to the reviewed
 draft without reusing line numbers from a wrapped PDF. For existing CVs
-include the same `--baseline original.json` from step 2. For new resumes:
+include the same `--baseline original.json` from step 2. Reuse the plan for all
+full drafts with extra facts. Repeat for extracted Word text when delivered.
+Example for a new resume from an interview:
 
 ```sh
 pdftotext resume.pdf extracted.txt
-python3 -I scripts/check_claims.py draft.txt --map evidence.json --rendered-text extracted.txt --strict
+python3 -I scripts/check_claims.py draft.txt --map evidence.json --plan plan.json --rendered-text extracted.txt --strict
 ```
 
 Inspect any text or reading-order differences, including extraction artifacts.
