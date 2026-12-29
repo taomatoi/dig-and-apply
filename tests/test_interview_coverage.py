@@ -128,7 +128,7 @@ class InterviewCoverage(unittest.TestCase):
         self.assertEqual(self.cli(CV, data, BASE, PLAN).returncode, 2)
 
     def test_chat_workflow_and_downloads(self):
-        path = "docs/Dig-and-Apply-Chat-v1.3.1.txt"
+        path = "docs/Dig-and-Apply-Chat-v1.3.2.txt"
         chat = (ROOT / path).read_text(encoding="utf-8")
         self.assertNotRegex(chat, r"https?://|SKILL\.md|scripts/|modules/")
         for i, name in enumerate(["挖掘经历", "探索方向", "搜索岗位", "定制简历", "职业复盘"], 1):
@@ -140,7 +140,7 @@ class InterviewCoverage(unittest.TestCase):
         for doc in ("README.md", "README.zh-CN.md"):
             readme = (ROOT / doc).read_text(encoding="utf-8")
             self.assertIn(f"]({path})", readme)
-            self.assertIn("/v0.15.1-beta/dig-and-apply.zip", readme)
+            self.assertIn("/v0.15.2-beta/dig-and-apply.zip", readme)
 
     def test_installed_workflow(self):
         for name in ("modules/resume-tailor/guide.md", "shared/fact-checking.md"):
