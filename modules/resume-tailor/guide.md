@@ -14,6 +14,29 @@ jobs in batches of 5 by default. The user can increase or decrease this number
 for this request or set a different future default. Apply the complete checks
 to each job regardless of batch size.
 
+## Select evidence before writing a full resume
+
+For each job, including a first resume, compare the available original,
+confirmed interview answers in this chat and authorized library entries.
+If a previously mentioned source is unavailable, disclose the gap and work
+only with what is visible. Never claim a complete comparison in that case.
+
+1. Identify the main duties. For each, compare the strongest original line
+   with the strongest interview example. Prefer concrete work over generic
+   duties, regardless of where it was recorded. Keep relevant context.
+2. Follow the private plan in `shared/fact-checking.md` before writing.
+   Give each distinct new fact a destination or a specific reason to omit it.
+   Separate the action, method, scale and evidence of use when they could
+   be lost independently. Reuse stable entry IDs with local suffixes.
+3. Compare the actual final words with each planned detail. A citation alone
+   earns no credit. For instance, “supported onboarding” loses who used a
+   guide and how. Restore the supported details, compress weaker wording
+   first and repeat after layout changes. Check translated meaning directly.
+
+For “you missed what we discussed” or “挖出来的没写进去”, reopen the
+confirmed sources and repair the affected draft. Never repeat the interview
+for facts already available. Stay within scope for a single line or section.
+
 ## Choose the starting document
 
 - **Tailor an existing CV.** For every job, reopen the same complete original
@@ -177,10 +200,12 @@ the process the person redesigned if supported. Never invent a result to win a t
 
 Automatically apply `shared/fact-checking.md` to each job separately. When
 Python and private files are available, build the evidence map from confirmed
-excerpts. For an existing CV, prepare the private baseline before writing
+excerpts. Include `--plan plan.json` on every full check with additional
+facts, even without an original CV. For an existing CV, prepare the private baseline before writing
 and include `--baseline original.json` on every full check, even for translations
 and requested reductions. Run `scripts/check_claims.py` in strict mapped mode
-and repeat with the extracted PDF text. Resolve flags before delivery. Check meaning even if there
+and repeat with the extracted text of each delivered PDF or Word document.
+Resolve flags before delivery. Check meaning even if there
 are zero flags. Explain any unavailable check. Include each change's source and
 briefly state what was corrected or withheld. For existing CVs include a
 short comparison of retained roles, restored details, significant omissions
@@ -234,6 +259,10 @@ without marking it recommended or applied. For a search batch also include item 
 2. Under it, per job, in the user's language: gates line, keyword table, change table
    (section | original | new | why | source, one row per changed line, marking moves,
    additions, deletions), and one line on fit and the biggest gap.
+   In those notes, briefly point out which new interview facts appear where
+   and why any important ones were left out. If none were used, say why.
+   Avoid sensitive details, IDs and internal plans. For files or body only,
+   perform the same checks privately and disclose only necessary limitations.
 
 For a completed full resume, follow `references/navigation.md` once after
 the requested deliverables. If Job Search is delivering the batch, let it
