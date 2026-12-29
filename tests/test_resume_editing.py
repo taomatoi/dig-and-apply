@@ -68,6 +68,63 @@ class Attribution(unittest.TestCase):
         self.assertTrue(list(attribution("Verified records and published the report.", source)))
         self.assertFalse(list(attribution("使用 Google Slides 设计练习。", "我设计练习。老师使用练习。")))
 
+    def test_omitted_return_to_candidate(self):
+        examples = [
+            ("主管選定替代場地。我逐一致電 4 位小組負責人，確認各人已收到更改場地的通知。",
+             "活動開始前 90 分鐘突遇停水，主管選定替代場地後，逐一致電 4 位小組負責人，確認各人已收到更改場地的通知。",
+             "主管選定替代場地後，我逐一致電 4 位小組負責人，確認各人已收到更改場地的通知。"),
+            ("主管选择场地。我联系四位负责人。",
+             "主管选择场地后，联系四位负责人。", "主管选择场地后，我联系四位负责人。"),
+            ("技术人员修复了故障。我核对了记录。",
+             "技术人员修复故障，随后核对记录。", "技术人员修复故障后，我核对了记录。"),
+            ("兩位教師審閱教材。我修改了三處歧義。",
+             "兩位教師審閱教材後再修改三處歧義。", "兩位教師審閱教材後，我修改了三處歧義。"),
+            ("主管確認地點。我致電組長。", "主管確認地點後，致電組長。", "主管確認地點後，我致電組長。"),
+            ("The manager confirmed the room. I contacted the hosts.",
+             "Once the manager confirmed the room, contacted the hosts.",
+             "Contacted the hosts once the manager confirmed the room."),
+            ("My supervisor chose the venue. I called four group leads.",
+             "After my supervisor chose the venue, called four group leads.",
+             "Called four group leads after my supervisor chose the venue."),
+            ("I checked the records. Engineers fixed the issue.",
+             "Engineers fixed the issue, then checked the records.",
+             "Checked the records after engineers fixed the issue."),
+            ("The director approved the notice. I sent it to learners.",
+             "After the notice was approved by the director, sent it to learners.",
+             "Sent the notice to learners after the director approved it."),
+            ("主管批准了通知。我把通知发给了学员。",
+             "Once the supervisor approved the notice, sent it to learners.",
+             "Sent the notice to learners once the supervisor approved it."),
+        ]
+        for source, draft, clear in examples:
+            with self.subTest(draft=draft):
+                self.assertEqual([kind for kind, _ in attribution(draft, source)],
+                                 ["review omitted subject"])
+                self.assertEqual(list(attribution(clear, source)), [])
+
+    def test_same_actor_and_independent_bullets(self):
+        for source, draft in [
+            ("我核對資料，標記重複紀錄。", "核對資料，標記重複紀錄。"),
+            ("I checked and flagged the records.", "Checked the records, then flagged duplicates."),
+            ("主管選定場地。主管致電組長。", "主管選定場地後，逐一致電組長。"),
+            ("My supervisor chose the venue and called each lead.",
+             "My supervisor chose the venue, then called each lead."),
+            ("My supervisor chose the venue. I called each lead.",
+             "My supervisor chose the venue. Called each lead."),
+            ("主管批准通知。我发给学生。", "主管批准后，我发给学生。"),
+            ("The director approved the notice. My colleagues sent it.",
+             "After the director approved the notice, my colleagues sent it."),
+        ]:
+            with self.subTest(draft=draft):
+                self.assertEqual(list(attribution(draft, source)), [])
+
+    def test_omission_uses_specific_citations(self):
+        data = {"sources": {"a": "主管選定場地。我致電組長。", "b": "主管選定場地。主管致電組長。"},
+                "lines": {"1": ["a"], "2": ["b"]}}
+        rows = "主管選定場地後，逐一致電組長。\n主管選定場地，致電組長。"
+        alerts = list(helpers["mapped_review"](rows, data))
+        self.assertEqual([i for i, k, _ in alerts if k == "review omitted subject"], [1])
+
     def test_mapped_not_pooled(self):
         m = {"sources": {"S1": "I marked records and my supervisor merged them.",
                          "S2": "I merged files."}, "lines": {"1": ["S1"], "2": ["S2"]}}
